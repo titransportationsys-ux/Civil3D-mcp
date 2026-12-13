@@ -92,12 +92,12 @@ Rule authoring: `provision_if` first match wins; `companions` as code or `{devic
 
 - MUTCD 11e checked against the T&I PDF: sign names and sizes (Tables 2B-1, 2C-1, 7B-1), Tables 2C-3 to 2C-6, mounting and offsets (2A.15, 2A.16), 2B.49, 2C.55, 3B.02, 3B.10.
   Open: advisory friction values (FHWA-SA-11-22), delineator spacing (Chapter 3G), 54 unverified rules (`verify: false`).
-- Egyptian code: in use, needs review (status `review`). Fourteen block-map links conflict with the code's meaning of the number (blocks TI-402, TI-404, TI-410 to TI-415, TI-424, TI-454 to TI-457): `egypt_code_verified = conflict` in the master list, decision with T&I. A T&I engineer signs off item by item, then sets `status: signed`.
+- Egyptian code: in use, needs review (status `review`). Ten block-map links still conflict with the code's meaning of the number (blocks TI-402, TI-404, TI-410 to TI-415, TI-424). Decided 13 Dec 2026: W1-8 = TI-454/455; W1-6 has no T&I block or Egyptian equivalent: `egypt_code_verified = conflict` in the master list, decision with T&I. A T&I engineer signs off item by item, then sets `status: signed`.
 - Tests: `test_engine.py` 6/6, `test_verification.py` 74/74, `test_features.py` 7/7, `test_master.py` 5/5.
 
 ## 9. Open items
 
-1. Review the Egyptian code values (docs/Egyptian_Code_Review.md) and decide the 14 conflicting block-map links. 2. Write `rulebooks/egypt/rules.yaml` (placement rules) so the engine can design to the Egyptian code. 3. Confirm the 13 `check` block-map rows.
+1. Review the Egyptian code values (docs/Egyptian_Code_Review.md) and decide the 10 remaining conflicting block-map links. 2. Write `rulebooks/egypt/rules.yaml` (placement rules) so the engine can design to the Egyptian code. 3. Confirm the 13 `check` block-map rows.
 4. SHC (KSA): re-attach the five snaps; separate rulebook; no look-alike matching. 5. **Chevron/arrow placement (TI-614..619, L13-1..6): not implemented, awaiting the user's rule** (see the handoff notes). 6. Confirm the sign-indicator placement rule for future areas.
 7. Rename `sprrd hump` to `speed hump` in the laptop template and map together. 8. Replace the plain-word traffic-management column with sign codes after the rulebook check.
 9. Wyte AADT (18 links skipped). 10. Wyte roundabout J01 radius (10 m, taken from the ring). 11. Confirm collector run H2F451-1..5 and major link N009-N010. 12. Real building placement (TI - Buildings, layer TI - BM).

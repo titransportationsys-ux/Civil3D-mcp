@@ -498,9 +498,9 @@
  },
  {
   "id": "V12.1",
-  "case": "T&I style pack loads: template, 28 block-map rows, fixation post spec",
-  "expected": "(True, 28, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
-  "actual": "(True, 28, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
+  "case": "T&I style pack loads: template, 26 block-map rows (W1-6 removed by T&I, 13 Dec 2026), fixation post spec",
+  "expected": "(True, 26, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
+  "actual": "(True, 26, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
   "result": "PASS"
  },
  {

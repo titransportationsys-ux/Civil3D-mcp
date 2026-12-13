@@ -390,7 +390,7 @@ if signs:
 # ---------------------------------------------------------------- V12 T&I drawing style (styles/ti_details)
 from engine import writers as _w
 _sp = _w.load_style_pack("ti_details")
-case("V12.1", "T&I style pack loads: template, 28 block-map rows, fixation post spec", (True, 28, "Galvanized steel post, Ø60.3 mm / 5 mm"),
+case("V12.1", "T&I style pack loads: template, 26 block-map rows (W1-6 removed by T&I, 13 Dec 2026), fixation post spec", (True, 26, "Galvanized steel post, Ø60.3 mm / 5 mm"),
      (os.path.exists(_sp["template_path"]), len(_sp["block_map"]), _sp["fixation"]["post"]))
 _d = tempfile.mkdtemp()
 _r = subprocess.run([sys.executable, "-m", "engine.run", "--input", "tests/networks/rural_highway.dxf", "--layers", "C-ROAD-CL",
