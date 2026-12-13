@@ -90,7 +90,9 @@ def validate(check_blocks: bool = True) -> List[str]:
             if m and key in seen:
                 errs.append(f"{i}: approved MUTCD {m} ({r['when'] or 'any'}) already linked in {seen[key]}")
             seen[key] = i
-        if e and r["egypt_code_verified"] != "yes" and "not checked" not in r["note"] and "not yet read" not in r["note"]:
+        if e and r["egypt_code_verified"] not in ("yes", "transcript", "conflict", "no"):
+            errs.append(f"{i}: egypt_code_verified must be yes, transcript, conflict or no")
+        if e and r["egypt_code_verified"] != "yes" and not any(k in r["note"] for k in ("not checked", "not yet read", "needs review")):
             errs.append(f"{i}: Egyptian code is unverified but the note does not say so")
     for code, cat in (("egypt", egy), ("shc", shc)):
         for c, row in cat.items():
@@ -151,7 +153,7 @@ def export_xlsx(path: str, status: str = "extracting"):
     ws["A2"] = "قائمة اللافتات الرئيسية - مسودة"
     ws["A2"].font = Font(name=font, size=12, bold=True, color=C["charcoal"])
     ws["A3"] = (f"Rulebook status: {status}. Each name and clause comes from that code's own catalog. A link is approved only by a T&I engineer; "
-                "Egyptian numbers come from T&I block names and are not yet checked against the printed code; SHC is empty until its source is provided.")
+                "Egyptian names and clauses are read from the Code 104-2020 Part 2 transcript and NEED REVIEW (links marked conflict disagree with the code); SHC is empty until its source is provided.")
     ws["A3"].font = Font(name=font, size=9, color=C["mid_gray"])
     for i, (_, h, w) in enumerate(HEAD, 1):
         c = ws.cell(row=5, column=i, value=h)

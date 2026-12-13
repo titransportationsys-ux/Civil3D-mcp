@@ -1,0 +1,6 @@
+# Egyptian Code 104-2020 Part 2, Section 5-1-7-3: recommended minimum longitudinal spacing between signs (page 9-5). Freeways: 200 m, required.
+# READ FROM THE CODE 104-2020 PART 2 TRANSCRIPT, NEEDS REVIEW against the printed code by a T&I engineer.
+area,small_signs_min_m,small_signs_max_m,large_signs_min_m,large_signs_max_m,provision
+urban,45,50,90,175,recommended
+rural,75,80,150,300,recommended
+freeway,200,,200,,required

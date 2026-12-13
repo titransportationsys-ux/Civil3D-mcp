@@ -1,0 +1,8 @@
+# Egyptian Code 104-2020 Part 2, Table 5-2: standard sizes of regulatory and warning signs by design speed (Section 5-1-4, page 2-5).
+# READ FROM THE CODE 104-2020 PART 2 TRANSCRIPT, NEEDS REVIEW against the printed code by a T&I engineer.
+design_speed_kmh,regulatory_mm,warning_mm,min_legibility_m
+40,600,750,50
+60,750,900,60
+80,900,1200,80
+100,1200,1500,100
+120,1500,1500,170

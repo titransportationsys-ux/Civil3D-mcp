@@ -1,0 +1,51 @@
+# Egyptian Code 104-2020, Part 2: review list
+
+**Status: in use, NEEDS REVIEW.** On 13 Dec 2026 T&I asked for the Egyptian code to be treated as ready and used, with a note that it needs review. Everything below was read from the verbatim Arabic transcript of the code (277 pages, [Claude Docs](https://claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP)), not from the printed book. A T&I engineer must check each item, then set `status: signed` in `rulebooks/egypt/code.yaml`.
+
+## What was read
+
+| Item | File | Source in the code |
+|---|---|---|
+| 115 sign numbers: 112 named from the code, 3 from the T&I sheet only (302+329, 326, 439) | `rulebooks/egypt/devices.csv` | Chapter 5 (pages 12-5 to 44-5) |
+| 25 pavement markings (601 to 662) | `rulebooks/egypt/markings.csv` | Chapter 6 (pages 1-6 to 16-6) |
+| Sign sizes by speed | `tables/sign_sizes.csv` | Table 5-2 |
+| Advance warning distances | `tables/advance_placement.csv` | Table 5-6 |
+| Side-road sign distances | `tables/side_road_distance.csv` | Table 5-7 |
+| Chevron spacing by radius, chevron board sizes | `tables/chevron_spacing.csv`, `chevron_sizes.csv` | Tables 5-8, 5-9 |
+| Lateral and vertical placement | `tables/lateral_vertical.csv`, `mounting.csv` | Table 5-4, Figure 5-1, Section 5-1-7-1 |
+| Spacing between signs | `tables/sign_spacing.csv` | Section 5-1-7-3 |
+| Side, angle, clearances, STOP / give-way offsets | `code.yaml` | Sections 5-1-7, 5-2-2 |
+
+## Conflicts with the T&I block map (decide before the next signing run)
+
+The T&I block names carry Egyptian numbers, but for these blocks the code gives the number a different meaning. The block map rows stay approved "for now" until T&I decides; the master list notes each one.
+
+| T&I block | T&I meaning (block map) | Code 104-2020 meaning | Evidence |
+|---|---|---|---|
+| TI-454 / TI-455 (linked to MUTCD W1-6, large arrow) | Large arrow right / left | **Single chevron** right / left (5-3-4 هـ) | Figure 454 viewed: one red chevron on a square board |
+| TI-456 / TI-457 (linked to W1-8, chevron) | Chevron board | **Multiple chevron** board (3 chevrons, 4 for 3+ lane roundabouts) | Figure 456 viewed. The code's single/multiple pair suggests 454/455 ≈ W1-8 and 456/457 ≈ W1-6: the two links may be swapped |
+| TI-410 R (W1-1) | Sharp bend right | **Merging traffic** (5-3-3) | Figure 410 viewed: merge symbols |
+| TI-411 R / L (W1-2) | Bend right / left | **Merging traffic** (pair of 410) | Text 5-3-3 |
+| TI-412 L (W1-3) | Double bend, first left | **Single bend right** (412) / left (413) (5-3-4 أ) | Figure 412 viewed: bend to the right |
+| TI-413 (W1-4) | Double bend | **Single bend left** | Pair of 412 |
+| TI-414 (W1-5) | Winding road | **Double bend** (first right, by elimination) | Pair of 415 |
+| TI-415 (W7-1) | Steep descent | **Double bend, first left** (5-3-4 ب) | Figure 415 viewed |
+| TI-424 (W5-1) | Road narrows both sides | **End of dual carriageway** (5-3-6) | Figure 424 viewed; the code's "narrows both sides" is 423 |
+| TI-402 (W2-2 right) / TI-404 (W2-2 left) | Side road right / left | 402 = side road **left** | Figure 402 viewed; 404 not viewed |
+
+Matches confirmed by the code: 301 STOP, 302 give way, 342 speed limit, 346 no right turn, 347 no left turn, 348 no U-turn, 401 crossroads, 403 T-junction, 416 two-way traffic.
+
+## Questions in the transcript itself
+
+1. **Table 5-6:** from 50 km/h up, the condition (B) "stop" distance is smaller than the "slow to 10 km/h" distance in every row (50 km/h: stop 30 m, slow to 10 km/h 50 m). Check the column order against the printed table.
+2. **Section 5-2-2-1:** the stop line is printed as "٠٠١"; it is probably marking 601.
+3. **Sign 327/328:** the figure labels both keep-left and keep-right as 327; the heading says 327-328.
+4. **Marking 662** is given for both the box junction (6-4-7) and the mini-roundabout (6-4-8).
+5. **Variants shown only in figures** (direction or symbol not in the text): 305/306, 322/323, 324/325, 404-406, 413, 414, 426/446, 433/447, 441-443, 455, 457, 209-212, 213-223, 615-618.
+6. **Not in the transcript:** T&I sheet numbers 302+329, 326 and 439.
+7. **Open T&I item now covered by the code:** lane arrows 615-618, warning arrow 619 and warning line 614 (chapter 6) answer the "chevron and arrow pavement markings" item, once reviewed.
+
+## Not yet done
+
+- Placement rules for the engine (`rulebooks/egypt/rules.yaml`): needed before the engine can design to this code.
+- Guide sign design (5-5), supports and foundations (5-6), chapters 7 to 9.

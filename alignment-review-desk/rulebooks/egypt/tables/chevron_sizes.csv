@@ -1,0 +1,5 @@
+# Egyptian Code 104-2020 Part 2, Table 5-9: multiple chevron sign dimensions (Section 5-3-4, page 25-5). Speed bands as printed ("> 80" and "< 80").
+# READ FROM THE CODE 104-2020 PART 2 TRANSCRIPT, NEEDS REVIEW against the printed code by a T&I engineer.
+design_speed,height_mm,min_length_mm,extension_mm
+> 80 km/h,400,1200,600
+< 80 km/h,800,2400,1200

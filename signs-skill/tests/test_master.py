@@ -55,7 +55,16 @@ def test_export_pulls_names_from_own_catalog():
     ws = openpyxl.load_workbook(p)["Master list"]
     assert n > 1000 and "DRAFT" in ws["A1"].value
     r = next(r for r in ws.iter_rows(min_row=6, values_only=True) if r[2] == "R1-1")
-    assert r[3] == "Stop" and r[6] == "301" and r[7] in (None, "") and r[10] in (None, "")   # no Egyptian/SHC name invented
+    egy = sm.load_catalog("egypt")["301"]
+    assert r[3] == "Stop" and r[6] == "301" and r[7] == egy["name_ar"] and r[9] == egy["clause"] and r[10] in (None, "")   # names from each code's own catalog; no SHC name invented
+
+
+def test_unverified_egyptian_rows_say_needs_review():
+    for r in sm.load_links():
+        if r["egypt_code"] and r["egypt_code_verified"] != "yes":
+            assert any(k in r["note"] for k in ("not checked", "not yet read", "needs review")), r["master_id"]
+    cat = sm.load_catalog("egypt")
+    assert cat["301"]["clause"] == "5-2-2-1" and cat["454"]["name_verify"] == "transcript"
 
 
 if __name__ == "__main__":

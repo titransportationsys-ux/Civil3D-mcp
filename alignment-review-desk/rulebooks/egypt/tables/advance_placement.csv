@@ -1,0 +1,15 @@
+# Egyptian Code 104-2020 Part 2, Table 5-6: guidance for the placement of advance warning signs, metres before the hazard (Section 5-3-1, page 21-5).
+# cond_a_m = condition (A), high perception required; b_stop_m = condition (B), stop; b10..b80 = condition (B) slowing to that speed (km/h). Blank = no value in the table.
+# READ FROM THE CODE 104-2020 PART 2 TRANSCRIPT, NEEDS REVIEW against the printed code by a T&I engineer.
+speed_kmh,cond_a_m,b_stop_m,b10,b20,b30,b40,b50,b60,b70,b80
+30,50,,,,,,,,,
+40,70,,25,,,,,,,
+50,100,30,50,40,35,,,,,
+60,130,60,80,70,60,50,40,,,
+70,160,80,100,100,90,80,70,35,,
+80,180,110,130,120,120,110,100,70,50,
+90,210,140,160,150,150,140,130,100,80,60
+100,240,180,190,180,180,170,160,130,110,90
+110,270,220,220,210,210,200,190,160,150,130
+120,300,260,240,240,230,230,220,190,180,160
+130,320,300,270,270,270,260,250,220,210,190

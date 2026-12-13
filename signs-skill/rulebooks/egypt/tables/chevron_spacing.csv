@@ -1,0 +1,8 @@
+# Egyptian Code 104-2020 Part 2, Table 5-8: spacing between chevron signs on curves by curve radius (Section 5-3-4, page 24-5).
+# Rows are the table radii (60, 150, 300, 600 m); the table gives a range at 60 and 150 m.
+# READ FROM THE CODE 104-2020 PART 2 TRANSCRIPT, NEEDS REVIEW against the printed code by a T&I engineer.
+radius_m,spacing_min_m,spacing_max_m
+60,8,15
+150,15,25
+300,25,25
+600,25,25

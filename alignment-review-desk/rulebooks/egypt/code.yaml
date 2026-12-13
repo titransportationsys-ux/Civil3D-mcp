@@ -1,7 +1,33 @@
 id: egypt
 name: Egyptian Code for Urban and Rural Roads Works, Code 104 (Ecp-2020), Part 2 Traffic Engineering
-publisher: HBRC, ministerial decree 860 of 2020 (second update)
+publisher: HBRC, ministerial decree 860 of 2020 (second update), 2021 printing
 traffic_side: right
-status: extracting          # scaffold: no value has been read from the printed code yet
+native_units: metric
+status: review              # extracting | review | signed. In use for T&I work, but every value NEEDS REVIEW.
 verified: false
-source_note: scanned Arabic PDF without a text layer; the project copy is not yet in the session
+source: verbatim Arabic transcript of the code, 277 pages (Claude Docs, claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP)
+review_note: >
+  NEEDS REVIEW. T&I treats this code as ready to use (instruction of 13 Dec 2026), but every name, clause and value in this
+  folder was read from the verbatim transcript, not checked against the printed code, and figures were not transcribed
+  (a few sign pictures were viewed to resolve directions; see docs/Egyptian_Code_Review.md). A T&I engineer must check each
+  item and set status: signed. Until then every output that uses this code carries DRAFT and "Egyptian code: needs review".
+chapters_read: "5 Traffic signs (pages 1-5 to 62-5) and 6 Pavement markings (pages 1-6 to 16-6)"
+provision_words:              # Arabic wording -> skill class, used when rules are written from this code
+  يجب / يلزم: Mandatory
+  يوصى / ينبغي / يفضل: Recommended
+  يمكن: Optional
+sign_side: right; left as well on one-way roads with 3+ lanes, at an exit on a sharp right-hand curve, in work zones, and for the no-overtaking sign on two-lane two-way roads (5-1-7)
+orientation_deg: 93           # signs within 9.0 m of the pavement edge face traffic at 93 degrees (5-1-7-5)
+overhead_clearance_m: {beam: 6.0, cantilever: 6.5}   # 5-1-7-1
+breakaway_min_clearance_m: 2.25                       # multi-post signs with breakaway joints (5-1-7-1)
+stop_sign_from_pavement_edge_m: [1, 3]                # 5-2-2-1
+give_way_sign_from_line_m: [1, 3]                     # 5-2-2-2
+give_way_to_pedestrians_before_line_m: 3              # 5-2-2-3
+min_sign_spacing_m: {urban_small: 45, urban_large: 90, rural_small: 75, rural_large: 150, freeway: 200}   # 5-1-7-3 (see tables/sign_spacing.csv)
+tables: >
+  tables/sign_sizes.csv (Table 5-2), advance_placement.csv (Table 5-6), side_road_distance.csv (Table 5-7),
+  chevron_spacing.csv (Table 5-8), chevron_sizes.csv (Table 5-9), lateral_vertical.csv (Table 5-4), mounting.csv (from Table 5-4
+  and 5-1-7-1), sign_spacing.csv (5-1-7-3).
+not_yet: >
+  No placement rules (rules.yaml) yet: the engine does not design to this code until they are written and reviewed.
+  Guide sign design (5-5), sign supports and foundations (5-6) and chapters 7-9 are not extracted.

@@ -1,0 +1,6 @@
+# Egyptian Code 104-2020 Part 2: mounting by context, metres. Values from Table 5-4 (A/B lateral, C/D height, minimum of each range) and Section 5-1-7-1 text.
+# urban: 0.30 m behind the curb (text) = A min 300 mm, height C min 2.1 m. rural: B min 3.6 m outside the pavement edge (text also: at least 0.6 m outside the shoulder), height D min 1.6 m.
+# READ FROM THE CODE 104-2020 PART 2 TRANSCRIPT, NEEDS REVIEW against the printed code by a T&I engineer.
+context,min_height_m,height_clause,lateral_offset_m,offset_reference,offset_clause,max_offset_m
+urban,2.1,Table 5-4 C,0.3,face_of_curb,5-1-7-1; Table 5-4 A,1.0
+rural,1.6,Table 5-4 D,3.6,edge_of_pavement,5-1-7-1; Table 5-4 B,9.0

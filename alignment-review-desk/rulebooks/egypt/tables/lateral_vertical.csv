@@ -1,0 +1,27 @@
+# Egyptian Code 104-2020 Part 2, Table 5-4: lateral and vertical placement of signs, millimetres (Section 5-1-7-1, page 8-5; Figures 5-1 and 5-2).
+# Letters (Figure 5-1-A, viewed): A = curb face (X) to sign edge; C = height to the sign bottom, curbed; B = pavement or shoulder edge (Y/Z) to sign edge, no curb; D = height to the sign bottom from the pavement edge level, no curb. E to L belong to the other details of Figures 5-1 and 5-2 (not viewed).
+# rural = freeways, expressways, main and arterial roads; urban = main, collector and local streets. Blank = no value (variable).
+# READ FROM THE CODE 104-2020 PART 2 TRANSCRIPT, NEEDS REVIEW against the printed code by a T&I engineer.
+area,dimension,min_mm,max_mm
+rural,A,600,3000
+rural,B,3600,9000
+rural,C,2100,2500
+rural,D,1600,2500
+rural,E,1000,1600
+rural,F,2100,2500
+rural,G,,6000
+rural,H,50,
+rural,I,6000,
+rural,J,9000,
+rural,K,6000,6500
+rural,L,1800,4200
+urban,A,300,1000
+urban,B,600,2000
+urban,C,2100,2500
+urban,D,1900,2500
+urban,E,1200,1600
+urban,F,2100,2500
+urban,G,,6000
+urban,I,600,
+urban,K,6000,6500
+urban,L,1800,4200

@@ -1,0 +1,28 @@
+# Egyptian pavement markings: Code 104 (Ecp-2020) Part 2, chapter 6. READ FROM THE TRANSCRIPT, NEEDS REVIEW against the printed code.
+# Egyptian marking codes are three-digit 6xx numbers in this code. Clauses use Egyptian numbering only.
+code,name_ar,name_en,clause,page,name_verify,source,note
+601,خط قف,Stop line,6-2-1,1-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+602,خط أفسح الطريق,Give way line (priority junctions),6-2-2,2-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+604,خط أفسح الطريق عند التقاطعات الدائرية,Give way line (roundabouts),6-2-3,2-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+605,مثلث أفسح الطريق,Give way triangle,6-2-4,2-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+603,خطوط عبور المشاة,Pedestrian crossing markings,6-2-5,2-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+606,خط متعرج,Zigzag line,6-2-6,3-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+654,خط تحديد الحارة,Lane markings,6-3-1,4-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+611,خط ممنوع التجاوز (التخطي),No passing line,6-3-2,5-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),Use limits on curves in Table 6-1
+610,خط ممنوع التجاوز من الناحيتين,"No passing line, both directions",6-3-3,6-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),"Double line, 120 mm gap; Tables 6-2 and 6-3"
+612,خط ممنوع التجاوز من الناحيتين,"No passing line, both directions",6-3-3,6-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),Pair of 610; Tables 6-2 and 6-3
+613,خط حافة الطريق,Edge line marking,6-3-4,7-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+653,خط التحذير,Warning marking,6-3-5,7-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+614,خط التحذير,Warning line,6-4-1,8-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),"Named only in a figure caption (""خط التحذير 614"") under lane arrows"
+615,أسهم إتجاه الحارات,Lane arrow,6-4-1,8-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),"Figure ""أسهم الحارات 615 و 616""; which arrow is which is in the figure"
+616,أسهم إتجاه الحارات,Lane arrow,6-4-1,8-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),Pair of 615
+617,أسهم إتجاه الحارات,Lane arrow,6-4-1,8-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),"Figure ""أسهم الحارات 617 و 618"""
+618,أسهم إتجاه الحارات,Lane arrow,6-4-1,8-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),Pair of 617
+619,سهم التحذير,Warning arrow,6-4-2,9-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),Two-way single carriageway: tells drivers to return to their side
+657,الخطوط التهشيرية (الشيفرون),Chevron hatch lines,6-4-3,10-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+658,الخطوط التهشيرية (التظليلية),Hatch lines,6-4-3,10-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+621,خطوط انتظار السيارات,Parking bay marking,6-4-4,11-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),White line 100 mm wide
+651,خط مقبات تهدئة السرعة,Speed hump marking,6-4-5,11-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),
+660,خطوط قف,Stop marking,6-4-6,12-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),"Section ""Stop & Slow Markings (660 - 661)"""
+661,خطوط خفض السرعة,Slow marking,6-4-6,12-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),Pair of 660
+662,خطوط التقاطعات الصندوقية / الدوارات الصغيرة,Box junction marking; mini-roundabout marking,6-4-7,15-6,transcript,Code 104-2020 Part 2 transcript (claude.ai/artifact/H9ZCRBaBZca2BnHQLYj5JP),The transcript gives 662 for both the box junction (6-4-7) and the mini-roundabout (6-4-8): check the printed code
