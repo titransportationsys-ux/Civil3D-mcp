@@ -390,8 +390,13 @@ if signs:
 # ---------------------------------------------------------------- V12 T&I drawing style (styles/ti_details)
 from engine import writers as _w
 _sp = _w.load_style_pack("ti_details")
-case("V12.1", "T&I style pack loads: template, 26 block-map rows (W1-6 removed by T&I, 13 Dec 2026), fixation post spec", (True, 26, "Galvanized steel post, Ø60.3 mm / 5 mm"),
+case("V12.1", "T&I style pack loads: template, 25 block-map rows (T&I decisions of 13 Dec 2026), fixation post spec", (True, 25, "Galvanized steel post, Ø60.3 mm / 5 mm"),
      (os.path.exists(_sp["template_path"]), len(_sp["block_map"]), _sp["fixation"]["post"]))
+from types import SimpleNamespace as _NS
+case("V12.4", "Bends (T&I, 13 Dec 2026): W1-1/W1-2 right -> TI-412, left -> TI-413; W1-3/W1-4 have no T&I block yet",
+     ["TI-412", "TI-412", "TI-413", "TI-413", "", ""],
+     [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
+      (("W1-1", "right"), ("W1-2", "right"), ("W1-1", "left"), ("W1-2", "left"), ("W1-3", "left"), ("W1-4", "right"))])
 _d = tempfile.mkdtemp()
 _r = subprocess.run([sys.executable, "-m", "engine.run", "--input", "tests/networks/rural_highway.dxf", "--layers", "C-ROAD-CL",
                      "--settings", "tests/settings_default.json", "--overrides", "tests/overrides_rural_dxf.json", "--out", _d],

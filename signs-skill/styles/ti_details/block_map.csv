@@ -2,6 +2,7 @@
 # when: empty = always; orient=left/right matches the device orientation; legend=<text> matches the legend.
 # match: same = same meaning and shape family; check = close equivalent, T&I to confirm.
 # 13 Dec 2026, T&I decision: W1-8 right/left -> TI-454/455 (single chevron, Egyptian 454/455). W1-6 has no T&I block (engine symbol) and no Egyptian equivalent; TI-456/457 (Egyptian chevron board) have no MUTCD link.
+# 13 Dec 2026, T&I decision: W1-1 turn / W1-2 curve right -> TI-412 (Egyptian 412, single bend right); left -> TI-413 (Egyptian 413, single bend left). Template blocks renamed to match the code (old TI-413 drew the right bend, old TI-412 L the left). W1-3 and W1-4 have no T&I block until the double-bend decision; TI-410 R and TI-411 R/L (merging) have no MUTCD link until the merging decision.
 mutcd_code,when,block,block_meaning,match,approved
 R1-1,,TI-301,STOP (Egyptian sign 301),same,yes
 R1-2,,TI-302,Give way / YIELD (302),same,yes
@@ -16,11 +17,10 @@ W11-2,,PEDESTRIAN SIGN,Pedestrian crossing warning,same,yes
 W17-1,,speed hump,Speed hump warning,same,yes
 W6-3,,TI-416,Two-way traffic (416),same,yes
 W5-1,,TI-424,Road narrows both sides (424),same,yes
-W1-1,orient=right,TI-410 R,Sharp bend right (410 R),check,yes
-W1-2,orient=right,TI-411 R,Bend right (411 R),check,yes
-W1-2,orient=left,TI-411 L,Bend left (411 L),check,yes
-W1-3,orient=left,TI-412 L,Double bend first left (412 L),check,yes
-W1-4,,TI-413,Double bend (413),check,yes
+W1-1,orient=right,TI-412,Single bend right (Egyptian 412),check,yes
+W1-2,orient=right,TI-412,Single bend right (Egyptian 412),same,yes
+W1-1,orient=left,TI-413,Single bend left (Egyptian 413),check,yes
+W1-2,orient=left,TI-413,Single bend left (Egyptian 413),same,yes
 W1-5,,TI-414,Winding road (414),check,yes
 W2-1,,TI-401,Crossroad (401),check,yes
 W2-2,orient=right,TI-402,Side road right (402),check,yes
