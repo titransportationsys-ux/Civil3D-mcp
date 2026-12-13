@@ -206,7 +206,7 @@ STOP, YIELD and Signal Ahead are **Conditional** until sight is confirmed (`sigh
 | `2C.51.TWO-WAY-TRAFFIC` | DIVIDED-END | W6-3 | Guidance | at_point / right | unverified |
 | `2C.51.ONEWAY-TO-TWOWAY` | ONEWAY-TO-TWOWAY | W6-3 | Guidance | advance / right | unverified |
 | `2C.45.MERGE-MAJOR` | MERGE | W4-1 | Option (class varies) | advance / {t['merge_side']} | unverified |
-| `2C.45.MERGE-ENTERING` | MERGE | W4-1 | Option (class varies) | advance / right | unverified |
+| `2C.45.MERGE-ENTERING` | MERGE | W4-5 | Option (class varies) | advance / right | unverified |
 | `2C.46.ADDED-LANE-MAJOR` | ADDED-LANE | W4-3 | Guidance | advance / {t['merge_side']} | unverified |
 | `2C.46.ADDED-LANE-ENTERING` | ADDED-LANE | W4-3 | Study | advance / right | unverified |
 

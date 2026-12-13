@@ -1,6 +1,6 @@
 # Rule book: every sign in the MUTCD 11th Edition
 
-T&I Transportation Systems, road signing skill. Generated 12 Oct 2026. 1065 signs and plaques, 837 with a picture from the manual. Results are DRAFT until a T&I engineer signs the rulebook off.
+T&I Transportation Systems, road signing skill. Generated 13 Dec 2026. 1065 signs and plaques, 837 with a picture from the manual. Results are DRAFT until a T&I engineer signs the rulebook off.
 
 ## How to read it
 
@@ -2865,7 +2865,7 @@ Roads | Optional (2C.41-01) | 30 x 30 | 30 x 30 | 36 x 36 | — | 24 x 24 | 48 x
 | Sign | Code | Name | Default class | Single lane | Multi-lane | Expressway | Freeway | Minimum | Oversized | Size table | Also sized in |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | ![W4-1](symbols/W4-1.png) | **W4-1** | Merge | Optional (2C.45-01) · *Auto* | 36 x 36 | 36 x 36 | 48 x 48 | 48 x 48 | 30 x 30* | — | 2C-1 p.148 | 6H-1 |
-| ![W4-5](symbols/W4-5.png) | **W4-5** | Entering Roadway Merge | Optional (2C.45-01) | 36 x 36 | 36 x 36 | 48 x 48 | 48 x 48 | — | — | 2C-1 p.148 | 6H-1 |
+| ![W4-5](symbols/W4-5.png) | **W4-5** | Entering Roadway Merge | Optional (2C.45-01) · *Auto* | 36 x 36 | 36 x 36 | 48 x 48 | 48 x 48 | — | — | 2C-1 p.148 | 6H-1 |
 | ![W4-5aP](symbols/W4-5aP.png) | **W4-5aP** | No Merge Area (plaque) | Optional (2C.45-01) | 18 x 24 | 18 x 24 | 24 x 30 | 24 x 30 | — | — | 2C-1 p.148 | 6H-1 |
 
 - [O] 2C.45-01 (p.182) ◆ W4-1: A Merge (W4-1) sign (see Figure 2C-11) may be used to warn road users on the major roadway that merging movements might be encountered in advance of a point where lanes from two separate roadways converge as a single traffic lane and no turning conflict occurs.

@@ -2,7 +2,9 @@
 # when: empty = always; orient=left/right matches the device orientation; legend=<text> matches the legend.
 # match: same = same meaning and shape family; check = close equivalent, T&I to confirm.
 # 13 Dec 2026, T&I decision: W1-8 right/left -> TI-454/455 (single chevron, Egyptian 454/455). W1-6 has no T&I block (engine symbol) and no Egyptian equivalent; TI-456/457 (Egyptian chevron board) have no MUTCD link.
-# 13 Dec 2026, T&I decision: W1-1 turn / W1-2 curve right -> TI-412 (Egyptian 412, single bend right); left -> TI-413 (Egyptian 413, single bend left). Template blocks renamed to match the code (old TI-413 drew the right bend, old TI-412 L the left). W1-3 and W1-4 have no T&I block until the double-bend decision; TI-410 R and TI-411 R/L (merging) have no MUTCD link until the merging decision.
+# 13 Dec 2026, T&I decision: W1-1 turn / W1-2 curve right -> TI-412 (Egyptian 412, single bend right); left -> TI-413 (Egyptian 413, single bend left). Template blocks renamed to match the code (old TI-413 drew the right bend, old TI-412 L the left). W1-3 and W1-4 have no T&I block until the double-bend decision; TI-410 R and TI-411 R/L: see the merging decision below.
+# 13 Dec 2026, T&I decision: W4-1 R/L (main road, traffic joins from the right/left) -> TI-410 R/L (Egyptian 410); W4-5 R/L (entering road; main road on its left/right) -> TI-411 R/L (Egyptian 411). TI-410 L is a mirror copy of TI-410 R, added to the template for the code's left figure. The engine places W4-5 on the entering road.
+# 13 Dec 2026, T&I decision: side roads. W2-2 side road on the left -> TI-402 (Egyptian 402), on the right -> TI-405 (Egyptian 405); W2-7 offset side roads, first right then left -> TI-404 (Egyptian 404), first left then right -> TI-406 (Egyptian 406); W2-1 -> TI-401 and W2-4 -> TI-403 confirmed. The engine does not place W2-7 yet (no trigger, and W2-7 carries no left/right orientation), so the W2-7 rows serve the master list until it does.
 mutcd_code,when,block,block_meaning,match,approved
 R1-1,,TI-301,STOP (Egyptian sign 301),same,yes
 R1-2,,TI-302,Give way / YIELD (302),same,yes
@@ -22,10 +24,16 @@ W1-2,orient=right,TI-412,Single bend right (Egyptian 412),same,yes
 W1-1,orient=left,TI-413,Single bend left (Egyptian 413),check,yes
 W1-2,orient=left,TI-413,Single bend left (Egyptian 413),same,yes
 W1-5,,TI-414,Winding road (414),check,yes
-W2-1,,TI-401,Crossroad (401),check,yes
-W2-2,orient=right,TI-402,Side road right (402),check,yes
-W2-2,orient=left,TI-404,Side road left (404),check,yes
-W2-4,,TI-403,T-junction (403),check,yes
+W2-1,,TI-401,Crossroads (Egyptian 401),same,yes
+W2-2,orient=right,TI-405,Side road from the right (Egyptian 405),same,yes
+W2-2,orient=left,TI-402,Side road from the left (Egyptian 402),same,yes
+W2-4,,TI-403,T-junction (Egyptian 403),same,yes
+W2-7,orient=right then left,TI-404,"Staggered side roads, first right then left (Egyptian 404)",same,yes
+W2-7,orient=left then right,TI-406,"Staggered side roads, first left then right (Egyptian 406)",same,yes
 W7-1,,TI-415,Steep descent (415),check,yes
 W1-8,orient=right,TI-454,Single chevron right (454),same,yes
 W1-8,orient=left,TI-455,Single chevron left (455),same,yes
+W4-1,orient=entering roadway from the right,TI-410 R,"Merging traffic from the right, seen from the main road (Egyptian 410, right figure)",same,yes
+W4-1,orient=entering roadway from the left,TI-410 L,"Merging traffic from the left, seen from the main road (Egyptian 410, left figure)",same,yes
+W4-5,orient=major roadway on the left,TI-411 R,"Entering road joins from the right, main road on its left (Egyptian 411, right figure)",same,yes
+W4-5,orient=major roadway on the right,TI-411 L,"Entering road joins from the left, main road on its right (Egyptian 411, left figure)",same,yes

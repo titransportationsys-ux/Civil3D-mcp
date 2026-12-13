@@ -1,6 +1,6 @@
 # Rule book: Manual on Uniform Traffic Control Devices, 11th Edition
 
-T&I Transportation Systems, road signing skill. Generated 12 Oct 2026 from `rulebooks/mutcd_11e/`. Rulebook status: **extracting** (results are DRAFT until a T&I engineer signs it off).
+T&I Transportation Systems, road signing skill. Generated 13 Dec 2026 from `rulebooks/mutcd_11e/`. Rulebook status: **extracting** (results are DRAFT until a T&I engineer signs it off).
 
 ## 1. How to read this rule book
 
@@ -862,15 +862,15 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 - MUTCD: 2C.45-01 (Option): a Merge (W4-1) sign may be used to warn road users on the major roadway of merging movements where lanes from two roadways converge as a single lane. 2C.45-03/04 (Guidance): on the side where merging traffic will be met, symbol oriented to that side. 2C.45-06 (Guidance): on each roadway where two roadways of about equal importance converge. 2C.45-08 (Standard): not instead of a Lane Ends (W4-2) sign. Table 2C-3 Condition A (typical sign: Merge). Manual pp.182-183
 - Clause wording checked against the manual text: yes
 
-**W4-1 Merge** · rule `MUTCD.2C.45.MERGE-ENTERING`
+**W4-5 Entering Roadway Merge** · rule `MUTCD.2C.45.MERGE-ENTERING`
 
-![W4-1](symbols/W4-1.png)
+![W4-5](symbols/W4-5.png)
 
 - Default class: **Optional** (Option)
 - Applies when: `role == 'entering'`
 - If `equal` → **Recommended** (Guidance)
-- Placement: kind = advance, condition = A, from = node, side = right, note = use W4-5 (Entering Roadway Merge) if the entering roadway curves before the merge (2C.45-05)
-- MUTCD: 2C.45-02 (Option): a Merge sign may also be installed on the entering roadway. 2C.45-06 (Guidance): on each roadway where two roadways of about equal importance converge. Manual p.183
+- Placement: kind = advance, condition = A, from = node, side = right
+- MUTCD: 2C.45-02 (Option): a Merge sign may also be installed on the side of the entering roadway. 2C.45-05 (Guidance): the Entering Roadway Merge (W4-5) sign should be used where the entering roadway curves before the merge. 2C.45-06 (Guidance): on each roadway where two roadways of about equal importance converge. T&I decision, 13 Dec 2026: the entering roadway always gets W4-5 (Egyptian 411). Manual p.183
 - Clause wording checked against the manual text: yes
 
 ### Two one-way roadways converge with an added lane (`ADDED-LANE`)

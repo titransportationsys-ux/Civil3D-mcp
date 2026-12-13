@@ -366,6 +366,9 @@ if signs:
     # 100 km/h = 62.1 mph -> 65 mph row, Condition A = 1,200 ft = 365.8 m (Table 2C-3; typical sign: Merge)
     case("V10.2", "Ramp joins without added lane: W4-1 Optional on the right of the freeway, 1,200 ft ahead (Cond A); no intersection question",
          ("W4-1", "Optional", "right", 365.8), (m[0]["code"], m[0]["cls"], m[0]["side"], round(m[0]["back_m"], 1)) if m else None)
+    e = [x for x in signs if x["trigger"] == "MERGE" and "(entering)" in x["where"]]
+    case("V10.2b", "Ramp joins: entering roadway gets W4-5 Entering Roadway Merge (2C.45-02/05; T&I decision 13 Dec 2026), main road on its left",
+         ("W4-5", "Optional", "right", "major roadway on the left"), (e[0]["code"], e[0]["cls"], e[0]["side"], e[0]["orientation"]) if e else None)
 else:
     print(err[-500:])
 mfe[1]["properties"]["lanes"] = 3
@@ -390,13 +393,24 @@ if signs:
 # ---------------------------------------------------------------- V12 T&I drawing style (styles/ti_details)
 from engine import writers as _w
 _sp = _w.load_style_pack("ti_details")
-case("V12.1", "T&I style pack loads: template, 25 block-map rows (T&I decisions of 13 Dec 2026), fixation post spec", (True, 25, "Galvanized steel post, Ø60.3 mm / 5 mm"),
+case("V12.1", "T&I style pack loads: template, 31 block-map rows (T&I decisions of 13 Dec 2026), fixation post spec", (True, 31, "Galvanized steel post, Ø60.3 mm / 5 mm"),
      (os.path.exists(_sp["template_path"]), len(_sp["block_map"]), _sp["fixation"]["post"]))
 from types import SimpleNamespace as _NS
 case("V12.4", "Bends (T&I, 13 Dec 2026): W1-1/W1-2 right -> TI-412, left -> TI-413; W1-3/W1-4 have no T&I block yet",
      ["TI-412", "TI-412", "TI-413", "TI-413", "", ""],
      [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
       (("W1-1", "right"), ("W1-2", "right"), ("W1-1", "left"), ("W1-2", "left"), ("W1-3", "left"), ("W1-4", "right"))])
+from engine.signs_master import template_blocks as _tb
+_tpl_blocks = _tb()
+case("V12.5", "Merging (T&I, 13 Dec 2026): W4-1 from right/left -> TI-410 R/L; W4-5 main road on left/right -> TI-411 R/L; TI-410 L in the template",
+     ["TI-410 R", "TI-410 L", "TI-411 R", "TI-411 L", True],
+     [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
+      (("W4-1", "entering roadway from the right"), ("W4-1", "entering roadway from the left"),
+       ("W4-5", "major roadway on the left"), ("W4-5", "major roadway on the right"))] + ["TI-410 L" in _tpl_blocks])
+case("V12.6", "Side roads (T&I, 13 Dec 2026): W2-2 left/right -> TI-402/TI-405; W2-7 right-then-left/left-then-right -> TI-404/TI-406; W2-1 -> TI-401; W2-4 -> TI-403",
+     ["TI-402", "TI-405", "TI-404", "TI-406", "TI-401", "TI-403"],
+     [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
+      (("W2-2", "left"), ("W2-2", "right"), ("W2-7", "right then left"), ("W2-7", "left then right"), ("W2-1", ""), ("W2-4", ""))])
 _d = tempfile.mkdtemp()
 _r = subprocess.run([sys.executable, "-m", "engine.run", "--input", "tests/networks/rural_highway.dxf", "--layers", "C-ROAD-CL",
                      "--settings", "tests/settings_default.json", "--overrides", "tests/overrides_rural_dxf.json", "--out", _d],

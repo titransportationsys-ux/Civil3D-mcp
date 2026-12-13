@@ -23,6 +23,8 @@
 | 13 Dec 2026 | W1-8 chevron right / left = TI-454 / TI-455 (Egyptian single chevron 454 / 455) | Block map and master list updated; approved |
 | 13 Dec 2026 | W1-6 large arrow right / left: no T&I block and no Egyptian equivalent | W1-6 draws the engine symbol; TI-456 / TI-457 (Egyptian chevron board) have no MUTCD link |
 | 13 Dec 2026 | W1-1 turn right and W1-2 curve right = TI-412 (Egyptian 412, single bend right); W1-1 turn left and W1-2 curve left = TI-413 (Egyptian 413, single bend left). W1-1 is marked check, W1-2 same | Template bend blocks renamed to match the code: the right-bend block (was TI-413) is now TI-412, the left-bend block (was TI-412 L) is now TI-413. Block map and master list updated; approved |
+| 13 Dec 2026 | Merging: W4-1 R / L (main road, traffic joins from the right / left) = TI-410 R / TI-410 L (Egyptian 410, right / left figure); W4-5 R / L (entering road, main road on its left / right) = TI-411 R / TI-411 L (Egyptian 411, right / left figure) | Block map and master list updated; approved. TI-410 L added to the template as a mirror copy of TI-410 R (a T&I drafter to check it). The engine places W4-5 on the entering road (2C.45-02/05) |
+| 13 Dec 2026 | Side roads: W2-2 side road on the left = TI-402 (Egyptian 402), on the right = TI-405 (Egyptian 405); W2-7 offset side roads, first right then left = TI-404 (Egyptian 404), first left then right = TI-406 (Egyptian 406); W2-1 = TI-401 (401) and W2-4 = TI-403 (403) confirmed | Block map and master list updated; approved. The engine does not place W2-7 yet. The catalogue notes for 404 and 406 were read the wrong way round and are corrected (the lower arm on the sign is the nearer side road) |
 | 13 Dec 2026 | Old bend links removed: W1-1 right to TI-410 R, W1-2 to TI-411 R / L (these are merging signs), W1-3 to TI-412 L and W1-4 to TI-413 | W1-3 and W1-4 draw the engine symbol until the double-bend decision; TI-410 R and TI-411 R / L have no MUTCD link until the merging decision |
 
 ## Conflicts with the T&I block map still open (decide before the next signing run)
@@ -34,11 +36,10 @@ The T&I block names carry Egyptian numbers, but for these blocks the code gives 
 | TI-414 (W1-5) | Winding road | **Double bend, first left** (5-3-4 ب) | Figure 414 viewed |
 | TI-415 (W7-1) | Steep descent | **Double bend, first right** (5-3-4 ب) | Figure 415 viewed |
 | TI-424 (W5-1) | Road narrows both sides | **End of dual carriageway** (5-3-6) | Figure 424 viewed; the code's "narrows both sides" is 423 |
-| TI-402 (W2-2 right) / TI-404 (W2-2 left) | Side road right / left | 402 = side road **left**; 404 = **staggered** side roads; side road right is 405 | Figures 402, 404, 405 viewed |
 
-Not linked yet (waiting on T&I): TI-410 R and TI-411 R / L (merging traffic, 5-3-3) have no MUTCD link; W1-3 and W1-4 (reverse turn / curve) have no T&I block.
+Not linked yet (waiting on T&I): W1-3 and W1-4 (reverse turn / curve) have no T&I block.
 
-Matches confirmed by the code: 301 STOP, 302 give way, 342 speed limit, 346 no right turn, 347 no left turn, 348 no U-turn, 401 crossroads, 403 T-junction, 416 two-way traffic.
+Matches confirmed by the code: 301 STOP, 302 give way, 342 speed limit, 346 no right turn, 347 no left turn, 348 no U-turn, 401 crossroads, 402 / 405 side road from the left / right, 403 T-junction, 404 / 406 staggered side roads, 416 two-way traffic.
 
 The T&I blocks themselves are drawn as the code draws these numbers (rendered from `styles/ti_details/template.dxf` and compared with the code figures, 13 Dec 2026): the errors are in the MUTCD links of the block map, not in the blocks. The one exception (the block named TI-413 drew a right bend, TI-412 L the left bend) was fixed on 13 Dec 2026 by renaming the two blocks: TI-412 now bends right and TI-413 bends left, as in the code. A side-by-side sheet (T&I block, MUTCD sign, code figure) was reviewed with T&I on 13 Dec 2026.
 
@@ -51,6 +52,7 @@ The T&I blocks themselves are drawn as the code draws these numbers (rendered fr
 5. **Variants shown only in figures** (direction or symbol not in the text, figure not yet viewed): 305/306, 322/323, 324/325, 426/446, 433/447, 441-443, 209-212, 213-223, 615-618.
 6. **Not in the transcript:** T&I sheet numbers 302+329, 326 and 439.
 7. **Open T&I item now covered by the code:** lane arrows 615-618, warning arrow 619 and warning line 614 (chapter 6) answer the "chevron and arrow pavement markings" item, once reviewed.
+8. **Section 5-3-2 and Table 5-7:** the text says signs 405 and 406 are used only where non-aligned side roads are closer than Table 5-7. 405 is a single side road; the staggered signs are 404 and 406, so this may be a misprint. Kept as the code words it; check against the printed code.
 
 ## Not yet done
 

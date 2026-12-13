@@ -476,6 +476,13 @@
   "result": "PASS"
  },
  {
+  "id": "V10.2b",
+  "case": "Ramp joins: entering roadway gets W4-5 Entering Roadway Merge (2C.45-02/05; T&I decision 13 Dec 2026), main road on its left",
+  "expected": "('W4-5', 'Optional', 'right', 'major roadway on the left')",
+  "actual": "('W4-5', 'Optional', 'right', 'major roadway on the left')",
+  "result": "PASS"
+ },
+ {
   "id": "V10.3",
   "case": "Ramp adds a lane (2+1 -> 3): W4-3 Recommended on the freeway; entering-road W4-3 Conditional (2C.46-01)",
   "expected": "[('W4-3', 'Conditional'), ('W4-3', 'Recommended')]",
@@ -498,9 +505,9 @@
  },
  {
   "id": "V12.1",
-  "case": "T&I style pack loads: template, 25 block-map rows (T&I decisions of 13 Dec 2026), fixation post spec",
-  "expected": "(True, 25, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
-  "actual": "(True, 25, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
+  "case": "T&I style pack loads: template, 31 block-map rows (T&I decisions of 13 Dec 2026), fixation post spec",
+  "expected": "(True, 31, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
+  "actual": "(True, 31, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
   "result": "PASS"
  },
  {
@@ -508,6 +515,20 @@
   "case": "Bends (T&I, 13 Dec 2026): W1-1/W1-2 right -> TI-412, left -> TI-413; W1-3/W1-4 have no T&I block yet",
   "expected": "['TI-412', 'TI-412', 'TI-413', 'TI-413', '', '']",
   "actual": "['TI-412', 'TI-412', 'TI-413', 'TI-413', '', '']",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.5",
+  "case": "Merging (T&I, 13 Dec 2026): W4-1 from right/left -> TI-410 R/L; W4-5 main road on left/right -> TI-411 R/L; TI-410 L in the template",
+  "expected": "['TI-410 R', 'TI-410 L', 'TI-411 R', 'TI-411 L', True]",
+  "actual": "['TI-410 R', 'TI-410 L', 'TI-411 R', 'TI-411 L', True]",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.6",
+  "case": "Side roads (T&I, 13 Dec 2026): W2-2 left/right -> TI-402/TI-405; W2-7 right-then-left/left-then-right -> TI-404/TI-406; W2-1 -> TI-401; W2-4 -> TI-403",
+  "expected": "['TI-402', 'TI-405', 'TI-404', 'TI-406', 'TI-401', 'TI-403']",
+  "actual": "['TI-402', 'TI-405', 'TI-404', 'TI-406', 'TI-401', 'TI-403']",
   "result": "PASS"
  },
  {

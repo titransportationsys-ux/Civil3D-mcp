@@ -847,14 +847,14 @@ rules:
 
 - id: MUTCD.2C.45.MERGE-ENTERING
   trigger: MERGE
-  device: W4-1
+  device: W4-5
   kind: sign
   provision: Option
   when: "t['role'] == 'entering'"
   provision_if:
     - {when: "t['equal']", provision: Guidance}
-  placement: {kind: advance, condition: A, from: node, side: right, note: "use W4-5 (Entering Roadway Merge) if the entering roadway curves before the merge (2C.45-05)"}
-  clause: "2C.45-02 (Option): a Merge sign may also be installed on the entering roadway. 2C.45-06 (Guidance): on each roadway where two roadways of about equal importance converge. Manual p.183"
+  placement: {kind: advance, condition: A, from: node, side: right}
+  clause: "2C.45-02 (Option): a Merge sign may also be installed on the side of the entering roadway. 2C.45-05 (Guidance): the Entering Roadway Merge (W4-5) sign should be used where the entering roadway curves before the merge. 2C.45-06 (Guidance): on each roadway where two roadways of about equal importance converge. T&I decision, 13 Dec 2026: the entering roadway always gets W4-5 (Egyptian 411). Manual p.183"
   verify: false
 
 - id: MUTCD.2C.46.ADDED-LANE-MAJOR
