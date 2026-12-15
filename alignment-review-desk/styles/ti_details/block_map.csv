@@ -5,7 +5,7 @@
 # 13 Dec 2026, T&I decision: W1-1 turn / W1-2 curve right -> TI-412 (Egyptian 412, single bend right); left -> TI-413 (Egyptian 413, single bend left). Template blocks renamed to match the code (old TI-413 drew the right bend, old TI-412 L the left). W1-3 and W1-4 have no T&I block until the double-bend decision; TI-410 R and TI-411 R/L: see the merging decision below.
 # 13 Dec 2026, T&I decision: W4-1 R/L (main road, traffic joins from the right/left) -> TI-410 R/L (Egyptian 410); W4-5 R/L (entering road; main road on its left/right) -> TI-411 R/L (Egyptian 411). TI-410 L is a mirror copy of TI-410 R, added to the template for the code's left figure. The engine places W4-5 on the entering road.
 # 13 Dec 2026, T&I decision: side roads. W2-2 side road on the left -> TI-402 (Egyptian 402), on the right -> TI-405 (Egyptian 405); W2-7 offset side roads, first right then left -> TI-404 (Egyptian 404), first left then right -> TI-406 (Egyptian 406); W2-1 -> TI-401 and W2-4 -> TI-403 confirmed. The engine does not place W2-7 yet (no trigger, and W2-7 carries no left/right orientation), so the W2-7 rows serve the master list until it does.
-# 15 Dec 2026, T&I decision: W1-3 / W1-4 / W1-5 first bend left -> TI-414 (Egyptian 414), first bend right -> TI-415 (Egyptian 415); W7-1 has no T&I block and no Egyptian equivalent; W4-2 right / left lane ends -> TI-421 / TI-422 (Egyptian 421 / 422), keyed 'right lane ends' / 'left lane ends' so the engine's unconfirmed 'CONFIRM which lane ends (left or right)' matches neither; W4-8 -> TI-423 (Egyptian 423), a new block built from TI-421 and TI-422, and TI-422 given the red border fill it lacked (copied from TI-421); W6-2 -> TI-424 (Egyptian 424), W6-1 -> TI-424 marked check; W6-3 -> TI-416 confirmed; W5-1 has no T&I block (engine symbol).
+# 15 Dec 2026, T&I decision: W1-3 / W1-4 / W1-5 first bend left -> TI-414 (Egyptian 414), first bend right -> TI-415 (Egyptian 415); W7-1 has no T&I block and no Egyptian equivalent; W4-2 right / left lane ends -> TI-421 / TI-422 (Egyptian 421 / 422), keyed 'right lane ends' / 'left lane ends' so the engine's unconfirmed 'CONFIRM which lane ends (left or right)' matches neither; W4-8 -> TI-423 (Egyptian 423), a new block built from TI-421 and TI-422, and TI-422 given the red border fill it lacked (copied from TI-421); W6-2 -> TI-424 (Egyptian 424), W6-1 -> TI-424 confirmed by T&I (W6-1 and W6-2 both use 424; Code 5-3-6, Figure 5-7); W6-3 -> TI-416 confirmed, used with 424; W5-1 has no T&I block (engine symbol).
 mutcd_code,when,block,block_meaning,match,approved
 R1-1,,TI-301,STOP (Egyptian sign 301),same,yes
 R1-2,,TI-302,Give way / YIELD (302),same,yes
@@ -20,7 +20,7 @@ W11-2,,PEDESTRIAN SIGN,Pedestrian crossing warning,same,yes
 W17-1,,speed hump,Speed hump warning,same,yes
 W6-3,,TI-416,Two-way traffic (416),same,yes
 W6-2,,TI-424,End of dual carriageway (Egyptian 424),same,yes
-W6-1,,TI-424,"End of dual carriageway (Egyptian 424); W6-1 marks where a divided highway begins, T&I to confirm",check,yes
+W6-1,,TI-424,"End of dual carriageway (Egyptian 424); T&I confirmed 15 Dec 2026 that W6-1 and W6-2 both use 424 (Code 5-3-6, Figure 5-7)",same,yes
 W1-1,orient=right,TI-412,Single bend right (Egyptian 412),check,yes
 W1-2,orient=right,TI-412,Single bend right (Egyptian 412),same,yes
 W1-1,orient=left,TI-413,Single bend left (Egyptian 413),check,yes

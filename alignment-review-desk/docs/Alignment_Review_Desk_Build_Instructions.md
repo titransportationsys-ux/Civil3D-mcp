@@ -264,7 +264,7 @@ Windows: use `^` for line continuation in cmd, or put the command on one line in
 - Columns: mutcd_code, when (optional condition), block (T&I block name), block_meaning, match (same or check), approved (yes or no).
 - Only rows with approved = yes are used. Others draw the engine's own symbol.
 - `same` rows: same meaning and shape family. `check` rows: close equivalents that T&I must confirm.
-- As of 28 Oct 2026: all 28 rows approved, including 13 `check` rows, "for now". Revisit list: T&I to confirm the 13 `check` rows.
+- As of 28 Oct 2026: all 28 rows approved, including 13 `check` rows, "for now". Since 15 Dec 2026: 39 rows after the T&I decisions of 13 and 15 Dec 2026; 2 `check` rows left (W1-1 right / left, approved).
 - Block name `speed hump` (renamed from `sprrd hump`). The name must match the block inside `template.dxf` exactly. Rename both together. Check that the block inserts after a run.
 
 ### 10.3 Sign-indicator symbol
@@ -382,7 +382,7 @@ Body sections, in this order:
 
 1. Egyptian code: user to upload the Egyptian PDF into the project; then extract sign and marking rules (Egyptian numbering).
 2. Egyptian sign numbers: add the other numbers from the signs details sheet (204, 305–307, 324–325, 405) to the block map labels; check names against the printed code.
-3. T&I block map: confirm the 13 `check` rows.
+3. T&I block map: decide whether the 2 approved `check` rows (W1-1 right / left) can be marked `same`.
 4. SHC (KSA) signs: re-attach the five snaps; map the SHC signs; add the SHC code set as a separate rulebook.
 5. Chevron and arrow placement: implement TI-614 to TI-619 and L13-1 to L13-6 placement in the DXF output.
 6. Sign-indicator symbol placement: applied at 12 Wyte points (J01–J06, D01–D05, D07). Confirm the placement rule for future areas.

@@ -429,6 +429,8 @@ case("V12.10", "Template (15 Dec 2026): TI-423 present with a red border fill; T
      [(1, 2)] * 3, [(sum(1 for e in _tdoc.blocks[n] if e.dxftype() == "HATCH" and e.dxf.color == 1),
                      sum(1 for e in _tdoc.blocks[n] if e.dxftype() == "HATCH" and e.dxf.color == 18)) if n in _tdoc.blocks else None
                     for n in ("TI-421", "TI-422", "TI-423")])
+case("V12.11", "Block map (T&I, 15 Dec 2026): W6-1 -> TI-424 confirmed (Code 5-3-6, Figure 5-7); only W1-1 right / left stay 'check'",
+     [("W1-1", "orient=left"), ("W1-1", "orient=right")], sorted((r["mutcd_code"], r["when"]) for r in _sp["block_map"] if r["match"] == "check"))
 _d = tempfile.mkdtemp()
 _r = subprocess.run([sys.executable, "-m", "engine.run", "--input", "tests/networks/rural_highway.dxf", "--layers", "C-ROAD-CL",
                      "--settings", "tests/settings_default.json", "--overrides", "tests/overrides_rural_dxf.json", "--out", _d],

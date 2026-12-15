@@ -560,6 +560,13 @@
   "result": "PASS"
  },
  {
+  "id": "V12.11",
+  "case": "Block map (T&I, 15 Dec 2026): W6-1 -> TI-424 confirmed (Code 5-3-6, Figure 5-7); only W1-1 right / left stay 'check'",
+  "expected": "[('W1-1', 'orient=left'), ('W1-1', 'orient=right')]",
+  "actual": "[('W1-1', 'orient=left'), ('W1-1', 'orient=right')]",
+  "result": "PASS"
+ },
+ {
   "id": "V12.2",
   "case": "Output DXF: signs on TI-Signs, T&I line types and dim style present, details copied, no audit errors",
   "expected": "(True, True, True, True, False)",
