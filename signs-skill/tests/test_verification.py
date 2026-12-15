@@ -393,13 +393,13 @@ if signs:
 # ---------------------------------------------------------------- V12 T&I drawing style (styles/ti_details)
 from engine import writers as _w
 _sp = _w.load_style_pack("ti_details")
-case("V12.1", "T&I style pack loads: template, 31 block-map rows (T&I decisions of 13 Dec 2026), fixation post spec", (True, 31, "Galvanized steel post, Ø60.3 mm / 5 mm"),
+case("V12.1", "T&I style pack loads: template, 39 block-map rows (T&I decisions of 13 and 15 Dec 2026), fixation post spec", (True, 39, "Galvanized steel post, Ø60.3 mm / 5 mm"),
      (os.path.exists(_sp["template_path"]), len(_sp["block_map"]), _sp["fixation"]["post"]))
 from types import SimpleNamespace as _NS
-case("V12.4", "Bends (T&I, 13 Dec 2026): W1-1/W1-2 right -> TI-412, left -> TI-413; W1-3/W1-4 have no T&I block yet",
-     ["TI-412", "TI-412", "TI-413", "TI-413", "", ""],
+case("V12.4", "Bends (T&I, 13 Dec 2026): W1-1/W1-2 right -> TI-412, left -> TI-413",
+     ["TI-412", "TI-412", "TI-413", "TI-413"],
      [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
-      (("W1-1", "right"), ("W1-2", "right"), ("W1-1", "left"), ("W1-2", "left"), ("W1-3", "left"), ("W1-4", "right"))])
+      (("W1-1", "right"), ("W1-2", "right"), ("W1-1", "left"), ("W1-2", "left"))])
 from engine.signs_master import template_blocks as _tb
 _tpl_blocks = _tb()
 case("V12.5", "Merging (T&I, 13 Dec 2026): W4-1 from right/left -> TI-410 R/L; W4-5 main road on left/right -> TI-411 R/L; TI-410 L in the template",
@@ -411,6 +411,24 @@ case("V12.6", "Side roads (T&I, 13 Dec 2026): W2-2 left/right -> TI-402/TI-405; 
      ["TI-402", "TI-405", "TI-404", "TI-406", "TI-401", "TI-403"],
      [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
       (("W2-2", "left"), ("W2-2", "right"), ("W2-7", "right then left"), ("W2-7", "left then right"), ("W2-1", ""), ("W2-4", ""))])
+case("V12.7", "Double bends (T&I, 15 Dec 2026): W1-3/W1-4/W1-5 first bend left -> TI-414, right -> TI-415; W7-1 no block",
+     ["TI-414", "TI-414", "TI-414", "TI-415", "TI-415", "TI-415", ""],
+     [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
+      (("W1-3", "left"), ("W1-4", "left"), ("W1-5", "left"), ("W1-3", "right"), ("W1-4", "right"), ("W1-5", "right"), ("W7-1", ""))])
+case("V12.8", "Narrows and dual c/w (T&I, 15 Dec 2026): W4-2 right/left lane ends -> TI-421/TI-422, unconfirmed W4-2 -> none; W4-8 -> TI-423; W6-2/W6-1 -> TI-424; W6-3 -> TI-416; W5-1 none",
+     ["TI-421", "TI-422", "", "TI-423", "TI-424", "TI-424", "TI-416", ""],
+     [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
+      (("W4-2", "right lane ends"), ("W4-2", "left lane ends"), ("W4-2", "CONFIRM which lane ends (left or right)"), ("W4-8", ""),
+       ("W6-2", ""), ("W6-1", ""), ("W6-3", ""), ("W5-1", ""))])
+from engine import signs_master as _sm
+case("V12.9", "Master list: no link conflicts with the Egyptian code after the T&I decisions of 15 Dec 2026", 0,
+     sum(r["egypt_code_verified"] == "conflict" for r in _sm.load_links()))
+import ezdxf as _ez
+_tdoc = _ez.readfile(_sp["template_path"])
+case("V12.10", "Template (15 Dec 2026): TI-423 present with a red border fill; TI-421, TI-422 and TI-423 each have one red border fill and two black bars",
+     [(1, 2)] * 3, [(sum(1 for e in _tdoc.blocks[n] if e.dxftype() == "HATCH" and e.dxf.color == 1),
+                     sum(1 for e in _tdoc.blocks[n] if e.dxftype() == "HATCH" and e.dxf.color == 18)) if n in _tdoc.blocks else None
+                    for n in ("TI-421", "TI-422", "TI-423")])
 _d = tempfile.mkdtemp()
 _r = subprocess.run([sys.executable, "-m", "engine.run", "--input", "tests/networks/rural_highway.dxf", "--layers", "C-ROAD-CL",
                      "--settings", "tests/settings_default.json", "--overrides", "tests/overrides_rural_dxf.json", "--out", _d],

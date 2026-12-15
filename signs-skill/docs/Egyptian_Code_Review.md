@@ -25,21 +25,16 @@
 | 13 Dec 2026 | W1-1 turn right and W1-2 curve right = TI-412 (Egyptian 412, single bend right); W1-1 turn left and W1-2 curve left = TI-413 (Egyptian 413, single bend left). W1-1 is marked check, W1-2 same | Template bend blocks renamed to match the code: the right-bend block (was TI-413) is now TI-412, the left-bend block (was TI-412 L) is now TI-413. Block map and master list updated; approved |
 | 13 Dec 2026 | Merging: W4-1 R / L (main road, traffic joins from the right / left) = TI-410 R / TI-410 L (Egyptian 410, right / left figure); W4-5 R / L (entering road, main road on its left / right) = TI-411 R / TI-411 L (Egyptian 411, right / left figure) | Block map and master list updated; approved. TI-410 L added to the template as a mirror copy of TI-410 R (a T&I drafter to check it). The engine places W4-5 on the entering road (2C.45-02/05) |
 | 13 Dec 2026 | Side roads: W2-2 side road on the left = TI-402 (Egyptian 402), on the right = TI-405 (Egyptian 405); W2-7 offset side roads, first right then left = TI-404 (Egyptian 404), first left then right = TI-406 (Egyptian 406); W2-1 = TI-401 (401) and W2-4 = TI-403 (403) confirmed | Block map and master list updated; approved. The engine does not place W2-7 yet. The catalogue notes for 404 and 406 were read the wrong way round and are corrected (the lower arm on the sign is the nearer side road) |
+| 15 Dec 2026 | Double bends: W1-3 reverse turn, W1-4 reverse curve and W1-5 winding road with the first bend left = TI-414 (Egyptian 414), first bend right = TI-415 (Egyptian 415). W7-1 hill: no T&I block and no Egyptian equivalent. Road narrows: W4-2 right lane ends = TI-421 (Egyptian 421), left lane ends = TI-422 (Egyptian 422); W4-8 single lane transition = TI-423 (Egyptian 423). End of dual carriageway: W6-2 = TI-424 (Egyptian 424), also W6-1 (marked check); W6-3 = TI-416 (416) confirmed | Block map and master list updated; approved. The three conflicting links are closed: W5-1 road narrows and W7-1 hill now draw the engine symbol. W1-5 now carries left / right (MUTCD 2A.09-02 allows mirror images); the engine does not place W1-5. The engine does not know which lane ends, so W4-2 draws the engine symbol until the side is set. TI-423 is a new template block built from TI-421 and TI-422, and TI-422 was given the red border fill it lacked (copied from TI-421); a T&I drafter to check both |
 | 13 Dec 2026 | Old bend links removed: W1-1 right to TI-410 R, W1-2 to TI-411 R / L (these are merging signs), W1-3 to TI-412 L and W1-4 to TI-413 | W1-3 and W1-4 draw the engine symbol until the double-bend decision; TI-410 R and TI-411 R / L have no MUTCD link until the merging decision |
 
-## Conflicts with the T&I block map still open (decide before the next signing run)
+## Conflicts with the T&I block map
 
-The T&I block names carry Egyptian numbers, but for these blocks the code gives the number a different meaning. The block map rows stay approved "for now" until T&I decides; the master list notes each one.
+None open. The last three (TI-414 linked as winding road, TI-415 as steep descent, TI-424 as road narrows; the code gives these numbers double bend first left, double bend first right and end of dual carriageway) were decided on 15 Dec 2026 (see Decided).
 
-| T&I block | T&I meaning (block map) | Code 104-2020 meaning | Evidence |
-|---|---|---|---|
-| TI-414 (W1-5) | Winding road | **Double bend, first left** (5-3-4 ب) | Figure 414 viewed |
-| TI-415 (W7-1) | Steep descent | **Double bend, first right** (5-3-4 ب) | Figure 415 viewed |
-| TI-424 (W5-1) | Road narrows both sides | **End of dual carriageway** (5-3-6) | Figure 424 viewed; the code's "narrows both sides" is 423 |
+Still to check: the new TI-423 block (road narrows on both sides, Egyptian 423, linked to W4-8) and the red border fill added to TI-422, both built on 15 Dec 2026 from T&I's own blocks, by a T&I drafter; TI-424 has no red border fill. W6-1 to TI-424 is marked check (W6-1 warns that a divided highway begins; 424 is the end of a dual carriageway).
 
-Not linked yet (waiting on T&I): W1-3 and W1-4 (reverse turn / curve) have no T&I block.
-
-Matches confirmed by the code: 301 STOP, 302 give way, 342 speed limit, 346 no right turn, 347 no left turn, 348 no U-turn, 401 crossroads, 402 / 405 side road from the left / right, 403 T-junction, 404 / 406 staggered side roads, 416 two-way traffic.
+Matches confirmed by the code: 301 STOP, 302 give way, 342 speed limit, 346 no right turn, 347 no left turn, 348 no U-turn, 401 crossroads, 402 / 405 side road from the left / right, 403 T-junction, 404 / 406 staggered side roads, 414 / 415 double bend first left / right, 416 two-way traffic, 421 / 422 road narrows from the right / left, 424 end of dual carriageway.
 
 The T&I blocks themselves are drawn as the code draws these numbers (rendered from `styles/ti_details/template.dxf` and compared with the code figures, 13 Dec 2026): the errors are in the MUTCD links of the block map, not in the blocks. The one exception (the block named TI-413 drew a right bend, TI-412 L the left bend) was fixed on 13 Dec 2026 by renaming the two blocks: TI-412 now bends right and TI-413 bends left, as in the code. A side-by-side sheet (T&I block, MUTCD sign, code figure) was reviewed with T&I on 13 Dec 2026.
 

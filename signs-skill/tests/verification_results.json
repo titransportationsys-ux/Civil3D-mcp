@@ -505,16 +505,16 @@
  },
  {
   "id": "V12.1",
-  "case": "T&I style pack loads: template, 31 block-map rows (T&I decisions of 13 Dec 2026), fixation post spec",
-  "expected": "(True, 31, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
-  "actual": "(True, 31, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
+  "case": "T&I style pack loads: template, 39 block-map rows (T&I decisions of 13 and 15 Dec 2026), fixation post spec",
+  "expected": "(True, 39, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
+  "actual": "(True, 39, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
   "result": "PASS"
  },
  {
   "id": "V12.4",
-  "case": "Bends (T&I, 13 Dec 2026): W1-1/W1-2 right -> TI-412, left -> TI-413; W1-3/W1-4 have no T&I block yet",
-  "expected": "['TI-412', 'TI-412', 'TI-413', 'TI-413', '', '']",
-  "actual": "['TI-412', 'TI-412', 'TI-413', 'TI-413', '', '']",
+  "case": "Bends (T&I, 13 Dec 2026): W1-1/W1-2 right -> TI-412, left -> TI-413",
+  "expected": "['TI-412', 'TI-412', 'TI-413', 'TI-413']",
+  "actual": "['TI-412', 'TI-412', 'TI-413', 'TI-413']",
   "result": "PASS"
  },
  {
@@ -529,6 +529,34 @@
   "case": "Side roads (T&I, 13 Dec 2026): W2-2 left/right -> TI-402/TI-405; W2-7 right-then-left/left-then-right -> TI-404/TI-406; W2-1 -> TI-401; W2-4 -> TI-403",
   "expected": "['TI-402', 'TI-405', 'TI-404', 'TI-406', 'TI-401', 'TI-403']",
   "actual": "['TI-402', 'TI-405', 'TI-404', 'TI-406', 'TI-401', 'TI-403']",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.7",
+  "case": "Double bends (T&I, 15 Dec 2026): W1-3/W1-4/W1-5 first bend left -> TI-414, right -> TI-415; W7-1 no block",
+  "expected": "['TI-414', 'TI-414', 'TI-414', 'TI-415', 'TI-415', 'TI-415', '']",
+  "actual": "['TI-414', 'TI-414', 'TI-414', 'TI-415', 'TI-415', 'TI-415', '']",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.8",
+  "case": "Narrows and dual c/w (T&I, 15 Dec 2026): W4-2 right/left lane ends -> TI-421/TI-422, unconfirmed W4-2 -> none; W4-8 -> TI-423; W6-2/W6-1 -> TI-424; W6-3 -> TI-416; W5-1 none",
+  "expected": "['TI-421', 'TI-422', '', 'TI-423', 'TI-424', 'TI-424', 'TI-416', '']",
+  "actual": "['TI-421', 'TI-422', '', 'TI-423', 'TI-424', 'TI-424', 'TI-416', '']",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.9",
+  "case": "Master list: no link conflicts with the Egyptian code after the T&I decisions of 15 Dec 2026",
+  "expected": "0",
+  "actual": "0",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.10",
+  "case": "Template (15 Dec 2026): TI-423 present with a red border fill; TI-421, TI-422 and TI-423 each have one red border fill and two black bars",
+  "expected": "[(1, 2), (1, 2), (1, 2)]",
+  "actual": "[(1, 2), (1, 2), (1, 2)]",
   "result": "PASS"
  },
  {

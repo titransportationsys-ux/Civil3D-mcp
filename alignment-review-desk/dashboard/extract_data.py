@@ -62,7 +62,7 @@ def main():
     except OSError: pass
     mut, egy = sm.load_catalog("mutcd_11e"), sm.load_catalog("egypt")
     data["cat"] = [[c, r["official_name"], r["family"], sec.get(c, ""), r.get("shape", "")] for c, r in mut.items()]
-    data["egy"] = [[c, r["ti_blocks"]] for c, r in egy.items()]
+    data["egy"] = [[c, r["ti_blocks"], r.get("name_en", ""), r.get("name_ar", "")] for c, r in egy.items()]
     data["mlinks"] = [[r["master_id"], r["mutcd_code"], r["when"], r["egypt_code"], r["shc_code"], r["ti_block"], r["match"], r["approved"], r["approved_by"], r["note"]] for r in sm.load_links()]
     with open(os.path.join(ROOT, "styles", "ti_details", "block_map.csv"), encoding="utf-8") as fh:
         data["bmap"] = [[r["mutcd_code"], r["when"], r["block"]] for r in csv.DictReader(l for l in fh if not l.startswith("#")) if r["approved"].lower() == "yes"]

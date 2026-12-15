@@ -1,13 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <title>Alignment Review Desk</title>
 <style>
-/* Layout: one working surface. Header (T&I logo, file, run) + seven tabs: Overview, Map, Signs, Catalogue, Setup, Export, Methods.
+/* Layout: one working surface. Header (T&I logo, file, run) + eight tabs: Overview, Map, Signs, Junctions, Catalogue, Setup, Export, Methods.
    Palette: T&I brand (Primary Green chrome, Charcoal headings, Neutral Tint paper). Red and amber mean "wrong" and "check" only; OK signs stay quiet slate. */
 :root{
   --bg:#F4F6F5; --panel:#FFFFFF; --ink:#1A1F1C; --head:#434343; --muted:#6E6E6E; --line:#D9DFDC; --soft:#EAEFEC;
@@ -28,7 +25,7 @@
   --pal0:#5C9DFF; --pal1:#3DDC84; --pal2:#FF5CB8; --pal3:#FF8A1F; --pal4:#B79BFF; --pal5:#35D6F0; --pal6:#D19A5C; --pal7:#FFD60A; color-scheme:dark;}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-body);padding:0 max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left))}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-body);padding:0 max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
 .wrap{max-width:1280px;margin:0 auto}
 header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 0 10px}
 .logoBox{display:block;margin:0 0 8px}
@@ -94,9 +91,9 @@ tr.pick{cursor:pointer} tr.pick:hover td{background:var(--soft)} tr.sel td{backg
 .mapwrap:fullscreen{height:100vh;border:0;border-radius:0}
 .sel .t{font:600 22px/1.15 var(--f-display);letter-spacing:.02em}
 .dec{display:inline-flex} .dec button{border-radius:0;margin-left:-1px;min-height:30px;padding:4px 10px} .dec button:first-child{border-radius:4px 0 0 4px;margin-left:0} .dec button:last-child{border-radius:0 4px 4px 0}
-.dec button[aria-pressed=true].keep{background:var(--okc);color:#fff;border-color:var(--okc)}
-.dec button[aria-pressed=true].fix{background:var(--check);color:#fff;border-color:var(--check)}
-.dec button[aria-pressed=true].remove{background:var(--wrong);color:#fff;border-color:var(--wrong)}
+.dec button[aria-pressed=true].keep{background:var(--okc);color:var(--bg);border-color:var(--okc)}
+.dec button[aria-pressed=true].fix{background:var(--check);color:var(--bg);border-color:var(--check)}
+.dec button[aria-pressed=true].remove{background:var(--wrong);color:var(--bg);border-color:var(--wrong)}
 .form{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px 20px}
 .form label{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .notice{border-left:3px solid var(--check);background:var(--soft);padding:8px 12px;margin-bottom:12px;font-size:13px}
@@ -109,15 +106,29 @@ tr.pick{cursor:pointer} tr.pick:hover td{background:var(--soft)} tr.sel td{backg
 .flow .ft{font:700 12px var(--f-body);fill:var(--ink)} .flow .fs{font:11px var(--f-body);fill:var(--muted)} .flow .fl{font:11px var(--f-mono);fill:var(--muted)} .flow .fn{font:700 11px var(--f-mono);fill:var(--accent)}
 .flow .fa{fill:none;stroke:var(--muted);stroke-width:1.6} .flow .fa.l{stroke:var(--check);stroke-dasharray:5 4}
 .who{font:700 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;border-radius:3px;background:var(--soft);color:var(--muted);margin-right:6px;white-space:nowrap}
+.fig svg[aria-label$=schematic]{max-width:150px}
+details.card>summary{cursor:pointer}
 .who.you{background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--ink)} .fig text{fill:var(--ink);font:12px var(--f-body)}
 textarea.out{width:100%;min-height:150px;font:12px/1.4 var(--f-mono)}
+.fx{margin:0} .figscroll{overflow-x:auto} .fx svg{display:block;width:100%;min-width:700px;height:auto;color:var(--ink)}
+.fx .fb{fill:var(--panel);stroke:var(--line);stroke-width:1.5} .fx .fb.k{stroke:var(--accent);stroke-width:2} .fx .fb.bar{fill:var(--soft)}
+.fx text{font:12px var(--f-body);fill:var(--ink)} .fx .ft{font:600 13px var(--f-body);text-anchor:middle} .fx .fs{text-anchor:middle;fill:var(--muted);font-size:11.5px}
+.fx .fl{fill:var(--muted);font:11px var(--f-mono)} .fx .fa{fill:none;stroke:currentColor;stroke-width:1.5} .fx .fd{stroke-dasharray:5 4}
+.fx .fb.pl{stroke:var(--accent);stroke-dasharray:6 4;stroke-width:2}
+.fx figcaption{font-size:12px;color:var(--muted);margin-top:10px;max-width:90ch}
+.vtab td{vertical-align:top;font-size:13px} .vtab td.mono{white-space:nowrap} .vtab .vgrp td{font-weight:700;background:var(--soft)} .vfail{color:var(--wrong);font:12px/1.5 var(--f-mono);margin:4px 0;overflow-wrap:anywhere}
+.lsteps{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:10px 0 0;padding:0;list-style:none} .lsteps li{display:flex;align-items:center;gap:6px;font-size:12.5px} .lsteps li b{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--accent);color:var(--accent);border-radius:50%;font:600 12px var(--f-body)} .lsteps li+li::before{content:'\2192';color:var(--muted);margin:0 6px 0 2px}
+.st{display:inline-flex;vertical-align:middle} .st button{border-radius:0;margin-left:-1px;padding:2px 8px;min-height:24px;font-size:12px} .st button:first-child{border-radius:4px 0 0 4px;margin-left:0} .st button:last-child{border-radius:0 4px 4px 0} .st button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.kpi{text-align:left;min-height:0;font:inherit;color:inherit;border-radius:6px;border-left-width:4px} button.kpi:hover{border-color:var(--muted)}
+details.acc>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px} details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::before{content:'\25B8';color:var(--accent);font-size:14px;transition:transform .15s} details.acc[open]>summary::before{transform:rotate(90deg)}
+details.acc>summary h2{margin:0} .accbody{margin-top:12px} .grid2>details.acc{align-self:start}
+th.s:focus-visible{outline-offset:-2px}
 .empty{padding:28px;text-align:center;color:var(--muted)}
 [hidden]{display:none!important}
 @media (max-width:560px){h1{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
 <div class="wrap">
 <header>
   <h1><span class="logoBox"><img id="logo" class="logo" alt="Talaat &amp; Imam Consulting Engineers"></span>Alignment Review Desk<small id="sub">Check the signs in a signing DXF against the MUTCD, Egyptian and SHC catalogue. Only problem areas are marked.</small></h1>
@@ -136,10 +147,14 @@ textarea.out{width:100%;min-height:150px;font:12px/1.4 var(--f-mono)}
 <nav class="tabs" role="tablist" id="tabs">
   <button role="tab" data-v="overview">Overview</button>
   <button role="tab" data-v="map">Map</button>
+  <button role="tab" data-v="curves">HZ curves</button>
   <button role="tab" data-v="signs">Signs<span class="n" id="nSigns"></span></button>
+  <button role="tab" data-v="jn">Junctions<span class="n" id="nJn"></span></button>
   <button role="tab" data-v="setup">Setup</button>
   <button role="tab" data-v="export">Export</button>
   <button role="tab" data-v="method">Methods</button>
+  <button role="tab" data-v="flow">Flow</button>
+  <button role="tab" data-v="verify">Verify</button>
   <button role="tab" data-v="cat">Catalogue</button>
 </nav>
 
@@ -157,10 +172,10 @@ textarea.out{width:100%;min-height:150px;font:12px/1.4 var(--f-mono)}
     <input type="search" id="mapSearch" placeholder="Find sign, e.g. S0020" size="18" aria-label="Find a sign by ID">
     <button id="btnMeasure" aria-pressed="false">Measure</button>
     <form id="gotoForm" class="hbar" style="gap:4px"><input type="text" id="gotoIn" placeholder="Go to E, N" size="20" aria-label="Go to E, N"><button type="submit">Go</button></form>
-    <button id="btnFs">Fullscreen</button><span class="mono small muted" id="measureOut"></span>
+    <button id="btnFs">Fullscreen</button><span class="mono small muted" id="measureOut" role="status"></span><span class="small muted">Keys: J next finding, K previous</span>
   </div>
   <div class="mapwrap" id="mapwrap">
-    <canvas id="cv"></canvas>
+    <canvas id="cv" role="img" aria-label="Map of the signs and their findings. The Signs tab lists the same signs as a table."></canvas>
     <div class="legend" id="legend"></div>
     <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button><button id="zfit" aria-label="Fit drawing" style="font-size:12px">Fit</button></div>
     <div class="tip" id="tip"></div><div class="coord" id="coord"></div>
@@ -168,11 +183,15 @@ textarea.out{width:100%;min-height:150px;font:12px/1.4 var(--f-mono)}
   <div class="card sel" id="selCard" style="margin-top:12px" hidden></div>
 </section>
 
+<section id="v-curves" hidden><div id="curveCheck"></div><div id="v-sight"></div></section>
 <section id="v-signs" hidden></section>
+<section id="v-jn" hidden></section>
 <section id="v-cat" hidden></section>
 <section id="v-setup" hidden></section>
 <section id="v-export" hidden></section>
 <section id="v-method" hidden class="method"></section>
+<section id="v-flow" hidden></section>
+<section id="v-verify" hidden></section>
 </div>
 
 <script>
@@ -183,7 +202,8 @@ const LOGO = "/*LOGO*/";
 "use strict";
 /* ================= helpers ================= */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const numOf = id => { const m = /(\d+)\D*$/.exec(id || ''); return m ? parseInt(m[1], 10) : NaN; };   // the running number at the end of a sign ID
 const hyp = Math.hypot;
 const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
 function projSeg(px, py, ax, ay, bx, by) {
@@ -212,7 +232,7 @@ function bulgePoly(vs, closed) {
 }
 function parseDxf(text) {
   const L = text.split(/\r?\n/), n = L.length, ents = [], skipped = {};
-  let i = 0, section = '', expect = false, cur = null, poly = null;
+  let i = 0, section = '', expect = false, cur = null, poly = null, hv = '', units = null;
   const g1 = (g, c) => { for (const p of g) if (p[0] === c) return p[1]; };
   const num = (g, c, d) => { const v = g1(g, c); return v === undefined ? d : parseFloat(v); };
   const base = (t, g) => ({ type: t, layer: (g1(g, 8) || '0').trim() });
@@ -226,7 +246,9 @@ function parseDxf(text) {
       let sw = (num(g, 51, 0) - num(g, 50, 0)) * Math.PI / 180; while (sw <= 0) sw += 2 * Math.PI;
       ents.push({ ...base(t, g), pts: arcPts(num(g, 10, 0), num(g, 20, 0), num(g, 40, 0), num(g, 50, 0) * Math.PI / 180, sw) });
     } else if (t === 'INSERT') ents.push({ ...base(t, g), name: (g1(g, 2) || '').trim(), x: num(g, 10, 0), y: num(g, 20, 0), rot: num(g, 50, 0) });
-    else if (t === 'TEXT') ents.push({ ...base(t, g), text: (g1(g, 1) || '').trim(), x: num(g, 10, 0), y: num(g, 20, 0) });
+    else if (t === 'CIRCLE') ents.push({ ...base(t, g), pts: arcPts(num(g, 10, 0), num(g, 20, 0), num(g, 40, 0), 0, 2 * Math.PI) });
+    else if (t === 'MTEXT') { const raw = g.filter(q => q[0] === 3).map(q => q[1]).join('') + (g1(g, 1) || ''); ents.push({ ...base('TEXT', g), text: raw.replace(/\\P/g, ' ').replace(/\\[A-Za-z][^;\\]*;/g, '').replace(/[{}]/g, '').replace(/\\\\/g, '\\').trim(), x: num(g, 10, 0), y: num(g, 20, 0) }); }
+    else if (t === 'TEXT' || t === 'ATTRIB') ents.push({ ...base('TEXT', g), text: (g1(g, 1) || '').trim(), x: num(g, 10, 0), y: num(g, 20, 0) });
     else if (t === 'POLYLINE') poly = { g, vs: [] };
     else if (t === 'VERTEX' && poly) poly.vs.push({ x: num(g, 10, 0), y: num(g, 20, 0), b: num(g, 42, 0) });
     else if (t === 'SEQEND' && poly) { if (poly.vs.length > 1) ents.push({ ...base('POLYLINE', poly.g), pts: bulgePoly(poly.vs, (num(poly.g, 70, 0) & 1) === 1) }); poly = null; }
@@ -235,6 +257,7 @@ function parseDxf(text) {
   const flush = () => { if (cur && section === 'ENTITIES') entity(cur); cur = null; };
   while (i + 1 < n) {
     const code = parseInt(L[i], 10), val = L[i + 1]; i += 2;
+    if (section === 'HEADER') { if (code === 9) hv = val.trim(); else if (hv === '$INSUNITS' && code === 70) { units = parseInt(val, 10); hv = ''; } }
     if (code === 0) {
       flush(); const v = val.trim();
       if (v === 'SECTION') { expect = true; continue; } if (v === 'ENDSEC') { section = ''; continue; }
@@ -242,7 +265,7 @@ function parseDxf(text) {
     } else if (expect && code === 2) { section = val.trim(); expect = false; }
     else if (cur) cur.g.push([code, val]);
   }
-  flush(); return { ents, skipped };
+  flush(); return { ents, skipped, units };
 }
 
 /* ================= network from centrelines (uploaded drawings) ================= */
@@ -353,7 +376,7 @@ function analyse(raw, P) {
   const segs = []; net.links.forEach(l => { for (let k = 0; k < l.p.length - 1; k++) segs.push([l, l.p[k], l.p[k + 1]]); });
   const kerbSegs = []; (raw.kerb || []).forEach(pl => { for (let k = 0; k < pl.length - 1; k++) kerbSegs.push([pl[k], pl[k + 1]]); });
   const byPoint = {}; sg.forEach(o => { const k = f1(o.it[1]) + ',' + f1(o.it[2]); (byPoint[k] = byPoint[k] || []).push(o); });
-  const signs = [];
+  const signs = [], keyN = {};
   for (const o of sg) {
     const code = o.code, info = catMap[code] || [code, '(not in catalogue)', '', '', ''], x = o.it[1], y = o.it[2], block = o.it[0], pk = f1(x) + ',' + f1(y), here = byPoint[pk];
     let best = null; for (const [l, a, b] of segs) { const r = projSeg(x, y, a[0], a[1], b[0], b[1]); if (!best || r.d < best.d) best = { d: r.d, l, qx: r.qx, qy: r.qy, a, b }; }
@@ -370,27 +393,27 @@ function analyse(raw, P) {
     const flags = [], ap = approved[code] || new Set();
     if (block.startsWith('TI-') && !ap.has(block)) flags.push({ id: 'block', sev: 'wrong', txt: 'T&I block ' + block + ' is not approved for ' + code });
     if (gap !== null && gap < 0) flags.push({ id: 'inside', sev: 'wrong', txt: 'Inside the kerb line by ' + f1(-gap) + ' m (on the carriageway side)' });
-    else if (gap !== null && gap < 0.30) flags.push({ id: 'offset', sev: 'check', txt: 'Only ' + (Math.round(gap * 100) / 100).toFixed(2) + ' m beyond the kerb (minimum 0.30 m, T&I default 0.61 m)' });
+    else if (gap !== null && gap < P.minGap) flags.push({ id: 'offset', sev: 'check', txt: 'Only ' + (Math.round(gap * 100) / 100).toFixed(2) + ' m beyond the kerb (limit ' + P.minGap.toFixed(2) + ' m, T&I default 0.61 m)' });
     if (turn !== null) {
-      if (Math.abs(turn) < 8) flags.push({ id: 'arrow', sev: 'check', txt: 'No curve within 15 m of the centreline (turn ' + f1(Math.abs(turn)) + '°)' });
+      if (Math.abs(turn) < P.minTurn) flags.push({ id: 'arrow', sev: 'check', txt: 'No curve within 15 m of the centreline (turn ' + f1(Math.abs(turn)) + '°)' });
       else if (best.d >= 1 && !((turn > 0 && dig === 'right') || (turn < 0 && dig === 'left'))) flags.push({ id: 'arrowin', sev: 'wrong', txt: 'On the inside of the curve' });
     }
     const same = here.filter(q => q.code === code).length; if (same > 1) flags.push({ id: 'dup', sev: 'check', txt: same + ' × ' + code + ' at this point' });
     const nonPlaque = here.filter(q => !/P$/.test(q.code)).length; if (nonPlaque >= 3 && !/P$/.test(code)) flags.push({ id: 'cluster', sev: 'check', txt: nonPlaque + ' signs at one point' });
     if (side === 'left') flags.push({ id: 'side', sev: 'check', txt: 'On the left of approaching traffic (pair or error?)' });
-    signs.push({ key: o.label, id: o.id, code, name: info[1], family: info[2], clause: info[3], x, y, blocks: [block], uniq: [block], n: here.length, link, node, off, gap, side, flags,
+    signs.push({ key: (keyN[o.label] = (keyN[o.label] || 0) + 1) > 1 ? o.label + ' #' + keyN[o.label] : o.label, id: o.id, code, name: info[1], family: info[2], clause: info[3], x, y, blocks: [block], uniq: [block], n: here.length, link, node, off, gap, turn, side, flags,
       sev: flags.reduce((s, f) => SEVRANK[f.sev] > SEVRANK[s] ? f.sev : s, 'ok'), sugg: suggestBlock(code, bmap) });
   }
   orphans.forEach((it, i) => signs.push({ key: 'orphan' + i, id: '(no ID)', code: '?', name: 'Block ' + it[0], family: '', clause: '', x: it[1], y: it[2], blocks: [it[0]], uniq: [it[0]], n: 1, link: '', node: '', off: null, gap: null, side: 'n/a',
     flags: [{ id: 'nolabel', sev: 'check', txt: 'No unused label within ' + P.labelR + ' m' }], sev: 'check', sugg: '' }));
-  signs.sort((a, b) => (parseInt(a.id.slice(1)) || 1e9) - (parseInt(b.id.slice(1)) || 1e9));
-  const nums = signs.map(s => parseInt(s.id.slice(1))).filter(Number.isFinite), gaps = [];
+  signs.sort((a, b) => (numOf(a.id) || 1e9) - (numOf(b.id) || 1e9));
+  const nums = signs.map(s => numOf(s.id)).filter(Number.isFinite), gaps = [];
   if (nums.length) { const set = new Set(nums); for (let k = Math.min(...nums); k <= Math.max(...nums); k++) if (!set.has(k)) gaps.push(k); }
   return { signs, gaps, nIns: ins.length };
 }
 
 /* ================= state ================= */
-const P = { labelRx: '^([A-Z]\\d+(?:-\\d+[A-Za-z]*)?)\\s+(S\\d+)$', labelR: 6 };
+const P = { labelRx: '^([A-Z]\\d+(?:-\\d+[A-Za-z]*)?)\\s+(S\\d+)$', labelR: 6, minGap: 0.30, minTurn: 8 };
 let RAW = null, RES = null, VIEW = { cx: 0, cy: 0, k: 1 }, COLOR = 'status', SEL = null, HOVER = null, MEASURE = null, MEASURING = false;
 let FILTERS = { codes: new Set(), sev: new Set(['wrong', 'check', 'ok']) }, LV = { kerb: 1, park: 1, cl: 1, bld: 1, nodes: 1, signs: 1, lbl: 1 };
 let DEC = {}, decKey = '';
@@ -400,27 +423,49 @@ function loadDemo() {
   RAW = { file: DATA.file, ins: DATA.ins, lab: DATA.lab, net: { nodes: DATA.nodes, links: DATA.links }, kerb: DATA.kerb, park: DATA.park, cl: DATA.links.map(l => l.p), bld: DATA.bm, bmap: DATA.bmap, cat: DATA.cat, demo: true };
   UPLOAD = null; setFile(DATA.file + ' (demo)'); run();
 }
-function setFile(name) { $('#fileChip').textContent = name; decKey = 'ti-alignment-dec:' + name; DEC = store.get(decKey) || {}; }
+function setFile(name) { $('#fileChip').textContent = name; decKey = 'ti-alignment-dec:' + name; DEC = store.get(decKey) || {}; calLoad(name); }
 function run() {
-  RES = analyse(RAW, P); SEL = null; FILTERS.codes = new Set(); notices();
+  RES = applyRules(analyse(RAW, P)); SEL = null; FILTERS.codes = new Set(); notices();
   $('#nSigns').textContent = RES.signs.length; renderAll(); fit();
 }
 function notices() {
   const n = $('#notices'); n.innerHTML = '';
-  if (RES && !RES.signs.length) n.innerHTML = '<div class="notice">No signs were found. Check the Setup tab: choose the layer that holds sign blocks and the layer that holds sign labels (text such as <span class="mono">R1-1 S0001</span>).</div>';
+  if (UPLOAD) { const R = readiness(), bad = R.filter(r => r.st === 'bad'), warn = R.filter(r => r.st === 'warn');
+    if (bad.length) n.innerHTML += '<div class="notice err"><b>' + bad.length + ' thing' + (bad.length > 1 ? 's' : '') + ' to fix in ' + esc(UPLOAD.file) + ':</b> ' + bad.map(r => esc(r.t)).join(', ') + '. Open the <a href="#setup">Setup</a> tab for what to change.</div>';
+    else if (warn.length) n.innerHTML += '<div class="notice"><b>' + warn.length + ' thing' + (warn.length > 1 ? 's' : '') + ' to check:</b> ' + warn.map(r => esc(r.t)).join(', ') + '. Details are on the <a href="#setup">Setup</a> tab.</div>'; }
+  if (RES && !RES.signs.length) n.innerHTML += '<div class="notice">No signs were found. Check the Setup tab: choose the layer that holds sign blocks and the layer that holds sign labels (text such as <span class="mono">R1-1 S0001</span>).</div>';
 }
 
 /* ================= tabs ================= */
-const VIEWS = ['overview', 'map', 'signs', 'setup', 'export', 'method', 'cat'];
+const VIEWS = ['overview', 'map', 'curves', 'signs', 'jn', 'setup', 'export', 'method', 'flow', 'verify', 'cat'];
 let CUR = 'overview';
 function showTab(v) {
   if (!VIEWS.includes(v)) v = 'overview'; CUR = v;
-  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+  $$('#tabs button').forEach(b => { b.setAttribute('aria-selected', b.dataset.v === v); b.tabIndex = b.dataset.v === v ? 0 : -1; });
   VIEWS.forEach(x => $('#v-' + x).hidden = x !== v);
+  renderTab(v);
   if (v === 'export') renderExport();
+  if (v === 'verify') renderVerify();
   if (v === 'map') { sizeCanvas(); if (NEEDFIT) { NEEDFIT = false; fit(); } draw(); } try { history.replaceState(null, '', '#' + v); } catch (e) { }
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(b.dataset.v); });
+$$('#tabs button').forEach(b => { b.id = 'tab-' + b.dataset.v; b.setAttribute('aria-controls', 'v-' + b.dataset.v); const p = $('#v-' + b.dataset.v); if (p) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); } });
+$('#tabs').addEventListener('keydown', e => {
+  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return; const bs = $$('#tabs button'), i = bs.indexOf(document.activeElement); if (i < 0) return; e.preventDefault();
+  const k = e.key === 'Home' ? 0 : e.key === 'End' ? bs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + bs.length) % bs.length; showTab(bs[k].dataset.v); bs[k].focus();
+});
+function stepFinding(dir) {
+  const list = RES.signs.filter(s => s.flags.length && visible(s)); if (!list.length) return; let i = list.findIndex(s => s.key === SEL);
+  i = i < 0 ? (dir > 0 ? 0 : list.length - 1) : (i + dir + list.length) % list.length; select(list[i].key, true);
+}
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('th[data-sort]')) { e.preventDefault(); t.click(); return; }
+  if (t.closest && t.closest('input, textarea, select, [contenteditable]')) return; if (e.ctrlKey || e.metaKey || e.altKey || !RES) return;
+  if (e.key === 'Escape' && MEASURING) { $('#btnMeasure').click(); return; }
+  if (CUR !== 'map' && CUR !== 'signs') return;
+  if (e.key === 'j' || e.key === 'J') { e.preventDefault(); stepFinding(1); } else if (e.key === 'k' || e.key === 'K') { e.preventDefault(); stepFinding(-1); }
+});
 window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
 
 /* ================= rendering: overview ================= */
@@ -438,9 +483,9 @@ function renderOverview() {
   el.innerHTML = `
   <div class="kpis">
     <div class="kpi acc"><b>${c.n}</b><span>Signs found</span></div>
-    <div class="kpi wrong"><b>${c.wrong}</b><span>Wrong</span></div>
-    <div class="kpi check"><b>${c.check}</b><span>To check</span></div>
-    <div class="kpi ok"><b>${c.ok}</b><span>No finding</span></div>
+    <button class="kpi wrong" data-kpi="wrong" title="List these signs"><b>${c.wrong}</b><span>Wrong</span></button>
+    <button class="kpi check" data-kpi="check" title="List these signs"><b>${c.check}</b><span>To check</span></button>
+    <button class="kpi ok" data-kpi="ok" title="List these signs"><b>${c.ok}</b><span>No finding</span></button>
     <div class="kpi"><b>${RES.gaps.length}</b><span>Missing numbers</span></div>
     <div class="kpi"><b>${decided}/${c.n}</b><span>Reviewed</span></div>
   </div>
@@ -454,6 +499,13 @@ function renderOverview() {
       ${RES.gaps.length ? `<p class="small muted" style="margin-top:10px">Missing numbers: <span class="mono">${RES.gaps.slice(0, 40).map(g => 'S' + String(g).padStart(4, '0')).join(', ')}${RES.gaps.length > 40 ? ' …' : ''}</span></p>` : ''}
     </div>
   </div>
+  ${UPLOAD ? '' : `<details class="card" open><summary><b>Testing your own drawing</b></summary><ol style="margin:10px 0 0;padding-left:20px;max-width:92ch">
+    <li>Save the drawing from CAD as an <b>ASCII DXF</b> in <b>metres</b>.</li>
+    <li>Press <b>Load DXF</b>. The desk guesses a role for each layer and tells you on the <b>Setup</b> tab what it could not find.</li>
+    <li>It needs: sign <b>blocks</b> (INSERT), text <b>labels</b> such as <span class="mono">R1-1 S0001</span> (TEXT or MTEXT), <b>centrelines</b> and <b>kerb</b> lines (LINE, polyline or arc).</li>
+    <li>Fix any layer role or the label pattern on Setup, press <b>Apply and run checks</b>, then read <b>Map</b> and <b>Signs</b>.</li>
+    <li>Mark Keep, Fix or Remove on each sign. Your marks are kept in this browser for that file name, and <b>Export</b> saves them.</li>
+    </ol><p class="small muted" style="margin:10px 0 0">Everything runs in your browser; the drawing is not uploaded. All results are DRAFT until a T&amp;I engineer signs the rulebook.</p></details>`}
   <div class="card"><h3>Next</h3><p style="margin:0">Open <b>Map</b> to see each finding in place, or <b>Signs</b> to mark every sign Keep, Fix or Remove. <b>Export</b> saves the findings and your decisions as a file so they can go back to the engine. Findings are read from the drawing only; no sign was added, moved or classed.</p></div>`;
 }
 
@@ -464,9 +516,9 @@ function renderSigns() {
   const el = $('#v-signs'); const codes = [...new Set(RES.signs.map(s => s.code))].sort();
   let rows = RES.signs.filter(s => FILTERS.sev.has(s.sev) && (!TF.code || s.code === TF.code) && (!TF.flag || s.flags.some(f => f.id === TF.flag)) && (!TF.dec || (TF.dec === 'none' ? !decOf(s) : decOf(s) === TF.dec)) &&
     (!TF.q || (s.id + ' ' + s.code + ' ' + s.name + ' ' + s.link + ' ' + s.node + ' ' + s.blocks.join(' ')).toLowerCase().includes(TF.q.toLowerCase())));
-  const key = { id: s => parseInt(s.id.slice(1)) || 0, code: s => s.code, sev: s => -SEVRANK[s.sev], link: s => s.link, off: s => s.off ?? 1e9 }[SORT.k] || (s => s.id);
+  const key = { id: s => numOf(s.id) || 0, code: s => s.code, sev: s => -SEVRANK[s.sev], link: s => s.link, off: s => s.off ?? 1e9 }[SORT.k] || (s => s.id);
   rows.sort((a, b) => { const x = key(a), y = key(b); return (x > y ? 1 : x < y ? -1 : 0) * SORT.dir; });
-  const th = (k, t) => `<th class="s" data-sort="${k}">${t}${SORT.k === k ? (SORT.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
+  const th = (k, t) => `<th class="s" data-sort="${k}" tabindex="0" role="button" aria-label="Sort by ${t}">${t}${SORT.k === k ? (SORT.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
   el.innerHTML = `<div class="fbar">
     <input type="search" id="tq" placeholder="Search ID, code, link, block" value="${esc(TF.q)}" size="26" aria-label="Search signs">
     <select id="tcode" aria-label="Filter by code"><option value="">All codes</option>${codes.map(c => `<option ${TF.code === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
@@ -475,36 +527,36 @@ function renderSigns() {
     ${TF.flag ? `<button class="fchip" data-clearflag="1" aria-pressed="true">Finding: ${esc((CHECKS.find(k => k.id === TF.flag) || {}).name)} ✕</button>` : ''}
     <span class="muted small">${rows.length} of ${RES.signs.length}</span></div>
   <div class="card scroll" style="padding:0"><table><thead><tr>${th('id', 'ID')}${th('code', 'Code')}<th>Name</th>${th('link', 'Link')}<th>Junction</th>${th('off', 'Offset m')}<th>Side</th><th>Blocks as drawn</th><th>Suggested block</th>${th('sev', 'Check')}<th>Decision</th><th>Note</th></tr></thead>
-  <tbody>${rows.map(s => { const d = DEC[s.key] || {}; return `<tr class="pick ${SEL === s.key ? 'sel' : ''}" data-key="${esc(s.key)}">
+  <tbody>${rows.slice(0, TF.more || 300).map(s => { const d = DEC[s.key] || {}; return `<tr class="pick ${SEL === s.key ? 'sel' : ''}" data-key="${esc(s.key)}">
     <td class="mono">${esc(s.id)}</td><td class="mono">${esc(s.code)}</td><td>${esc(s.name)}</td><td class="mono">${esc(s.link)}</td><td class="mono">${esc(s.node)}</td><td class="mono">${s.off == null ? '' : f1(s.off)}</td><td>${esc(s.side)}</td>
     <td class="mono small">${esc(s.uniq.join(', '))}${s.n > 1 ? ' · ' + s.n + ' signs at this point' : ''}</td><td class="small">${esc(s.sugg)}</td>
     <td>${s.flags.length ? s.flags.map(f => `<div class="small"><span class="pill ${f.sev}">${f.sev}</span> ${esc(f.txt)}</div>`).join('') : '<span class="pill ok">no finding</span>'}</td>
     <td><select data-dec="${esc(s.key)}" aria-label="Decision for ${esc(s.id)}"><option value="">—</option>${['keep', 'fix', 'remove'].map(o => `<option value="${o}" ${d.d === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td>
     <td><input type="text" data-note="${esc(s.key)}" value="${esc(d.note || '')}" size="18" aria-label="Note for ${esc(s.id)}"></td></tr>`; }).join('')}</tbody></table>
-  ${rows.length ? '' : '<div class="empty">No signs match these filters.</div>'}</div>`;
+  ${rows.length ? '' : '<div class="empty">No signs match these filters.</div>'}${rows.length > (TF.more || 300) ? `<div style="padding:12px"><button id="tmore">Show ${Math.min(300, rows.length - (TF.more || 300))} more</button></div>` : ''}</div>`;
 }
-function setDec(key, patch) { DEC[key] = { ...(DEC[key] || {}), ...patch }; store.set(decKey, DEC); renderOverview(); renderSummary(); }
+function setDec(key, patch, quiet) { DEC[key] = { ...(DEC[key] || {}), ...patch }; store.set(decKey, DEC); DIRTY.add('signs'); DIRTY.add('overview'); if (!quiet) { renderOverview(); renderSummary(); } }
 
 /* ================= catalogue ================= */
 let CF = { q: '', mode: 'linked', more: 250 };
 function catalogueRows() {
   const used = {}; RES.signs.forEach(s => used[s.code] = (used[s.code] || 0) + 1);
-  const cat = {}; DATA.cat.forEach(c => { cat[c[0]] = c; }); const linked = new Set(DATA.mlinks.map(r => r[1]).filter(Boolean));
-  const out = DATA.mlinks.map(r => ({ id: r[0], m: r[1], name: (cat[r[1]] || [])[1] || '', cl: (cat[r[1]] || [])[3] || '', when: r[2], eg: r[3], shc: r[4], blk: r[5], match: r[6], ap: r[7], by: r[8], used: used[r[1]] || 0, fam: (cat[r[1]] || [])[2] || '' }));
+  const cat = {}; DATA.cat.forEach(c => { cat[c[0]] = c; }); const egy = {}; (DATA.egy || []).forEach(e => { egy[e[0]] = e; }); const linked = new Set(DATA.mlinks.map(r => r[1]).filter(Boolean));
+  const out = DATA.mlinks.map(r => ({ id: r[0], m: r[1], name: (cat[r[1]] || [])[1] || '', cl: (cat[r[1]] || [])[3] || '', when: r[2], eg: r[3], shc: r[4], blk: r[5], match: r[6], ap: r[7], by: r[8], used: used[r[1]] || 0, fam: (cat[r[1]] || [])[2] || '', egn: (egy[r[3]] || [])[2] || '', ega: (egy[r[3]] || [])[3] || '' }));
   DATA.cat.forEach(c => { if (!linked.has(c[0])) out.push({ id: '', m: c[0], name: c[1], cl: c[3], when: '', eg: '', shc: '', blk: '', match: '', ap: '', by: '', used: used[c[0]] || 0, fam: c[2] }); });
   return out;
 }
 function renderCat() {
   const el = $('#v-cat'), all = catalogueRows();
   let rows = all.filter(r => (CF.mode === 'all' || (CF.mode === 'linked' && r.id) || (CF.mode === 'used' && r.used) || (CF.mode === 'egy' && r.id && !r.m)) &&
-    (!CF.q || (r.id + r.m + r.name + r.eg + r.blk + r.fam).toLowerCase().includes(CF.q.toLowerCase())));
+    (!CF.q || (r.id + r.m + r.name + r.eg + (r.egn || '') + r.blk + r.fam).toLowerCase().includes(CF.q.toLowerCase())));
   const shown = rows.slice(0, CF.more);
-  el.innerHTML = `<div class="notice">Each name and clause comes from that code's own catalogue. A link is <b>approved</b> only by a T&amp;I engineer. Egyptian numbers come from T&amp;I block names and are not yet checked against the printed code. Egyptian names and SHC are empty until their sources are read. No sign is matched by look-alike.</div>
+  el.innerHTML = `<div class="notice">Each name and clause comes from that code's own catalogue. A link is <b>approved</b> only by a T&amp;I engineer. Egyptian numbers and names are read from the Code 104-2020 transcript and need review. SHC is empty until its source is read. No sign is matched by look-alike.</div>
   <div class="fbar"><input type="search" id="cq" placeholder="Search code, name, block" value="${esc(CF.q)}" size="26" aria-label="Search catalogue">
     <div class="seg" id="cmode">${[['linked', 'Linked'], ['used', 'In this drawing'], ['egy', 'Egyptian only'], ['all', 'All MUTCD']].map(([k, t]) => `<button data-m="${k}" aria-pressed="${CF.mode === k}">${t}</button>`).join('')}</div>
     <span class="muted small">${rows.length} rows</span></div>
   <div class="card scroll" style="padding:0"><table><thead><tr><th>Master ID</th><th>MUTCD</th><th>MUTCD name</th><th>Clause</th><th>Condition</th><th>Egyptian code</th><th>Egyptian name</th><th>SHC</th><th>T&amp;I block</th><th>Match</th><th>Approved</th><th>In drawing</th></tr></thead>
-  <tbody>${shown.map(r => `<tr><td class="mono">${esc(r.id)}</td><td class="mono">${esc(r.m)}</td><td>${esc(r.name)}</td><td class="mono">${esc(r.cl)}</td><td class="small">${esc(r.when)}</td><td class="mono">${esc(r.eg)}</td><td class="muted">${r.eg ? '—' : ''}</td><td class="muted">${r.id ? '—' : ''}</td><td class="mono small">${esc(r.blk)}</td>
+  <tbody>${shown.map(r => `<tr><td class="mono">${esc(r.id)}</td><td class="mono">${esc(r.m)}</td><td>${esc(r.name)}</td><td class="mono">${esc(r.cl)}</td><td class="small">${esc(r.when)}</td><td class="mono">${esc(r.eg)}</td><td>${r.eg ? (r.egn ? esc(r.egn) : '—') + (r.ega ? ` <span class="small muted" dir="rtl" lang="ar">${esc(r.ega)}</span>` : '') : ''}</td><td class="muted">${r.id ? '—' : ''}</td><td class="mono small">${esc(r.blk)}</td>
     <td>${r.match ? `<span class="pill ${r.match === 'same' ? 'acc' : r.match === 'check' ? 'check' : 'ok'}">${esc(r.match)}</span>` : ''}</td><td>${r.ap === 'yes' ? '<span class="pill acc">yes</span>' : r.id ? '<span class="pill ok">no</span>' : ''}</td><td class="mono">${r.used || ''}</td></tr>`).join('')}</tbody></table>
   ${rows.length > shown.length ? `<div style="padding:12px"><button id="cmore">Show ${Math.min(250, rows.length - shown.length)} more</button></div>` : ''}</div>`;
 }
@@ -516,7 +568,7 @@ function renderSetup() {
     layers = `<div class="card scroll"><h3>Layers in ${esc(UPLOAD.file)}</h3><table><thead><tr><th>Layer</th><th>Entities</th><th>Role</th></tr></thead><tbody>${Object.entries(UPLOAD.layers).map(([n, l]) =>
       `<tr><td class="mono">${esc(n)}</td><td class="mono small">${esc(Object.entries(l.types).map(([t, c]) => t + ' ' + c).join(', '))}</td><td><select data-role="${esc(n)}" aria-label="Role of ${esc(n)}">${[['ignore', 'Ignore'], ['signs', 'Sign blocks'], ['labels', 'Sign labels'], ['cl', 'Centreline'], ['kerb', 'Carriageway edge'], ['park', 'Parking'], ['bld', 'Buildings']].map(([v, t]) => `<option value="${v}" ${l.role === v ? 'selected' : ''}>${t}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`;
   } else layers = `<div class="card"><h3>Layers</h3><p class="muted" style="margin:0">The Wyte demo uses fixed roles: signs on <span class="mono">TI-Signs</span>, labels on <span class="mono">TI-Text</span>, centrelines <span class="mono">TI - CL</span>, kerbs <span class="mono">TI - CW</span>, parking <span class="mono">TI - Parking</span>, buildings <span class="mono">TI - BM</span>. Load a DXF to set your own.</p></div>`;
-  el.innerHTML = layers + `<div class="grid2"><div class="card"><h3>Parameters</h3><div class="form">
+  el.innerHTML = renderReady() + layers + `<div class="grid2"><div class="card"><h3>Parameters</h3><div class="form">
     <label>Label pattern (regex: code, then ID)<input type="text" id="pLabel" value="${esc(P.labelRx)}" size="34"></label>
     <label>Label search radius (m)<input type="text" id="pRad" value="${P.labelR}" size="6"></label>
     <label>Traffic side<span><b>right</b> (Egypt)</span></label>
@@ -526,7 +578,7 @@ function renderSetup() {
 }
 
 /* ================= export ================= */
-const csvCell = v => { v = String(v ?? ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+const csvCell = v => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v) && isNaN(Number(v))) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
 const toCsv = rows => rows.map(r => r.map(csvCell).join(',')).join('\n');
 function signCsv() { return toCsv([['ID', 'Code', 'Name', 'E', 'N', 'Link', 'Junction', 'Offset_m', 'Side', 'Blocks_as_drawn', 'Inserts', 'Suggested_block', 'Check', 'Decision', 'Note'],
   ...RES.signs.map(s => [s.id, s.code, s.name, f1(s.x), f1(s.y), s.link, s.node, s.off == null ? '' : f1(s.off), s.side, s.uniq.join('; '), s.n, s.sugg, s.flags.map(f => f.txt).join('; ') || 'OK', (DEC[s.key] || {}).d || '', (DEC[s.key] || {}).note || ''])]); }
@@ -596,7 +648,7 @@ async function saveDxf(name) {
   catch (err) { if (!err || err.code !== 'rejected_extension') throw err; await downloads.save({ filename: name + '.zip', data: zipStore(name + '.dxf', text) }); return name + '.zip (contains ' + name + '.dxf)'; }
 }
 async function mapPng() {
-  const prev = CUR; showTab('map'); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); draw();
+  const prev = CUR; showTab('map'); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); drawNow();
   const blob = await new Promise(res => cv.toBlob(res, 'image/png')); showTab(prev); return blob;
 }
 function renderExport() {
@@ -650,12 +702,15 @@ function bounds() {
 }
 let NEEDFIT = false;
 function fit() { if (!RAW) return; const b = bounds(); sizeCanvas(); if (W < 50 || H < 50) { NEEDFIT = true; return; } const k = Math.min((W - 60) / Math.max(1, b.x1 - b.x0), (H - 60) / Math.max(1, b.y1 - b.y0)); VIEW = { cx: (b.x0 + b.x1) / 2, cy: (b.y0 + b.y1) / 2, k: isFinite(k) ? k : 1 }; draw(); }
-const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let CSSC = {};   // theme colours, read once per theme and not once per marker
+const css = n => CSSC[n] || (CSSC[n] = getComputedStyle(document.documentElement).getPropertyValue(n).trim());
+let CODEIX = null;
+const codeIndex = c => { if (!CODEIX || CODEIX.res !== RES) { CODEIX = { res: RES, m: {} }; [...new Set(RES.signs.map(x => x.code))].sort().forEach((k, i) => CODEIX.m[k] = i); } return CODEIX.m[c] || 0; };
 const PAL = ['--pal0', '--pal1', '--pal2', '--pal3', '--pal4', '--pal5', '--pal6', '--pal7'];
 function signColor(s) {
   if (COLOR === 'status') return s.sev === 'wrong' ? css('--wrong') : s.sev === 'check' ? css('--check') : css('--okc');
   if (COLOR === 'family') return /^R/.test(s.code) ? css('--pal0') : /^W/.test(s.code) ? css('--pal3') : css('--pal1');
-  const codes = [...new Set(RES.signs.map(x => x.code))].sort(); return css(PAL[codes.indexOf(s.code) % PAL.length]);
+  return css(PAL[codeIndex(s.code) % PAL.length]);
 }
 function marker(x, y, r, s) {
   ctx.beginPath();
@@ -666,7 +721,9 @@ function marker(x, y, r, s) {
   else ctx.rect(x - r, y - r, 2 * r, 2 * r);
 }
 function visible(s) { return FILTERS.sev.has(s.sev) && (!FILTERS.codes.size || FILTERS.codes.has(s.code)); }
-function draw() {
+let RAF = 0;
+function draw() { if (RAF) return; RAF = requestAnimationFrame(() => { RAF = 0; drawNow(); }); }
+function drawNow() {
   if (!RAW || !RES || $('#v-map').hidden) return;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.fillStyle = css('--map-bg'); ctx.fillRect(0, 0, W, H);
   const line = (pts, closed) => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(wx(p[0]), wy(p[1])) : ctx.moveTo(wx(p[0]), wy(p[1]))); if (closed) ctx.closePath(); ctx.stroke(); };
@@ -676,30 +733,31 @@ function draw() {
   if (LV.cl) { ctx.strokeStyle = css('--map-cl'); ctx.lineWidth = 1.4; ctx.setLineDash([8, 5]); RAW.net.links.forEach(l => line(l.p)); ctx.setLineDash([]); }
   if (LV.bld && RAW.bld) { ctx.strokeStyle = css('--map-bld'); ctx.lineWidth = 2; RAW.bld.forEach(p => { ctx.strokeRect(wx(p[0]) - 7, wy(p[1]) - 7, 14, 14); }); }
   if (LV.nodes) {
-    ctx.font = '11px ui-monospace,Menlo,monospace'; ctx.textBaseline = 'middle';
+    ctx.font = '11px "IBM Plex Mono",ui-monospace,Menlo,monospace'; ctx.textBaseline = 'middle';
     RAW.net.links.forEach(l => { if (VIEW.k < 1.6) return; const m = midPoint(l.p); ctx.fillStyle = css('--muted'); ctx.fillText(l.n, wx(m[0]) + 4, wy(m[1]) - 8); });
     Object.values(RAW.net.nodes).forEach(n => { ctx.beginPath(); ctx.arc(wx(n.x), wy(n.y), n.d >= 3 ? 4 : 3, 0, 7); ctx.fillStyle = css('--map-node'); ctx.fill(); ctx.fillStyle = css('--ink'); ctx.fillText(n.l, wx(n.x) + 6, wy(n.y) + 10); });
   }
   if (LV.signs) {
-    ctx.font = '11px ui-monospace,Menlo,monospace';
+    ctx.font = '11px "IBM Plex Mono",ui-monospace,Menlo,monospace'; const LBOX = [];
     for (const s of RES.signs) {
       if (!visible(s)) continue; const x = wx(s.x), y = wy(s.y), r = s.key === SEL ? 9 : 7, col = signColor(s);
       if (s.n > 1) { ctx.beginPath(); ctx.arc(x, y, r + 6, 0, 7); ctx.setLineDash([3, 3]); ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]); }
       marker(x, y, r, s); ctx.fillStyle = col; ctx.globalAlpha = s.sev === 'ok' ? .85 : 1; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = css('--map-bg'); ctx.lineWidth = 1.5; ctx.stroke();
       if (s.key === SEL || s.key === HOVER) { marker(x, y, r + 4, s); ctx.strokeStyle = css('--ink'); ctx.lineWidth = 2; ctx.stroke(); }
-      if (LV.lbl && (VIEW.k > 2.4 || s.key === SEL)) { ctx.fillStyle = css('--ink'); ctx.fillText(s.code + ' ' + s.id, x + r + 8, y); }
+      if (LV.lbl && (VIEW.k > 2.4 || s.key === SEL)) { const tx = s.code + ' ' + s.id, bx = x + r + 8, bw = ctx.measureText(tx).width, hitL = LBOX.some(q => bx < q[0] + q[2] + 4 && bx + bw + 4 > q[0] && Math.abs(y - q[1]) < 12); if (!hitL || s.key === SEL) { LBOX.push([bx, y, bw]); ctx.fillStyle = css('--ink'); ctx.fillText(tx, bx, y); } }
     }
   }
   if (MEASURE) { ctx.strokeStyle = css('--ink'); ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]); line(MEASURE.pts.concat(MEASURE.cur ? [MEASURE.cur] : [])); ctx.setLineDash([]); }
   legend();
 }
 function midPoint(p) { let L = 0; for (let i = 1; i < p.length; i++) L += hyp(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); let t = L / 2; for (let i = 1; i < p.length; i++) { const d = hyp(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); if (t <= d) { const u = t / (d || 1); return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * u, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * u]; } t -= d; } return p[0]; }
+let LEGH = '';
 function legend() {
   let h = '';
   if (COLOR === 'status') h = `<div><i style="background:var(--wrong)"></i>Wrong</div><div><i style="background:var(--check)"></i>To check</div><div><i style="background:var(--okc)"></i>No finding</div>`;
   else if (COLOR === 'family') h = `<div><i style="background:var(--pal0)"></i>R regulatory</div><div><i style="background:var(--pal3)"></i>W warning</div><div><i style="background:var(--pal1)"></i>Other</div>`;
   else h = [...new Set(RES.signs.map(x => x.code))].sort().map((c, i) => `<div><i style="background:var(${PAL[i % PAL.length]})"></i>${esc(c)}</div>`).join('');
-  $('#legend').innerHTML = h + `<div class="muted">Dashed ring = several signs at one point</div>`;
+  const html = h + `<div class="muted">Dashed ring = several signs at one point</div>`; if (html !== LEGH) { LEGH = html; $('#legend').innerHTML = html; }
 }
 function renderMapFilters() {
   const codes = [...new Set(RES.signs.map(s => s.code))].sort();
@@ -714,7 +772,7 @@ function renderSel() {
   <p style="margin:6px 0">${esc(s.name)}${s.clause ? ' · MUTCD ' + esc(s.clause) : ''}</p>
   <div class="grid2"><div><h3>Position</h3><div class="mono">E ${f1(s.x)} · N ${f1(s.y)}</div><div class="small muted">Link ${esc(s.link)} · junction ${esc(s.node)} · ${s.off == null ? '' : f1(s.off) + ' m from centreline'}${s.side !== 'n/a' ? ' · ' + esc(s.side) + ' of approaching traffic' : ''}</div>
     <h3 style="margin-top:12px">Blocks as drawn</h3><div class="mono small">${esc(s.blocks.join(', '))}</div><div class="small muted">Suggested: ${esc(s.sugg)}</div></div>
-   <div><h3>Findings</h3>${s.flags.length ? s.flags.map(f => `<div style="margin-bottom:4px"><span class="pill ${f.sev}">${f.sev}</span> ${esc(f.txt)}</div>`).join('') : '<div class="muted">No finding.</div>'}
+   <div><h3>Findings</h3>${s.flags.length ? s.flags.map(f => `<div style="margin-bottom:4px"><span class="pill ${f.sev}">${f.sev}</span> ${esc(f.txt)}${verdictBtns(s, f)}</div>`).join('') : '<div class="muted">No finding.</div>'}${selExtras(s)}
     <h3 style="margin-top:12px">Catalogue links</h3>${link.length ? link.map(r => `<div class="small"><span class="mono">${esc(r[0])}</span> · Egyptian ${esc(r[3]) || '—'} · block ${esc(r[5])} · <span class="pill ${r[6] === 'same' ? 'acc' : 'check'}">${esc(r[6])}</span> ${r[7] === 'yes' ? 'approved' : 'not approved'}</div>`).join('') : '<div class="small muted">No cross-code link yet.</div>'}</div></div>
    ${(() => { const o = RES.signs.filter(q => q.key !== s.key && q.x === s.x && q.y === s.y); return o.length ? `<p class="small" style="margin:10px 0 0">Also at this point: ${o.map(q => `<button class="fchip" data-pick="${esc(q.key)}">${esc(q.code)} ${esc(q.id)}</button>`).join(' ')}</p>` : ''; })()}
   <p style="margin:10px 0 0"><input type="text" id="selNote" value="${esc(d.note || '')}" placeholder="Note for this sign" size="50" aria-label="Note for this sign"></p>`;
@@ -732,9 +790,9 @@ cv.addEventListener('pointermove', e => {
   $('#coord').textContent = `E ${f1(ix(mx))}  N ${f1(iy(my))}`;
   if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true; if (drag.moved) { VIEW.cx = drag.cx - dx / VIEW.k; VIEW.cy = drag.cy + dy / VIEW.k; draw(); } return; }
   if (MEASURING && MEASURE) { MEASURE.cur = [ix(mx), iy(my)]; draw(); }
-  const h = RES && hit(mx, my), tip = $('#tip');
+  const h = RES && hit(mx, my), tip = $('#tip'), was = HOVER;
   if (h) { HOVER = h.key; tip.style.display = 'block'; tip.style.left = Math.min(mx + 14, W - 200) + 'px'; tip.style.top = (my + 14) + 'px'; tip.textContent = `${h.code} ${h.id} · ${h.name}${h.flags.length ? ' · ' + h.flags.length + ' finding(s)' : ''}`; } else { HOVER = null; tip.style.display = 'none'; }
-  draw();
+  if (HOVER !== was) draw();
 });
 cv.addEventListener('pointerup', e => {
   cv.classList.remove('drag'); if (!drag) return; const was = drag; drag = null; if (was.moved) return;
@@ -742,10 +800,10 @@ cv.addEventListener('pointerup', e => {
   const h = hit(was.rx, was.ry); select(h ? h.key : null, false);
 });
 cv.addEventListener('pointerleave', () => { HOVER = null; $('#tip').style.display = 'none'; draw(); });
-cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, bx = ix(mx), by = iy(my), f = e.deltaY < 0 ? 1.25 : 0.8; VIEW.k *= f; VIEW.cx = bx - (mx - W / 2) / VIEW.k; VIEW.cy = by + (my - H / 2) / VIEW.k; draw(); }, { passive: false });
-function zoom(f) { VIEW.k *= f; draw(); }
+cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, bx = ix(mx), by = iy(my), f = e.deltaY < 0 ? 1.25 : 0.8; VIEW.k = Math.max(0.01, Math.min(400, VIEW.k * f)); VIEW.cx = bx - (mx - W / 2) / VIEW.k; VIEW.cy = by + (my - H / 2) / VIEW.k; draw(); }, { passive: false });
+function zoom(f) { VIEW.k = Math.max(0.01, Math.min(400, VIEW.k * f)); draw(); }
 $('#zin').onclick = () => zoom(1.4); $('#zout').onclick = () => zoom(1 / 1.4); $('#zfit').onclick = fit;
-$('#btnFs').onclick = () => { const w = $('#mapwrap'); try { document.fullscreenElement ? document.exitFullscreen() : w.requestFullscreen(); } catch (e) { } };
+$('#btnFs').onclick = () => { const w = $('#mapwrap'), no = () => { $('#measureOut').textContent = 'Fullscreen is not available in this view.'; }; try { const p = document.fullscreenElement ? document.exitFullscreen() : w.requestFullscreen(); if (p && p.catch) p.catch(no); } catch (e) { no(); } };
 document.addEventListener('fullscreenchange', () => { sizeCanvas(); draw(); });
 window.addEventListener('resize', () => { sizeCanvas(); draw(); });
 $('#btnMeasure').onclick = e => { MEASURING = !MEASURING; MEASURE = null; $('#measureOut').textContent = MEASURING ? 'Click two points' : ''; e.currentTarget.setAttribute('aria-pressed', MEASURING); draw(); };
@@ -753,8 +811,8 @@ $('#gotoForm').onsubmit = e => { e.preventDefault(); const m = $('#gotoIn').valu
 $('#mapSearch').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase(); if (!q) return; const s = RES.signs.find(x => x.id.toLowerCase() === q || x.id.toLowerCase().endsWith(q)); if (s) select(s.key, true); });
 $$('[data-lv]').forEach(c => c.addEventListener('change', () => { LV[c.dataset.lv] = c.checked ? 1 : 0; draw(); }));
 $('#segColor').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; COLOR = b.dataset.c; $$('#segColor button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
-new MutationObserver(() => draw()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
+new MutationObserver(() => { CSSC = {}; draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { CSSC = {}; draw(); });
 
 /* ================= methods ================= */
 function renderMethods() {
@@ -786,43 +844,26 @@ function renderMethods() {
     <li><b>Its output is a draft.</b> Everything stays DRAFT until a T&amp;I engineer signs off the rulebook.</li></ul></div>
 
   <div class="card"><h2>Workflow</h2>
-    <p>One run, from a new project to a signed-off drawing. Claude stops and asks whenever a value is missing; nothing is filled in silently, and no file is sent until you ask for it.</p>
-    <div class="flow"><svg viewBox="0 0 980 270" role="img" aria-label="Workflow: project set-up, re-read drawing, confirm layers, run engine with a questions loop, review signs, decide and fix, confirm catalogue links, deliver on request, engineer sign-off">
+    <p>One run, from a new project to a signed-off drawing, in 14 steps. Claude stops and asks whenever a value is missing; nothing is filled in silently, and no file is sent until you ask for it.</p>
+    <div class="flow"><svg viewBox="0 0 990 356" role="img" aria-label="Workflow in 14 steps: set up project, re-read drawing, confirm layers, check code status, network and junction numbers, answer questions, curve check, run engine with a questions loop, report, review signs, decide and fix, catalogue links, deliver on request, engineer sign-off">
       <defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="wl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--check)"/></marker></defs>
-      <g>
-        <rect class="fb" x="10" y="20" width="175" height="62" rx="6"/><text class="fn" x="20" y="38">1</text><text class="ft" x="36" y="38">Set up project</text><text class="fs" x="20" y="56">folder + control workbook</text><text class="fs" x="20" y="71">(Settings, Junctions, Runs)</text>
-        <rect class="fb" x="205" y="20" width="175" height="62" rx="6"/><text class="fn" x="215" y="38">2</text><text class="ft" x="231" y="38">Re-read the drawing</text><text class="fs" x="215" y="56">layer counts vs the last run</text><text class="fs" x="215" y="71">changed? report it first</text>
-        <rect class="fb" x="400" y="20" width="175" height="62" rx="6"/><text class="fn" x="410" y="38">3</text><text class="ft" x="426" y="38">Confirm layers</text><text class="fs" x="410" y="56">centreline, kerb, buildings</text><text class="fs" x="410" y="71">you confirm; none assumed</text>
-        <rect class="fb" x="595" y="20" width="175" height="62" rx="6"/><text class="fn" x="605" y="38">4</text><text class="ft" x="621" y="38">Run the engine</text><text class="fs" x="605" y="56">settings.json + overrides.json</text><text class="fs" x="605" y="71">rulebook status: DRAFT</text>
-        <rect class="fb" x="790" y="20" width="175" height="62" rx="6"/><text class="fn" x="800" y="38">5</text><text class="ft" x="816" y="38">Design done (exit 0)</text><text class="fs" x="800" y="56">counts, Conditional items,</text><text class="fs" x="800" y="71">Low-confidence devices</text>
-        <rect class="fb q" x="595" y="104" width="175" height="44" rx="6"/><text class="ft" x="605" y="122">Ask you (exit 2)</text><text class="fs" x="605" y="138">list of eng-* questions</text>
-      </g>
-      <path class="fa" d="M185 51H205" marker-end="url(#wa)"/><path class="fa" d="M380 51H400" marker-end="url(#wa)"/><path class="fa" d="M575 51H595" marker-end="url(#wa)"/>
-      <path class="fa" d="M770 51H790" marker-end="url(#wa)"/><text class="fl" x="780" y="13" text-anchor="middle">exit 0</text>
-      <path class="fa l" d="M662 82V104" marker-end="url(#wl)"/><path class="fa l" d="M716 104V82" marker-end="url(#wl)"/>
-      <text class="fl" x="560" y="98" text-anchor="end">exit 2: missing data</text><text class="fl" x="726" y="98">answers → overrides</text>
-      <text class="fl" x="595" y="162">exit 3: input problem → ask you</text>
-      <path class="fa" d="M877 82V170H102V190" marker-end="url(#wa)"/>
-      <g>
-        <rect class="fb k" x="10" y="190" width="175" height="62" rx="6"/><text class="fn" x="20" y="208">6</text><text class="ft" x="36" y="208">Review the signs</text><text class="fs" x="20" y="226">this page: map + findings</text><text class="fs" x="20" y="241">wrong, to check, no finding</text>
-        <rect class="fb k" x="205" y="190" width="175" height="62" rx="6"/><text class="fn" x="215" y="208">7</text><text class="ft" x="231" y="208">Decide and fix</text><text class="fs" x="215" y="226">Keep / Fix / Remove + note</text><text class="fs" x="215" y="241">engineer edits, then re-run</text>
-        <rect class="fb k" x="400" y="190" width="175" height="62" rx="6"/><text class="fn" x="410" y="208">8</text><text class="ft" x="426" y="208">Confirm catalogue links</text><text class="fs" x="410" y="226">13 check rows, Egyptian names</text><text class="fs" x="410" y="241">approved by a T&amp;I engineer</text>
-        <rect class="fb" x="595" y="190" width="175" height="62" rx="6"/><text class="fn" x="605" y="208">9</text><text class="ft" x="621" y="208">Deliver when asked</text><text class="fs" x="605" y="226">schedule, GeoJSON, DXF, report</text><text class="fs" x="605" y="241">confirm once before sending</text>
-        <rect class="fb" x="790" y="190" width="175" height="62" rx="6"/><text class="fn" x="800" y="208">10</text><text class="ft" x="822" y="208">Sign-off</text><text class="fs" x="800" y="226">engineer signs the rulebook</text><text class="fs" x="800" y="241">DRAFT is removed, then handoff</text>
-      </g>
-      <path class="fa" d="M185 221H205" marker-end="url(#wa)"/><path class="fa" d="M380 221H400" marker-end="url(#wa)"/><path class="fa" d="M575 221H595" marker-end="url(#wa)"/><path class="fa" d="M770 221H790" marker-end="url(#wa)"/>
-      
+      <g><rect class="fb" x="5" y="20" width="186" height="62" rx="6"/><text class="fn" x="13" y="38">1</text><text class="ft" x="29" y="38">Set up project</text><text class="fs" x="13" y="56">folders + workbook</text><text class="fs" x="13" y="71">bilingual EN/AR</text><rect class="fb" x="206" y="20" width="186" height="62" rx="6"/><text class="fn" x="214" y="38">2</text><text class="ft" x="230" y="38">Re-read drawing</text><text class="fs" x="214" y="56">counts vs last run</text><text class="fs" x="214" y="71">changed? report first</text><rect class="fb" x="407" y="20" width="186" height="62" rx="6"/><text class="fn" x="415" y="38">3</text><text class="ft" x="431" y="38">Confirm layers</text><text class="fs" x="415" y="56">centreline, kerb, buildings</text><text class="fs" x="415" y="71">none assumed</text><rect class="fb" x="608" y="20" width="186" height="62" rx="6"/><text class="fn" x="616" y="38">4</text><text class="ft" x="632" y="38">Check code status</text><text class="fs" x="616" y="56">rulebook status in code.yaml</text><text class="fs" x="616" y="71">DRAFT until signed off</text><rect class="fb" x="809" y="20" width="186" height="62" rx="6"/><text class="fn" x="817" y="38">5</text><text class="ft" x="833" y="38">Network + numbers</text><text class="fs" x="817" y="56">J01.. / D01.. north to south</text><text class="fs" x="817" y="71">you confirm dead ends</text><rect class="fb" x="5" y="140" width="186" height="62" rx="6"/><text class="fn" x="13" y="158">6</text><text class="ft" x="29" y="158">Answer questions</text><text class="fs" x="13" y="176">speed, class, controls</text><text class="fs" x="13" y="191">curve values; skips recorded</text><rect class="fb" x="206" y="140" width="186" height="62" rx="6"/><text class="fn" x="214" y="158">7</text><text class="ft" x="230" y="158">Curve check</text><text class="fs" x="214" y="176">every link: R vs min radius</text><text class="fs" x="214" y="191">writes curve_check.json</text><rect class="fb" x="407" y="140" width="186" height="62" rx="6"/><text class="fn" x="415" y="158">8</text><text class="ft" x="431" y="158">Run the engine</text><text class="fs" x="415" y="176">settings + overrides</text><text class="fs" x="415" y="191">exit 0 &rarr; report</text><rect class="fb" x="608" y="140" width="186" height="62" rx="6"/><text class="fn" x="616" y="158">9</text><text class="ft" x="632" y="158">Report</text><text class="fs" x="616" y="176">counts by class</text><text class="fs" x="616" y="191">Low confidence, DRAFT</text><rect class="fb k" x="809" y="140" width="186" height="62" rx="6"/><text class="fn" x="817" y="158">10</text><text class="ft" x="837" y="158">Review the signs</text><text class="fs" x="817" y="176">map + findings</text><text class="fs" x="817" y="191">red findings first</text><rect class="fb k" x="5" y="262" width="186" height="62" rx="6"/><text class="fn" x="13" y="280">11</text><text class="ft" x="33" y="280">Decide and fix</text><text class="fs" x="13" y="298">Keep / Fix / Remove</text><text class="fs" x="13" y="313">then re-run from step 2</text><rect class="fb k" x="206" y="262" width="186" height="62" rx="6"/><text class="fn" x="214" y="280">12</text><text class="ft" x="234" y="280">Catalogue links</text><text class="fs" x="214" y="298">3 check rows</text><text class="fs" x="214" y="313">T&amp;I engineer approves</text><rect class="fb" x="407" y="262" width="186" height="62" rx="6"/><text class="fn" x="415" y="280">13</text><text class="ft" x="435" y="280">Deliver on request</text><text class="fs" x="415" y="298">schedule, GeoJSON, DXF,</text><text class="fs" x="415" y="313">report (confirm once)</text><rect class="fb" x="608" y="262" width="186" height="62" rx="6"/><text class="fn" x="616" y="280">14</text><text class="ft" x="636" y="280">Sign-off</text><text class="fs" x="616" y="298">engineer signs rulebook</text><text class="fs" x="616" y="313">DRAFT off, then handoff</text></g>
+      <path class="fa" d="M191 51H206" marker-end="url(#wa)"/><path class="fa" d="M392 51H407" marker-end="url(#wa)"/><path class="fa" d="M593 51H608" marker-end="url(#wa)"/><path class="fa" d="M794 51H809" marker-end="url(#wa)"/><path class="fa" d="M191 171H206" marker-end="url(#wa)"/><path class="fa" d="M392 171H407" marker-end="url(#wa)"/><path class="fa" d="M593 171H608" marker-end="url(#wa)"/><path class="fa" d="M794 171H809" marker-end="url(#wa)"/><path class="fa" d="M191 293H206" marker-end="url(#wa)"/><path class="fa" d="M392 293H407" marker-end="url(#wa)"/><path class="fa" d="M593 293H608" marker-end="url(#wa)"/><path class="fa" d="M902 82V111H98V140" marker-end="url(#wa)"/><path class="fa" d="M902 202V244H98V262" marker-end="url(#wa)"/><path class="fa l" d="M557 202V216H65V204" marker-end="url(#wl)"/><text class="fl" x="5" y="232">exit 2: missing data &rarr; answer &rarr; re-run</text><text class="fl" x="335" y="232">exit 3: input problem &rarr; ask you</text><text class="fl" x="600" y="133" text-anchor="middle">exit 0</text><text class="fl" x="5" y="348">step 11 sends fixes back to step 2</text>
     </svg></div>
-    <p class="small muted">Green outline = work done on this page. Amber = a stop: the run waits for your answer. Steps 7 and 4 repeat until the review is clean.</p>
+    <p class="small muted">Green outline = work done on this page. Amber = a stop: the run waits for your answer. Steps 6 to 8 repeat until no question is left; steps 11 and 2 repeat until the review is clean.</p>
     <ol style="padding-left:20px;margin:10px 0 0">
       <li><span class="who">Claude</span>Create <span class="mono">Projects/&lt;CODE&gt;_&lt;Name&gt;/</span> with 00_Control, 01_Input, 02_Runs, 03_Outputs and the bilingual control workbook. Right-hand traffic is the default.</li>
-      <li><span class="who">Claude</span>Copy the drawing into 01_Input (never edit the original). Count entities by layer and compare with the last run. If anything changed, report it and do not reuse old junction numbers until you re-confirm them.</li>
-      <li><span class="who you">You</span>Confirm the centreline, kerb and building layers. Answer the questions: speed limit, road class, junction controls, dead-end type, sight restrictions, AADT, roundabout size.</li>
-      <li><span class="who">Claude</span>Write settings and overrides from your answers only, then run. Exit 2 lists the missing data (links shown node-to-node); answer and re-run. A question is skipped only when you say so, and the skip is recorded.</li>
-      <li><span class="who">Claude</span>Report counts by class, Conditional items (studies needed), Low-confidence devices, spacing moves and the DRAFT status.</li>
+      <li><span class="who">Claude</span>Copy the drawing into 01_Input (never edit the original). Count entities by layer and compare with the last run. If anything changed, report it and do not reuse old junction numbers until you re-confirm them. This is repeated before every run.</li>
+      <li><span class="who you">You</span>Confirm the centreline, kerb and building layers. None is assumed.</li>
+      <li><span class="who">Claude</span>Read the rulebook status in <span class="mono">code.yaml</span>. MUTCD 11e is <i>extracting</i>, so all output is DRAFT. The Egyptian rulebook is in use but needs review (signs read from the Code 104-2020 transcript; no placement rules yet). SHC is an empty scaffold: Claude says so and asks for the source.</li>
+      <li><span class="who">Claude</span><span class="who you">You</span>Claude builds the network (1 m node snap, 12 m T-snap) and numbers junctions J01.. (roundabouts, T-junctions, others, north to south) and dead ends D01... You confirm the dead-end shapes and free ends.</li>
+      <li><span class="who you">You</span>Answer the questions the engine lists (links shown node-to-node): speed limit, road class, junction controls, sight restrictions, AADT, roundabout size, and the curve design values (e max and f max by speed, or the manual's minimum-radius table). Answers are recorded; a question is skipped only when you say so, and the skip is recorded.</li>
+      <li><span class="who">Claude</span>Run the <b>curve design check on every link</b> (<span class="mono">--curve-check-only</span>): each centreline curve (8&deg; or more, radius up to 1500 m) is compared with the minimum radius for its speed, R = V&sup2;/127(e+f), using only the speeds and design values from step 6. Result: <span class="mono">curve_check.json</span> with radius, deflection, length and a verdict per curve (OK, below min radius, short curve, not checked). Missing values return to step 6.</li>
+      <li><span class="who">Claude</span>Write settings and overrides from your answers only, then run (design or audit). Exit 2 returns to step 6; exit 3 is an input problem and Claude asks you.</li>
+      <li><span class="who">Claude</span>Report counts by class, Conditional items (studies needed), Low-confidence devices, spacing moves, the curve check summary and the DRAFT status.</li>
       <li><span class="who you">You</span>Load the signing DXF on this page and work through the Map and Signs tabs. Start with the red findings.</li>
-      <li><span class="who you">You</span>Mark each sign Keep, Fix or Remove with a note, then save the decisions from the Export tab. Claude applies them as overrides or sign points, and the checks are re-run.</li>
-      <li><span class="who you">You</span>Approve cross-code links in the Catalogue. Egyptian and SHC names are read only from their own sources.</li>
+      <li><span class="who you">You</span>Mark each sign Keep, Fix or Remove with a note, then save the decisions from the Export tab. Claude applies them as overrides or sign points, and the work re-runs from step 2.</li>
+      <li><span class="who you">You</span>Approve cross-code links in the Catalogue, including the 3 <i>check</i> rows. Egyptian and SHC names are read only from their own sources.</li>
       <li><span class="who">Claude</span>Write the sign schedule, GeoJSON, DXF and report only when you ask, after one confirmation. Every file carries DRAFT in its name.</li>
       <li><span class="who you">You</span>A T&amp;I engineer signs the rulebook off; until then everything stays DRAFT. Each chat ends with a handoff: decisions, current state, next steps.</li>
     </ol>
@@ -830,7 +871,7 @@ function renderMethods() {
 
   <div class="grid2">
   <div class="card"><h2>1. Reading the drawing</h2><ul>
-    <li>The DXF is read in your browser; nothing is uploaded. Lines, polylines (with arcs), arcs, block inserts and single-line text are used; other entities are ignored.</li>
+    <li>The DXF is read in your browser; nothing is uploaded. Lines, polylines (with arcs), arcs, circles, block inserts, text, multi-line text and block attributes are used; other entities are ignored.</li>
     <li>You assign a role to each layer (Setup): sign blocks, sign labels, centreline, carriageway edge, parking, buildings, or ignore.</li>
     <li>A <b>sign</b> is one block insert matched to one label of the form <span class="mono">CODE Snnnn</span> (for example <span class="mono">R1-1 S0001</span>). Each position takes its nearest unused labels (within the label radius, default 6 m). Where several signs share a position, the labels are matched to the blocks whose code fits: the approved T&amp;I block, or the engine symbol for that code's shape.</li>
     <li>Inserts left without a label are reported, not dropped. Signs at one position are different signs, not duplicates, unless they share a code.</li></ul></div>
@@ -861,7 +902,7 @@ side = right if c &lt; 0, left if c ≥ 0</div>
   <div class="card"><h2>5. Catalogue and crosswalk</h2><ul>
     <li>Each code keeps its own catalogue: MUTCD 11th Edition (${DATA.cat.length} signs, names from the printed tables), the Egyptian code (Code 104, Part 2) and SHC. A name or clause is shown only from its own code's source.</li>
     <li>The <b>link table</b> says which signs are the same device. A link is <b>approved</b> only when a T&amp;I engineer has approved it; the ${DATA.mlinks.filter(r => r[7] === 'yes').length} approved links come from the T&amp;I block map ("for now"). No link is made by look-alike.</li>
-    <li>Egyptian numbers come from T&amp;I block names and stay unverified until read from the printed code. Egyptian names and SHC are empty until those sources are read.</li>
+    <li>Egyptian numbers, names and clauses are read from the Code 104-2020 transcript and need review. SHC is empty until its source is read.</li>
     <li>Egyptian clauses use Egyptian numbering only; MUTCD numbers are never used in an Egyptian field, or the reverse.</li></ul></div></div>
 
   <div class="grid2">
@@ -875,14 +916,161 @@ side = right if c &lt; 0, left if c ≥ 0</div>
   <div class="card"><h2>7. Status and sources</h2><ul>
     <li>Sign names: MUTCD 11th Edition tables, checked against the T&amp;I copy of the PDF (30 Sep 2026).</li>
     <li>Block map: 28 approved rows, of which 13 are "check" matches T&amp;I still has to confirm.</li>
-    <li>Open: Egyptian PDF to read, SHC source, 54 unverified MUTCD rules, engineer sign-off.</li>
+    <li>Open: review of the Egyptian code values and its placement rules, SHC source, 27 unverified MUTCD rules, engineer sign-off.</li>
     <li>Demo data: <span class="mono">Wyte_Signing_1.dxf</span> (signs, labels) on the network of <span class="mono">Wyte.dxf</span> (layers TI - CL, TI - CW, TI - Parking, TI - BM).</li>
     <li>Your decisions are stored in this browser only. Use Export to copy them.</li></ul></div></div>`;
+  const root = $('#v-method'); root.insertAdjacentHTML('afterbegin', '<div class="hbar" style="margin-bottom:12px"><button data-acc="open">Expand all</button><button data-acc="close">Collapse all</button><span class="small muted">Each section opens and closes on its heading.</span></div>');
+  $$('.card', root).forEach((c, i) => { const h = c.querySelector(':scope > h2'); if (!h) return; const d = document.createElement('details'); d.className = c.className + ' acc'; d.open = i === 0; const sm = document.createElement('summary'); sm.appendChild(h); d.appendChild(sm); const body = document.createElement('div'); body.className = 'accbody'; while (c.firstChild) body.appendChild(c.firstChild); d.appendChild(body); c.replaceWith(d); });
 }
 
 /* ================= wiring ================= */
 function renderSummary() { const c = counts(); $('#summary').innerHTML = `<span class="chip"><b>${c.n}</b> signs</span><span class="chip"><span class="dot wrong"></span><b>${c.wrong}</b> wrong</span><span class="chip"><span class="dot check"></span><b>${c.check}</b> to check</span><span class="chip"><span class="dot ok"></span><b>${c.ok}</b> no finding</span><span class="chip"><b>${RES.gaps.length}</b> missing numbers</span><span class="chip"><b>${RES.signs.filter(x => DEC[x.key] && DEC[x.key].d).length}</b> of ${c.n} reviewed</span>`; }
-function renderAll() { renderSummary(); renderOverview(); renderMapFilters(); renderSigns(); renderCat(); renderSetup(); renderExport(); renderMethods(); renderSel(); }
+/* ---------- flow ---------- */
+function flowSvg() {
+  const t = (x, y, str, c) => `<text x="${x}" y="${y}"${c ? ` class="${c}"` : ''}>${str}</text>`;
+  const box = (x, y, w, h, title, lines, cls) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="fb${cls ? ' ' + cls : ''}"/>` + t(x + w / 2, y + 20, title, 'ft') + lines.map((l, i) => t(x + w / 2, y + 38 + i * 15, l, 'fs')).join('');
+  const ar = (pts, label, lx, ly, dash) => `<polyline points="${pts.map(p => p.join(',')).join(' ')}" class="fa${dash ? ' fd' : ''}" marker-end="url(#fxh)"/>` + (label ? t(lx, ly, label, 'fl') : '');
+  const cx = [122, 347, 572, 797], nv = typeof VT !== 'undefined' ? VT.length : '';
+  return `<svg viewBox="0 0 920 1140" role="img" aria-label="Flow of the Alignment Review Desk. A DXF, layer roles and the catalogue pass through Validation into the engine, which reads and classifies the drawing, matches signs to labels and builds a road network, which also feeds the junction study. Ten checks run on every sign. A Verification gate checks the engine against known-answer rules. Findings go to the map, the signs table and exports. Your corrections go to Calibration, which proposes settings and rules you approve; approved ones return to the checks. Reference results from other tools are planned.">
+  <defs><marker id="fxh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="currentColor"/></marker></defs>
+  ${box(20, 20, 260, 56, 'DXF file', ['blocks, text, lines and arcs'])}
+  ${box(330, 20, 260, 56, 'Layer roles', ['sign blocks, labels, centreline, kerb'])}
+  ${box(640, 20, 260, 56, 'Catalogue and block map', ['MUTCD signs, T&amp;I blocks, links'])}
+  ${[150, 460].map(x => ar([[x, 76], [x, 100]])).join('')}
+  ${box(20, 100, 860, 64, 'Validation', ['drawing: units, entity types read, layer roles, label pattern, centreline and kerb found', 'settings and data: label radius, offset limit, curve threshold, catalogue and block map integrity'], 'k')}
+  ${ar([[895, 76], [895, 494]])}<text x="888" y="92" class="fl" text-anchor="end">approved blocks, names</text>
+  ${ar([[310, 164], [310, 196]], 'a drawing that can be read', 318, 186)}
+  ${box(20, 196, 580, 56, 'Read and classify', ['arcs and bulges cut into chords, one role per layer, read in the browser'])}
+  ${ar([[160, 252], [160, 296]], 'sign roles', 168, 280)}
+  ${ar([[460, 252], [460, 296]], 'road roles', 468, 280)}
+  ${box(20, 296, 285, 56, 'Sign inserts and labels', ['block, position, rotation; CODE Snnnn text'])}
+  ${box(315, 296, 285, 56, 'Centrelines and kerbs', ['the road and its drawn edge'])}
+  ${ar([[160, 352], [160, 398]], 'inserts, labels', 168, 380)}
+  ${ar([[460, 352], [460, 398]], 'chains, nodes', 468, 380)}
+  ${box(20, 398, 285, 70, 'Sign matching', ['one insert to one label', 'blocks matched to labels by fit'], 'k')}
+  ${box(315, 398, 285, 70, 'Network model', ['ends within 1 m join, T-junctions at 12 m', 'links named node to node'], 'k')}
+  ${box(640, 296, 230, 172, 'Junction study', ['junctions from the network', 'volumes typed or pasted', 'existing control and options', 'delay and LOS (HCM 7)', 'X &ge; 1.0 left out, not scored', 'shown on the Junctions tab'], 'k')}
+  ${ar([[600, 433], [640, 433]])}
+  ${ar([[160, 468], [160, 494]])}
+  ${ar([[460, 468], [460, 494]])}
+  <rect x="20" y="494" width="860" height="28" rx="4" class="fb bar"/>${t(450, 512, 'repeat for every sign found', 'fs')}
+  ${cx.map(x => ar([[x, 522], [x, 556]])).join('')}
+  ${box(20, 556, 205, 92, 'Block', ['approved T&amp;I block', 'engine symbol otherwise'], 'k')}
+  ${box(245, 556, 205, 92, 'Position', ['distance beyond the kerb', 'inside the kerb line'], 'k')}
+  ${box(470, 556, 205, 92, 'Arrangement', ['same code twice', 'three or more at a point', 'STOP or YIELD on the left'], 'k')}
+  ${box(695, 556, 205, 92, 'Arrows and numbers', ['W1-6 outside the curve', 'missing sign numbers', 'sign without a label'], 'k')}
+  ${cx.map(x => ar([[x, 648], [x, 668]])).join('')}
+  <rect x="20" y="668" width="880" height="34" rx="4" class="fb bar"/>${t(460, 689, 'VERIFICATION &middot; engine checked against ' + nv + ' known-answer rules (Verify tab)', 'fs')}
+  ${cx.map(x => ar([[x, 702], [x, 726]])).join('')}
+  ${box(20, 726, 880, 62, 'Findings', ['one per rule that fires, with the measured value and the clause where there is one', 'your corrections applied: approved rules hide a repeated wrong alarm, approved settings move a limit'])}
+  ${[160, 460, 760].map(x => ar([[x, 788], [x, 828]])).join('')}
+  ${box(20, 828, 280, 58, 'Map', ['colour by check, code or family; click a sign'])}
+  ${box(320, 828, 280, 58, 'Signs table', ['sort, filter, mark Keep, Fix or Remove'])}
+  ${box(620, 828, 280, 58, 'Export', ['CSV, JSON, report, text, DXF, PNG'])}
+  ${ar([[160, 886], [160, 930]], 'you review', 168, 914)}
+  ${box(20, 930, 280, 70, 'Corrections', ['wrong alarm, correct', 'missed problem'], 'k')}
+  ${ar([[300, 965], [320, 965]])}
+  ${box(320, 930, 280, 70, 'Calibration', ['proposes a limit or a rule', 'nothing changes until you approve'], 'k')}
+  ${ar([[600, 965], [620, 965]])}
+  ${box(620, 930, 280, 70, 'Knowledge file', ['export and import as JSON', 'corrections, settings, rules'], 'k')}
+  ${box(320, 1030, 280, 58, 'Reference results', ['outcomes from other tools you enter', 'status: planned'], 'pl')}
+  ${ar([[460, 1030], [460, 1000]], 'expected results', 468, 1022)}
+  ${ar([[900, 950], [912, 950], [912, 757], [900, 757]], '', 0, 0, true)}
+  ${ar([[20, 857], [8, 857], [8, 48], [20, 48]], '', 0, 0, true)}
+  ${t(20, 1112, 'Dashed arrows: change Setup, load another DXF, or approve a setting or rule, then run the checks again.', 'fl')}
+  ${t(20, 1129, 'Dashed outline: planned. Built: Validation, Verification and Calibration (Verify tab).', 'fl')}
+</svg>`;
+}
+/* ================= sight at curves ================= */
+const SSD_M = [[20,20],[30,35],[40,50],[50,65],[60,85],[70,105],[80,130],[90,160],[100,185],[110,220],[120,250]];
+function renderSight() {
+  $('#v-sight').innerHTML = `<div class="card"><h2>Sight at curves</h2>
+    <p class="muted small" style="margin:0 0 14px">Checks whether a sight obstruction on the inside of one horizontal curve leaves enough stopping sight distance. Enter the values for the curve; the result updates as you type.</p>
+    <div class="form">
+      <label>Design speed (km/h) <select id="siV" onchange="renderSightResult()">${SSD_M.map(([v]) => `<option value="${v}"${v === 60 ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label>Curve radius R (m) <input type="text" id="siR" value="150" oninput="renderSightResult()"></label>
+      <label>Curve length L (m) <input type="text" id="siL" value="200" oninput="renderSightResult()"></label>
+      <label>Clear offset to obstruction (m) <input type="text" id="siO" value="1.5" oninput="renderSightResult()"></label>
+    </div></div>
+    <div class="card" id="siOut"></div>
+    <div class="card"><h3>Rule used</h3>
+      <p class="small">Stopping sight distance S is the level-ground value for the design speed (AASHTO Green Book, metric). The required middle ordinate is m = R(1 − cos(S / 2R)), with S and R in metres. The sight line is clear when m is no more than the clear offset from the inside edge of the lane to the obstruction.</p>
+      <p class="small muted">Limits: level ground only. If S is longer than the curve, m is not computed and the curve is marked for a manual check. Grade, eye and object heights and the project's own criteria are not included. Confirm against the Green Book table before sign-off.</p>
+    </div>`;
+  renderSightResult();
+}
+function renderSightResult() {
+  const out = $('#siOut'); if (!out) return;
+  const V = +$('#siV').value, R = +$('#siR').value, L = +$('#siL').value, O = +$('#siO').value;
+  if (![R, L, O].every(x => isFinite(x) && x > 0)) { out.innerHTML = '<div class="notice err">Enter a radius, curve length and clear offset above zero.</div>'; return; }
+  const S = SSD_M.find(r => r[0] === V)[1];
+  if (S > L) { out.innerHTML = `<div class="kpis"><div class="kpi check"><b>${S}</b><span>Stopping sight distance (m)</span></div><div class="kpi"><b>${L}</b><span>Curve length (m)</span></div></div><p class="small"><span class="pill check">Manual check</span> Sight distance is longer than the curve, so the middle-ordinate formula does not apply. Check this curve by hand.</p>`; return; }
+  const m = R * (1 - Math.cos(S / (2 * R)));
+  const bad = m > O;
+  out.innerHTML = `<div class="kpis"><div class="kpi acc"><b>${S}</b><span>Stopping sight distance (m)</span></div><div class="kpi ${bad ? 'wrong' : 'ok'}"><b>${m.toFixed(2)}</b><span>Required middle ordinate (m)</span></div><div class="kpi"><b>${O.toFixed(2)}</b><span>Clear offset (m)</span></div></div>
+    <p class="small">${bad
+      ? `<span class="pill wrong">Sight restricted</span> The required middle ordinate of ${m.toFixed(2)} m is ${(m - O).toFixed(2)} m more than the clear offset. Move the obstruction at least ${(m - O).toFixed(2)} m further from the lane, or change the curve radius.`
+      : `<span class="pill ok">Sight clear</span> The required middle ordinate of ${m.toFixed(2)} m is within the clear offset of ${O.toFixed(2)} m.`}</p>`;
+}
+/* ================= HZ curves: design and safety ================= */
+let CURVE_ROWS = [{ id: 'C1', V: '60', R: '150', D: '40', L: '200', e: '0.06', f: '0.14', O: '1.5' }];
+const CR_COLS = [['V', 'Design speed (km/h)'], ['R', 'Radius R (m)'], ['D', 'Deflection (°)'], ['L', 'Length L (m)'], ['e', 'e max'], ['f', 'f max'], ['O', 'Clear offset (m)']];
+const CR_RANK = { ok: 0, check: 1, wrong: 2 };
+function curveCheck(r) {
+  const V = +r.V, R = +r.R, D = +r.D, L = +r.L, e = +r.e, f = +r.f, O = +r.O;
+  if (![V, R, D, L, e, f, O].every(x => isFinite(x) && x > 0)) return { invalid: true, sev: 'check', flags: [{ sev: 'check', txt: 'Enter every value above zero' }] };
+  const res = { rmin: V * V / (127 * (e + f)), S: null, sev: 'ok', flags: [] };
+  const add = (sev, txt) => { res.flags.push({ sev, txt }); if (CR_RANK[sev] > CR_RANK[res.sev]) res.sev = sev; };
+  if (D < 8) add('check', 'Deflection under 8°: not checked as a curve');
+  else if (R > 1500) add('check', 'Radius over 1500 m: outside the check range');
+  else if (R < res.rmin) add('wrong', 'Radius below the minimum of ' + res.rmin.toFixed(0) + ' m for ' + V + ' km/h');
+  else add('ok', 'Radius meets the minimum');
+  const srow = SSD_M.find(x => x[0] === V);
+  if (!srow) add('check', 'Design speed is not in the sight table');
+  else {
+    res.S = srow[1];
+    if (res.S > L) add('check', 'Sight distance is longer than the curve: check by hand');
+    else {
+      const m = R * (1 - Math.cos(res.S / (2 * R)));
+      if (m > O) add('wrong', 'Sight restricted: needs ' + m.toFixed(2) + ' m clear, offset is ' + O + ' m');
+      else add('ok', 'Sight clear');
+    }
+  }
+  return res;
+}
+function curveRowHtml(r, i) {
+  return `<tr><td class="mono">${esc(r.id)}</td>${CR_COLS.map(([k, t]) => `<td><input type="text" size="6" data-cr="${i}" data-k="${k}" value="${esc(r[k])}" aria-label="${t} for ${esc(r.id)}"></td>`).join('')}<td class="mono" id="cmin-${i}"></td><td id="cfind-${i}"></td><td><button data-del="${i}" aria-label="Remove ${esc(r.id)}">Remove</button></td></tr>`;
+}
+function updateCurveRow(i) {
+  const c = curveCheck(CURVE_ROWS[i]);
+  $('#cmin-' + i).textContent = c.invalid ? '' : c.rmin.toFixed(0);
+  $('#cfind-' + i).innerHTML = c.flags.map(f => `<div class="small"><span class="pill ${f.sev}">${f.sev}</span> ${esc(f.txt)}</div>`).join('');
+}
+function renderCurveCheck() {
+  const el = $('#curveCheck'); if (!el) return;
+  el.innerHTML = `<div class="card"><h2>HZ curves: design and safety</h2>
+    <p class="muted small" style="margin:0 0 14px">Each row is one horizontal curve. The radius is compared with the minimum for its design speed, and stopping sight distance is tested on the inside of the curve. Results update as you type.</p>
+    <div class="card scroll" style="padding:0"><table><thead><tr><th>Curve</th>${CR_COLS.map(([k, t]) => `<th>${t}</th>`).join('')}<th>Min R (m)</th><th>Findings</th><th></th></tr></thead>
+    <tbody id="crBody">${CURVE_ROWS.map(curveRowHtml).join('')}</tbody></table></div>
+    <div class="hbar" style="margin-top:12px"><button id="crAdd">Add curve</button><span class="small muted">Starting values are placeholders. Enter e max and f max from the project criteria or the Green Book table before relying on a result.</span></div></div>
+    <div class="card"><h3>Rule used</h3>
+      <p class="small">Minimum radius R = V² / 127(e + f), with V in km/h and R in m (AASHTO Green Book, metric). A curve is checked from a deflection of 8° up to a radius of 1500 m. Sight uses the sight module below.</p>
+      <p class="small muted">Draft: not signed off by a T&amp;I engineer. Values are typed in, not read from the drawing.</p>
+    </div>`;
+  CURVE_ROWS.forEach((_, i) => updateCurveRow(i));
+  $('#crAdd').onclick = () => { CURVE_ROWS.push({ ...CURVE_ROWS[CURVE_ROWS.length - 1], id: 'C' + (CURVE_ROWS.length + 1) }); renderCurveCheck(); };
+  $('#crBody').oninput = e => { const t = e.target; if (!t.dataset.cr) return; CURVE_ROWS[+t.dataset.cr][t.dataset.k] = t.value; updateCurveRow(+t.dataset.cr); };
+  $('#crBody').onclick = e => { const b = e.target.closest('button[data-del]'); if (!b || CURVE_ROWS.length < 2) return; CURVE_ROWS.splice(+b.dataset.del, 1); renderCurveCheck(); };
+}
+function renderFlow() {
+  $('#v-flow').innerHTML = `
+  <div class="card"><h2>Flow diagram</h2><figure class="fx"><div class="figscroll">${flowSvg()}</div><figcaption>The DXF is checked before it is read, then read once. Signs are matched to their labels, the road is built into a network that also feeds the junction study on its own tab, and every sign is tested by the same ten checks. The engine itself is checked against known-answer rules, and your corrections can move a limit or add a rule only when you approve it. Dashed outline marks what is planned.</figcaption></figure></div>`;
+}
+// Each tab is drawn when it is opened, not on every run. Tabs that never change are drawn once.
+const RENDER = { overview: renderOverview, map: () => { renderMapFilters(); renderSel(); }, signs: renderSigns, cat: renderCat, setup: renderSetup, export: renderExport, method: renderMethods, flow: renderFlow, verify: renderVerify, jn: renderJn, curves: () => { renderCurveCheck(); renderSight(); } };
+const ONCE = new Set(['method', 'flow', 'curves']), DIRTY = new Set(VIEWS), DONE = new Set();
+function renderTab(v) { if (!RES || !RENDER[v]) return; if (ONCE.has(v) ? DONE.has(v) : !DIRTY.has(v)) return; DIRTY.delete(v); DONE.add(v); RENDER[v](); }
+function renderAll() { renderSummary(); VIEWS.forEach(v => DIRTY.add(v)); DIRTY.delete('jn'); renderJn(); renderTab(CUR); }
 document.addEventListener('click', e => {
   const t = e.target;
   let b = t.closest('.barrow[data-code]'); if (b) { FILTERS.codes = new Set([b.dataset.code]); renderMapFilters(); showTab('map'); draw(); return; }
@@ -896,7 +1084,10 @@ document.addEventListener('click', e => {
   b = t.closest('[data-pick]'); if (b) { select(b.dataset.pick, true); return; }
   b = t.closest('#cmode [data-m]'); if (b) { CF.mode = b.dataset.m; CF.more = 250; renderCat(); return; }
   if (t.id === 'cmore') { CF.more += 250; renderCat(); return; }
-  if (t.id === 'btnApply') { P.labelRx = $('#pLabel').value || P.labelRx; P.labelR = parseFloat($('#pRad').value) || 6; try { new RegExp(P.labelRx); } catch (er) { P.labelRx = '^([A-Z]\\d+(?:-\\d+[A-Za-z]*)?)\\s+(S\\d+)$'; } if (UPLOAD) applyUpload(); run(); showTab('overview'); return; }
+  if (t.id === 'tmore') { TF.more = (TF.more || 300) + 300; renderSigns(); return; }
+  b = t.closest('[data-kpi]'); if (b) { FILTERS.sev = new Set([b.dataset.kpi]); TF = { q: '', code: '', dec: '', flag: '' }; renderMapFilters(); renderSigns(); showTab('signs'); return; }
+  b = t.closest('[data-acc]'); if (b) { $$('#v-method details.acc').forEach(d => d.open = b.dataset.acc === 'open'); return; }
+  if (t.id === 'btnApply') { P.labelRx = $('#pLabel').value || P.labelRx; P.labelR = parseFloat($('#pRad').value) || 6; let badRx = false; try { new RegExp(P.labelRx); } catch (er) { badRx = true; P.labelRx = '^([A-Z]\\d+(?:-\\d+[A-Za-z]*)?)\\s+(S\\d+)$'; } if (UPLOAD) applyUpload(); run(); showTab(badRx ? 'setup' : 'overview'); if (badRx) $('#notices').insertAdjacentHTML('beforeend', '<div class="notice err">The label pattern was not a valid expression, so the default pattern was used. Correct it in the Parameters box.</div>'); return; }
   b = t.closest('[data-copy]'); if (b) { const txt = { sign: signCsv, flag: flagCsv, dec: decCsv }[b.dataset.copy](); const ta = $('#copyOut'); ta.value = txt; ta.select();
     const done = ok => { $('#copyMsg').textContent = ok ? 'Copied.' : 'Select the text below and copy it.'; };
     try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (er) { done(false); } return; }
@@ -905,14 +1096,14 @@ document.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'tq') { TF.q = t.value; const p = t.selectionStart; renderSigns(); const n = $('#tq'); n.focus(); n.setSelectionRange(p, p); }
   else if (t.id === 'cq') { CF.q = t.value; CF.more = 250; const p = t.selectionStart; renderCat(); const n = $('#cq'); n.focus(); n.setSelectionRange(p, p); }
-  else if (t.dataset && t.dataset.note) { setDec(t.dataset.note, { note: t.value }); }
-  else if (t.id === 'selNote') { setDec(SEL, { note: t.value }); }
+  else if (t.dataset && t.dataset.note) { setDec(t.dataset.note, { note: t.value }, true); }
+  else if (t.id === 'selNote') { setDec(SEL, { note: t.value }, true); }
 });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'tcode') { TF.code = t.value; renderSigns(); } else if (t.id === 'tdec') { TF.dec = t.value; renderSigns(); }
   else if (t.dataset && t.dataset.dec) { setDec(t.dataset.dec, { d: t.value }); if (SEL === t.dataset.dec) renderSel(); }
-  else if (t.dataset && t.dataset.role) { UPLOAD.layers[t.dataset.role].role = t.value; }
+  else if (t.dataset && t.dataset.role) { UPLOAD.layers[t.dataset.role].role = t.value; saveRoles(); }
 });
 /* loading a DXF */
 $('#btnLoad').onclick = () => $('#file').click(); $('#btnDemo').onclick = loadDemo; $('#btnRun').onclick = () => { if (UPLOAD) applyUpload(); run(); };
@@ -923,18 +1114,70 @@ $('#file').addEventListener('change', e => {
   const rd = new FileReader(); rd.onload = async () => {
     try {
       prog(true, 'Reading entities', 40); await tick();
-      const { ents, skipped } = parseDxf(rd.result), layers = {};
+      const head = String(rd.result).slice(0, 24);
+      if (/^AutoCAD Binary DXF/.test(head)) throw new Error('this is a binary DXF');
+      if (/^AC10\d\d/.test(head)) throw new Error('this is a DWG, not a DXF');
+      const { ents, skipped, units } = parseDxf(rd.result), layers = {};
       ents.forEach(en => { const l = layers[en.layer] = layers[en.layer] || { types: {}, role: 'ignore' }; l.types[en.type] = (l.types[en.type] || 0) + 1; });
-      Object.entries(layers).forEach(([n, l]) => l.role = guessRole(n, l));
+      Object.entries(layers).forEach(([n, l]) => l.role = guessRole(n, l)); autoRoles(layers, ents);
+      let remembered = 0; { const mem = store.get('ti-alignment-roles:' + f.name) || {}; Object.entries(layers).forEach(([n, l]) => { l.guess = l.role; if (mem[n] && mem[n] !== l.role) { l.role = mem[n]; remembered++; } }); }
       prog(true, 'Building network', 70); await tick();
-      UPLOAD = { file: f.name, ents, layers }; setFile(f.name); applyUpload(); prog(true, 'Running checks', 90); await tick(); run(); showTab('overview'); prog(false);
+      UPLOAD = { file: f.name, ents, layers, skipped, units, remembered }; setFile(f.name); applyUpload(); prog(true, 'Running checks', 90); await tick(); run(); showTab(readiness().some(r => r.st === 'bad') ? 'setup' : 'overview'); prog(false);
       if (!ents.length) $('#notices').innerHTML = '<div class="notice err">No drawing entities were read from this file. Check that it is an ASCII DXF (not DWG or binary DXF).</div>';
-    } catch (er) { prog(false); $('#notices').innerHTML = '<div class="notice err">This file could not be read: ' + esc(er.message) + '. Save it as an ASCII DXF and try again.</div>'; }
+    } catch (er) { prog(false); $('#notices').innerHTML = '<div class="notice err">This file could not be read: ' + esc(er.message) + '. Save it from CAD as an ASCII DXF (R12 to 2018) and try again.</div>'; }
   }; rd.readAsText(f); e.target.value = '';
 });
+function autoRoles(layers, ents) {
+  const has = r => Object.values(layers).some(l => l.role === r), rx = (() => { try { return new RegExp(P.labelRx); } catch (e) { return /^$/; } })();
+  if (!has('labels')) { let best = null; Object.entries(layers).forEach(([n, l]) => { if (!l.types.TEXT) return; const c = ents.filter(e => e.layer === n && e.type === 'TEXT' && rx.test(e.text)).length; if (c && (!best || c > best[1])) best = [n, c]; }); if (best) layers[best[0]].role = 'labels'; }
+  if (!has('signs')) { let best = null; Object.entries(layers).forEach(([n, l]) => { if (!l.types.INSERT || l.role !== 'ignore') return; const c = ents.filter(e => e.layer === n && e.type === 'INSERT' && /^(TI-|MUTCD_)/.test(e.name)).length; if (c && (!best || c > best[1])) best = [n, c]; }); if (best) layers[best[0]].role = 'signs'; }
+}
+const UNIT_NAME = { 1: 'inches', 2: 'feet', 4: 'millimetres', 5: 'centimetres', 6: 'metres', 7: 'kilometres', 14: 'decimetres' };
+function readiness(c) {
+  const U = c ? c.U : UPLOAD, RW = c ? c.RAW : RAW, RS = c ? c.RES : RES, PP = c ? c.P : P;
+  const R = [], add = (st, t, d) => R.push({ st, t, d });
+  if (!U) { add('info', 'Demo data', 'The demo is the Wyte drawing, with the engine\'s own node numbers. Load your own DXF to test another drawing.'); return R; }
+  const roleOf = r => Object.entries(U.layers).filter(([n, l]) => l.role === r), names = r => roleOf(r).map(([n]) => n).join(', ');
+  add(U.ents.length ? 'ok' : 'bad', 'Entities read', U.ents.length + ' drawing entities on ' + Object.keys(U.layers).length + ' layers.');
+  if (U.remembered) add('info', 'Layer roles remembered', U.remembered + ' layer role' + (U.remembered > 1 ? 's were' : ' was') + ' restored from the last time you set them for a file of this name. Change them in the table below.');
+  const sk = Object.entries(U.skipped || {}).filter(([t]) => !['SEQEND', 'VERTEX'].includes(t)).sort((a, b) => b[1] - a[1]);
+  if (sk.length) add(sk.some(([t]) => /SPLINE|ELLIPSE|HATCH|DIMENSION/.test(t)) ? 'warn' : 'info', 'Entity types not read', sk.slice(0, 8).map(([t, c]) => t + ' ' + c).join(', ') + '. These are ignored, not drawn and not measured. A SPLINE kerb or centreline would need exploding to polylines.');
+  const u = U.units;
+  if (u == null || u === 0) add('info', 'Units', 'The file does not say what its units are. The desk assumes metres.');
+  else if (u === 6) add('ok', 'Units', 'Metres.');
+  else add('bad', 'Units', 'The file is in ' + (UNIT_NAME[u] || 'unit code ' + u) + ', not metres. Every distance and offset on this desk would be wrong. Convert the drawing to metres first.');
+  const nIns = RW.ins.length, nLab = RW.lab.length;
+  add(roleOf('signs').length ? (nIns ? 'ok' : 'bad') : 'bad', 'Sign blocks', roleOf('signs').length ? nIns + ' block inserts on ' + names('signs') + '.' : 'No layer is set to Sign blocks. Choose one in the table below.');
+  if (nLab === 0) add('bad', 'Sign labels', roleOf('labels').length ? 'The labels layer has no text.' : 'No layer is set to Labels. Choose the layer that holds text such as R1-1 S0001.');
+  else {
+    let rx; try { rx = new RegExp(PP.labelRx); } catch (e) { rx = /^$/; }
+    const m = RW.lab.filter(l => rx.test(l[0])).length, sample = RW.lab.slice(0, 3).map(l => '"' + l[0] + '"').join(', ');
+    if (m === 0) add('bad', 'Label pattern', 'None of the ' + nLab + ' labels match the pattern. First labels read: ' + sample + '. Change the label pattern in the Parameters box below.');
+    else if (m < nLab * 0.8) add('warn', 'Label pattern', m + ' of ' + nLab + ' labels match. Non-matching text is left out. Examples read: ' + sample + '.');
+    else add('ok', 'Label pattern', m + ' of ' + nLab + ' labels match the pattern.');
+  }
+  add(roleOf('cl').length ? 'ok' : 'warn', 'Centrelines', roleOf('cl').length ? RW.cl.length + ' lines on ' + names('cl') + '; ' + Object.keys(RW.net.nodes || {}).length + ' nodes, ' + (RW.net.links || []).length + ' links.' : 'No layer is set to Centreline. Link names, junction and arrow checks need it.');
+  add(roleOf('kerb').length ? 'ok' : 'warn', 'Kerb lines', roleOf('kerb').length ? RW.kerb.length + ' lines on ' + names('kerb') + '.' : 'No layer is set to Kerb. The offset and inside-the-kerb checks are skipped.');
+  if (RS && nIns) {
+    const orph = RS.signs.filter(x => x.flags.some(f => f.id === 'nolabel')).length;
+    if (orph) add(orph > nIns * 0.2 ? 'warn' : 'info', 'Signs without a label', orph + ' of ' + nIns + ' blocks found no label within ' + PP.labelR + ' m. Raise the search radius if the labels sit further away.');
+    const cat = new Set(RW.cat.map(c => c[0])), unk = [...new Set(RS.signs.filter(x => x.code !== '?' && !cat.has(x.code)).map(x => x.code))];
+    if (unk.length) add('warn', 'Codes not in the catalogue', unk.slice(0, 12).join(', ') + (unk.length > 12 ? ' …' : '') + '. These signs are read but not checked against a catalogue entry.');
+    const bl = [...new Set(RW.ins.map(i => i[0]))], other = bl.filter(b => !/^(TI-|MUTCD_)/.test(b));
+    if (other.length) add('info', 'Other block names', other.slice(0, 8).join(', ') + (other.length > 8 ? ' …' : '') + '. Blocks that are not T&I or engine symbols are matched to labels but cannot be called wrong.');
+  }
+  return R;
+}
+function renderReady() {
+  const R = readiness(), bad = R.filter(r => r.st === 'bad').length, warn = R.filter(r => r.st === 'warn').length;
+  const pill = st => ({ ok: '<span class="pill ok">ready</span>', warn: '<span class="pill check">check</span>', bad: '<span class="pill wrong">fix</span>', info: '<span class="pill acc">note</span>' })[st];
+  return `<div class="card"><h3>Readiness${UPLOAD ? ' of ' + esc(UPLOAD.file) : ''}</h3><p class="small muted" style="margin:0 0 8px">${UPLOAD ? (bad ? bad + ' item' + (bad > 1 ? 's' : '') + ' to fix before the results can be trusted.' : warn ? warn + ' item' + (warn > 1 ? 's' : '') + ' to check. The results are usable.' : 'Everything the checks need was found.') : 'Checked automatically each time a drawing is loaded.'}</p>
+    <table><tbody>${R.map(r => `<tr><td style="white-space:nowrap">${pill(r.st)}</td><td><b>${esc(r.t)}</b></td><td class="small">${esc(r.d)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function saveRoles() { const r = {}; Object.entries(UPLOAD.layers).forEach(([n, l]) => { if (l.role !== l.guess) r[n] = l.role; }); store.set('ti-alignment-roles:' + UPLOAD.file, r); }
 function guessRole(n, l) {
   const s = n.toLowerCase(), t = l.types;
-  if (/sign/.test(s) && t.INSERT) return 'signs'; if (/text|label|anno/.test(s) && t.TEXT) return 'labels'; if (/(^|[^a-z])cl([^a-z]|$)|centre|center/.test(s)) return 'cl';
+  if (/sign/.test(s) && t.INSERT) return 'signs'; if (/text|label|anno/.test(s) && t.TEXT) return 'labels'; if (/(^|[^a-z])cl([^a-z]|$)|centre|center|axis|alignment|chainage/.test(s)) return 'cl';
   if (/(^|[^a-z])cw([^a-z]|$)|kerb|curb|edge|carriageway/.test(s)) return 'kerb'; if (/park/.test(s)) return 'park'; if (/(^|[^a-z])bm([^a-z]|$)|build/.test(s)) return 'bld'; return 'ignore';
 }
 function applyUpload() {
@@ -943,9 +1186,589 @@ function applyUpload() {
   RAW = { file: UPLOAD.file, ins: by('signs').filter(e => e.type === 'INSERT').map(e => [e.name, e.x, e.y, e.rot]), lab: by('labels').filter(e => e.type === 'TEXT').map(e => [e.text, e.x, e.y]),
     net, kerb: lines('kerb'), park: lines('park'), cl, bld: by('bld').filter(e => e.type === 'INSERT').map(e => [e.x, e.y]), bmap: DATA.bmap, cat: DATA.cat, demo: false };
 }
+
+/* ================= Junction study module (port of the intersection-before-after-review skill) =================
+   Finds junctions on the loaded centreline network, takes volumes (typed or pasted), and for each junction tests the
+   existing control and its alternatives: delay and LOS (HCM 7), experienced travel time, extra distance, weighted score.
+   Options with X (or v/c) >= 1.0 are infeasible and never scored. Planning-level; every volume not typed in is assumed. */
+const JN = { side: 'right', merge: 20, defV: { 3: 200, 4: 300, 5: 400 }, vol: {}, cls: {}, paste: '', sel: null, key: '', list: [], res: {} };
+const LANES = { B70: [4, 2], M50: [3, 2], M40: [3, 1], R30: [2, 1], R20: [1, 1], RING: [3, 2], EXT: [3, 2], LOCAL: [1, 1] };
+const CLS_NAME = { LOCAL: 'Local street', R20: 'Road 20 m', R30: 'Road 30 m', M40: 'Main road 40 m', M50: 'Main road 50 m', B70: 'Boulevard 70 m', RING: 'Ring road', EXT: 'External road' };
+const JW = [.30, .25, .15, .15, .15];
+const PROF = { GiveWay: [3, 4, 5, 5], Table: [4, 5, 4, 5], Rbt1: [5, 3, 4, 3], Signal: [3, 4, 5, 5], Rbt2: [5, 3, 4, 3], MUT: [4, 3, 3, 3], SPUI: [4, 3, 2, 2], Parclo: [5, 2, 1, 1], Trumpet: [5, 2, 1, 1], CGT: [3, 2, 4, 4] };
+const KIND_COL = { GiveWay: 'var(--muted)', Table: 'var(--muted)', Rbt1: 'var(--accent)', Rbt2: 'var(--accent)', Signal: 'var(--okc)', CGT: 'var(--okc)', MUT: 'var(--check)', SPUI: 'var(--wrong)', Parclo: 'var(--wrong)', Trumpet: 'var(--wrong)' };
+const LAND = { SPUI: '≈ 250 × 200 m (5 ha)', Trumpet: '≈ 400 × 300 m (12 ha)', Parclo: '≈ 450 × 400 m (18 ha); full system ≈ 25 ha', Rbt2: 'ICD ≈ 55–60 m', Rbt1: 'ICD ≈ 25–30 m' };
+const PCODE = { C: 'capacity: existing X over 0.85', S: 'skew: legs meet at under 75° (Green Book 9.4.2)', M: 'multileg or channelized merges (Green Book 9.3.3)', D: 'junctions too close together', R: 'at-grade junction on the ring road', P: 'pedestrian crossings of 50 m or more', W: 'interchange land to reserve' };
+
+/* ---- HCM 7 building blocks ---- */
+const SSAT = 1800, TT = 0.25, LOSS = [['A', 10], ['B', 20], ['C', 35], ['D', 55], ['E', 80], ['F', 1e9]], LOSU = [['A', 10], ['B', 15], ['C', 25], ['D', 35], ['E', 50], ['F', 1e9]];
+const losOf = (d, t, x) => (x !== undefined && x > 1) ? 'F' : t.find(r => d <= r[1])[0];
+const wsum = s => Math.round(s.reduce((a, v, i) => a + v * JW[i], 0) * 100) / 100;
+const mob = x => x <= 0.6 ? 5 : x <= 0.75 ? 4 : x <= 0.85 ? 3 : 2;
+function sigLayout(C, L, crit, groups) {
+  const tot = Object.values(crit).reduce((a, b) => a + b, 0), g = {}; for (const p in crit) g[p] = (C - L) * crit[p] / tot;
+  let tv = 0, td = 0; groups.forEach(([v, n, ph, ex]) => { const gg = ph.reduce((a, p) => a + g[p], 0) + ex, c = SSAT * n * gg / C, x = v / c, gc = gg / C;
+    const d = 0.5 * C * (1 - gc) ** 2 / (1 - Math.min(1, x) * gc) + 900 * TT * ((x - 1) + Math.sqrt((x - 1) ** 2 + 4 * x / (c * TT))); tv += v; td += v * d; });
+  const d = td / tv; return { x: tot / (SSAT * (1 - L / C)), d, los: losOf(d, LOSS) };
+}
+function entryCaps(vc, el, cl) { if (el === 1 && cl === 1) return [1380 * Math.exp(-0.00102 * vc)]; if (el === 1) return [1420 * Math.exp(-0.00085 * vc)]; if (cl === 1) { const c = 1420 * Math.exp(-0.00091 * vc); return [c, c]; } return [1420 * Math.exp(-0.00085 * vc), 1350 * Math.exp(-0.00092 * vc)]; }
+function rbEntry(vol, circ, el, cl) {
+  const vp = vol * 1.08, caps = entryCaps(circ * 1.08, el, cl), tot = caps.reduce((a, b) => a + b, 0), x = vp / tot; if (vp <= 0) return { x: 0, d: 0 };
+  let ds = 0; for (const c of caps) { const vl = vp * c / tot, xl = vl / c; ds += vl * (3600 / c + 900 * TT * (xl - 1 + Math.sqrt((xl - 1) ** 2 + (3600 / c) * xl / (450 * TT))) + 5 * Math.min(xl, 1)); }
+  return { x, d: ds / vp };
+}
+const twscCap = (vc, tc, tf) => vc < 1 ? 3600 / tf : vc * Math.exp(-vc * tc / 3600) / (1 - Math.exp(-vc * tf / 3600));
+function udly(v, c) { if (v <= 0) return 0; const x = v / c; return 3600 / c + 900 * TT * ((x - 1) + Math.sqrt((x - 1) ** 2 + (3600 / c) * x / (450 * TT))) + 5; }
+function spLoss(v1, v2) { const td = (v1 - v2) / 2, dd = (v1 * v1 - v2 * v2) / 4, ta = (v1 - v2) / 1.5, da = (v1 * v1 - v2 * v2) / 3; return (td - dd / v1) + (ta - da / v1); }
+
+/* ---- geometry: junctions from the network ---- */
+const brg = (x0, y0, x1, y1) => ((Math.atan2(x1 - x0, y1 - y0) * 180 / Math.PI) + 360) % 360;
+function alongPt(p, fromStart, dist) { const q = fromStart ? p : p.slice().reverse(); let acc = 0; for (let i = 1; i < q.length; i++) { const s = hyp(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1]); if (acc + s >= dist) { const t = (dist - acc) / (s || 1); return [q[i - 1][0] + t * (q[i][0] - q[i - 1][0]), q[i - 1][1] + t * (q[i][1] - q[i - 1][1])]; } acc += s; } return q[q.length - 1]; }
+function findJunctions(net) {
+  const N = net.nodes, ids = Object.keys(N).filter(k => N[k].d >= 3), cl = {}; let c = 0;
+  ids.forEach(i => { if (cl[i] !== undefined) return; cl[i] = c; const st = [i]; while (st.length) { const a = st.pop(); ids.forEach(j => { if (cl[j] === undefined && hyp(N[a].x - N[j].x, N[a].y - N[j].y) <= JN.merge) { cl[j] = c; st.push(j); } }); } c++; });
+  const groups = []; for (let g = 0; g < c; g++) groups.push(ids.filter(i => cl[i] === g));
+  groups.forEach(g => { Object.keys(N).forEach(k => { if (N[k].d < 3 && !g.includes(k) && g.some(i => hyp(N[i].x - N[k].x, N[i].y - N[k].y) <= JN.merge * 0.6)) g.push(k); }); });
+  const J = groups.map(g => {
+    const x = g.reduce((a, i) => a + N[i].x, 0) / g.length, y = g.reduce((a, i) => a + N[i].y, 0) / g.length, legs = [];
+    net.links.forEach(l => { if (l.a === l.b) return; const ia = g.includes(l.a), ib = g.includes(l.b); if (ia === ib) return;
+      const q = alongPt(l.p, ia, 25), b = brg(x, y, q[0], q[1]); if (!legs.some(o => Math.abs(((o - b + 540) % 360) - 180) < 12)) legs.push(b); });
+    legs.sort((a, b) => a - b);
+    const gaps = legs.map((b, i) => ((legs[(i + 1) % legs.length] - b) + 360) % 360), minA = legs.length > 1 ? Math.round(Math.min(...gaps)) : 180;
+    let major = [0, 1], best = 999; for (let i = 0; i < legs.length; i++) for (let j = i + 1; j < legs.length; j++) { const dv = Math.abs(180 - (((legs[j] - legs[i]) + 360) % 360)); if (dv < best) { best = dv; major = [i, j]; } }
+    return { x, y, nodes: g, legs: legs.map(Math.round), minA, major, chan: g.filter(i => N[i].d >= 3).length > 1 };
+  }).filter(j => j.legs.length >= 3).sort((a, b) => a.x - b.x || b.y - a.y);
+  J.forEach((j, i) => { j.id = 'J' + (i + 1); let sp = 1e9; J.forEach(o => { if (o !== j) sp = Math.min(sp, hyp(o.x - j.x, o.y - j.y)); }); j.sp = Math.round(sp); });
+  return J;
+}
+
+/* ---- volumes: O-D from a total (stated split) ---- */
+function turnOf(J, o, d) { const h = (J.legs[o] + 180) % 360, rel = ((J.legs[d] - h + 540) % 360) - 180; if (Math.abs(rel) < 35) return 'T'; const right = rel > 0; return JN.side === 'right' ? (right ? 'N' : 'X') : (right ? 'X' : 'N'); }
+function makeOD(J, V) {
+  const n = J.legs.length, ms = n === 3 ? 0.7 : n === 4 ? 0.6 : 0.55, od = {};
+  for (let o = 0; o < n; o++) { const isM = J.major.includes(o), e = isM ? V * ms / 2 : V * (1 - ms) / Math.max(1, n - 2), oth = [...Array(n).keys()].filter(d => d !== o);
+    const w = oth.map(d => { const t = turnOf(J, o, d); return t === 'T' ? 0.65 : t === 'X' ? 0.2 : 0.15; }), s = w.reduce((a, b) => a + b, 0); oth.forEach((d, i) => od[o + '>' + d] = e * w[i] / s); }
+  return od;
+}
+const odEnt = (od, o) => Object.entries(od).filter(([k]) => +k.split('>')[0] === o).reduce((a, [, v]) => a + v, 0);
+function twscOD(J, od) {
+  const [m1, m2] = J.major, D = {}; let mx = 0;
+  for (const [k, v] of Object.entries(od)) { const [o, d] = k.split('>').map(Number), t = turnOf(J, o, d); let c = null;
+    if (J.major.includes(o) && J.major.includes(d)) { D[k] = 0; continue; }
+    if (J.major.includes(o)) { if (t === 'N') { D[k] = 0; continue; } c = twscCap(odEnt(od, o === m1 ? m2 : m1), 4.1, 2.2); }
+    else if (t === 'N') { const near = J.major.find(m => turnOf(J, o, m) === 'N') ?? m1, far = J.major.find(m => m !== near); c = twscCap(od[far + '>' + near] || 0, 6.2, 3.3); }
+    else c = twscCap(odEnt(od, m1) + odEnt(od, m2), 7.1, 3.5);
+    D[k] = udly(v, c); mx = Math.max(mx, v / c); }
+  return { D, x: mx };
+}
+function rbOD(J, od, r = 11, va = 11.1) {
+  const n = J.legs.length, rot = (o, d) => JN.side === 'right' ? ((J.legs[o] - J.legs[d]) % 360 + 360) % 360 : ((J.legs[d] - J.legs[o]) % 360 + 360) % 360;
+  const ent = Array(n).fill(0), circ = Array(n).fill(0);
+  for (const [k, v] of Object.entries(od)) { const [o, d] = k.split('>').map(Number); ent[o] += v; for (let x = 0; x < n; x++) if (x !== o && x !== d && rot(o, x) < rot(o, d)) circ[x] += v; }
+  const E = ent.map((e, x) => rbEntry(e, circ[x], 1, 1)), D = {}, G = {}, X = {};
+  for (const k of Object.keys(od)) { const [o, d] = k.split('>').map(Number), th = rot(o, d), arc = th * Math.PI / 180 * r, ch = 2 * r * Math.sin(th * Math.PI / 360);
+    D[k] = E[o].d; G[k] = spLoss(va, 6.9) + arc / 6.9 - ch / va; X[k] = arc - ch; }
+  return { D, G, X, x: Math.max(...E.map(e => e.x)) };
+}
+function summ(od, D, G = {}, X = {}, extra = {}) {
+  let tv = 0, td = 0, te = 0, vk = 0, w = null, wv = -1, mx = 0;
+  for (const [k, v] of Object.entries(od)) { const dx = (X[k] || 0) + (extra[k] || 0), e = D[k] + (G[k] || 0) + Math.max(extra[k] || 0, 0) / 11.1;
+    tv += v; td += v * D[k]; te += v * e; vk += v * Math.max(dx, 0); if (v > 0.5 && e > wv) { wv = e; w = k; } mx = Math.max(mx, dx); }
+  const d = tv ? td / tv : 0; return { d, los: losOf(d, LOSU), ett: tv ? te / tv : 0, vkm: vk / 1000, worst: w, wv, mxd: mx };
+}
+
+/* ---- arterial ladder from totals (port of network_screen.py) ---- */
+function splitAB(V, n, a, b) { const ms = n === 3 ? 0.7 : (a === b ? 0.5 : 0.6); return { A: V * ms * 0.55, B: V * (1 - ms) * (n === 3 ? 1 : 0.55), ms }; }
+function conv(V, a, b, n) { const [nT, nL] = LANES[a], [mT, mL] = LANES[b], { A, B } = splitAB(V, n, a, b);
+  if (n >= 4) return sigLayout(120, 16, { P1: 0.2 * A / nL, P2: 0.65 * A / nT, P3: 0.2 * B / mL, P4: 0.65 * B / mT }, [[0.4 * A, nL * 2, ['P1'], 0], [1.3 * A, nT * 2, ['P2'], 0], [0.4 * B, mL * 2, ['P3'], 0], [1.3 * B, mT * 2, ['P4'], 0]]);
+  return sigLayout(120, 12, { P1: 0.25 * A / nL, P2: 0.75 * A / nT, P3: 0.6 * B / mL }, [[0.25 * A, nL, ['P1'], 0], [1.5 * A, nT * 2, ['P2'], 0], [0.6 * B, mL, ['P3'], 0]]); }
+function mutL(V, a, b) { const [nT] = LANES[a], [mT] = LANES[b], { A, B } = splitAB(V, 4, a, b), TA = 0.85 * A + 0.2 * B, TB = 0.65 * B; return sigLayout(100, 12, { P1: TA / nT, P2: TB / mT }, [[TA * 2, nT * 2, ['P1'], 0], [TB * 2, mT * 2, ['P2'], 0]]); }
+function spuiL(V, a, b) { const [, nL] = LANES[a], [mT, mL] = LANES[b], { A, B } = splitAB(V, 4, a, b); return sigLayout(120, 12, { P1: 0.2 * A / nL, P2: 0.2 * B / mL, P3: 0.65 * B / mT }, [[0.4 * A, nL * 2, ['P1'], 0], [0.4 * B, mL * 2, ['P2'], 0], [1.3 * B, mT * 2, ['P3'], 0]]); }
+function parcloL(V, a, b) { const [mT, mL] = LANES[b], { A, B } = splitAB(V, 4, a, b); return sigLayout(90, 8, { P1: 0.65 * B / mT, P2: (0.2 * B + 0.35 * A) / (mL + 1) }, [[1.3 * B, mT * 2, ['P1'], 0], [(0.2 * B + 0.35 * A) * 2, (mL + 1) * 2, ['P2'], 0]]); }
+function cgtL(V, a, b) { const [nT, nL] = LANES[a], [, mL] = LANES[b], { A, B } = splitAB(V, 3, a, b); return sigLayout(120, 12, { P1: 0.25 * A / nL, P2: 0.6 * B / mL, P3: 0.75 * A / nT }, [[0.25 * A, nL, ['P1'], 0], [0.6 * B, mL, ['P2'], 0], [0.75 * A, nT, ['P3'], 0]]); }
+function rbt2L(V, n) { const e = V / n, r = rbEntry(e, 0.6 * e * (n - 1) / (n >= 4 ? 2 : 1.5), 2, 2); return { x: r.x, d: r.d, los: losOf(r.d, LOSU, r.x) }; }
+function ettArt(kind, d, V, n, ms) {
+  if (kind === 'MUT') return [d + 0.2 * 430 / 13.9, 0.2 * V * 0.43, 430];
+  if (kind === 'SPUI') return [(1 - ms * 0.65) * d + ms * 0.35 * 150 / 16.7, ms * 0.35 * V * 0.15, 150];
+  if (kind === 'Trumpet') { const sh = 0.25 * 0.7 + 0.6 * 0.3; return [2 + sh * 250 / 13.9, sh * V * 0.25, 250]; }
+  if (kind === 'Parclo') return [(1 - ms * 0.65) * d + ms * 0.2 * 300 / 16.7, ms * 0.2 * V * 0.3 + ms * 0.15 * V * 0.15, 300];
+  if (kind === 'Rbt2') return [d + 4, V * 0.013, 35]; if (kind === 'CGT') return [d * 0.8, 0, 0]; return [d, 0, 0];
+}
+
+/* ---- evaluate one junction ---- */
+function jnInputs(J) { const v = JN.vol[J.id] || {}, c = JN.cls[J.id] || {}; const n = Math.min(5, J.legs.length);
+  return { pm: v.pm, am: v.am, V: Math.max(+v.pm || 0, +v.am || 0) || JN.defV[n] || 300, assumed: !(+v.pm || +v.am), a: c.a || 'LOCAL', b: c.b || 'LOCAL' }; }
+function evalJn(J) {
+  const I = jnInputs(J), n = J.legs.length, V = I.V, skew = J.minA < 75, multi = n >= 5 || J.chan;
+  const pen = (skew ? 1 : 0) + (multi ? 1 : 0), opts = [];
+  const add = (name, kind, x, d, los, ett, vkm, dmax, extraTxt, safetyFix) => {
+    const p = PROF[kind], saf = Math.max(1, p[0] - (safetyFix ? 0 : pen)), ok = x < 1, sub = [saf, mob(x), p[1], p[2], p[3]];
+    opts.push({ name, kind, x, d, los, ett, vkm, dmax, worst: extraTxt || '', ok, saf, score: ok ? wsum(sub) : null, sub: ok ? sub.join('·') : '' }); };
+  const local = ['LOCAL', 'R20'].includes(I.a) && V <= 1800;
+  if (local) {
+    const od = makeOD(J, V), tw = twscOD(J, od), s0 = summ(od, tw.D);
+    const wtxt = s => s.worst ? `${s.worst.split('>').map(i => 'leg ' + (+i + 1)).join('→')} ${Math.round(s.wv)} s` : '—';
+    add('Existing (give-way)', 'GiveWay', tw.x, s0.d, s0.los, s0.ett, 0, 0, wtxt(s0));
+    const minorLegs = [...Array(n).keys()].filter(i => !J.major.includes(i)), ext = {}; if (skew) Object.keys(od).forEach(k => { if (minorLegs.some(m => k.split('>').map(Number).includes(m))) ext[k] = 3; });
+    const s1 = summ(od, tw.D, Object.fromEntries(Object.keys(od).map(k => [k, 1.5])), {}, ext);
+    add(skew ? 'Square up + raised table' : 'Raised junction table', 'Table', tw.x, s1.d, s1.los, s1.ett, s1.vkm, s1.mxd, wtxt(s1), skew && !multi);
+    const rb = rbOD(J, od), s2 = summ(od, rb.D, rb.G, rb.X);
+    add('Single-lane roundabout', 'Rbt1', rb.x, s2.d, s2.los, s2.ett, s2.vkm, s2.mxd, wtxt(s2), true);
+    if (V > 1200) { const c = conv(V, I.a, I.b, n); add('Signal', 'Signal', c.x, c.d, c.los, c.d, 0, 0); }
+    opts[0].existing = true;
+  } else {
+    const { ms } = splitAB(V, n, I.a, I.b), c = conv(V, I.a, I.b, n);
+    const push = (name, kind, r) => { const [e, vk, dm] = ettArt(kind, r.d, V, n, ms); add(name, kind, r.x, r.d, r.los, e, vk, dm, '', kind !== 'Signal' && kind !== 'CGT'); };
+    push('Existing (planned signal)', 'Signal', c); opts[0].existing = true; if (opts[0].ok) { opts[0].sub = opts[0].sub.replace(/^\d/, '2'); opts[0].score = wsum(opts[0].sub.split('·').map(Number)); }
+    if (c.x <= 0.85) { push('Signal, protected crossing turns', 'Signal', c); if (V <= 4200) push('Two-lane roundabout', 'Rbt2', rbt2L(V, n)); else if (n >= 4) push('Median U-turn (MUT)', 'MUT', mutL(V, I.a, I.b)); }
+    else if (n >= 4) { push('Median U-turn (MUT)', 'MUT', mutL(V, I.a, I.b)); push('SPUI interchange', 'SPUI', spuiL(V, I.a, I.b)); push('Parclo / system interchange', 'Parclo', parcloL(V, I.a, I.b)); }
+    else { push('Trumpet interchange', 'Trumpet', { x: 0.5, d: 2, los: 'A' }); push('Continuous-green T', 'CGT', cgtL(V, I.a, I.b)); }
+  }
+  const cand = opts.filter(o => !o.existing && o.ok), best = cand.sort((a, b) => b.score - a.score || b.saf - a.saf || a.ett - b.ett)[0] || null;
+  if (best) best.rec = true;
+  const ex = opts.find(o => o.existing), codes = [];
+  if (ex.x > 0.85) codes.push('C'); if (skew) codes.push('S'); if (multi) codes.push('M');
+  if (J.sp < (local ? 80 : 800)) codes.push('D'); if (I.a === 'RING') codes.push('R'); if (['B70', 'M50', 'M40', 'RING', 'EXT'].includes(I.a)) codes.push('P');
+  if (best && ['SPUI', 'Parclo', 'Trumpet'].includes(best.kind)) codes.push('W');
+  return { I, opts: opts.sort((a, b) => (b.existing ? 1 : 0) - (a.existing ? 1 : 0)), best, ex, codes, local };
+}
+
+/* ---- persistence and inputs ---- */
+function jnLoad() { const k = 'ti-jn:' + $('#fileChip').textContent; if (JN.key === k) return; JN.key = k; const s = store.get(k) || {};
+  JN.vol = s.vol || {}; JN.cls = s.cls || {}; JN.side = s.side || 'right'; JN.merge = s.merge || 20; JN.paste = s.paste || ''; JN.sel = null; }
+function jnSave() { store.set(JN.key, { vol: JN.vol, cls: JN.cls, side: JN.side, merge: JN.merge, paste: JN.paste }); }
+function jnApplyPaste() {
+  const rows = JN.paste.split(/\r?\n/).map(r => r.trim()).filter(r => r && !/^id\b/i.test(r)), table = [];
+  rows.forEach(r => { const f = r.split(/[,\t;]+/).map(s => s.trim()); if (f.length < 2) return;
+    const id = /^\d+$/.test(f[0]) ? 'J' + f[0] : f[0].toUpperCase(), J = JN.list.find(j => j.id === id);
+    if (f.length >= 6) { const [, a, b, legs, am, pm] = f; const rec = { id, a: (a || 'LOCAL').toUpperCase(), b: (b || 'LOCAL').toUpperCase(), n: +legs || 4, am: +am, pm: +pm, name: f[6] || '' };
+      if (J) { JN.vol[id] = { am: rec.am, pm: rec.pm }; JN.cls[id] = { a: rec.a, b: rec.b }; } else table.push(rec); }
+    else if (J) JN.vol[id] = { am: f.length > 2 ? +f[1] : undefined, pm: +f[f.length > 2 ? 2 : 1] }; });
+  return table;
+}
+function tableOnly(rec) { const legs = rec.n >= 4 ? [0, 90, 180, 270].slice(0, Math.min(rec.n, 4)) : [0, 90, 180]; if (rec.n >= 5) legs.push(45);
+  return { id: rec.id, name: rec.name, x: null, y: null, legs, minA: 90, major: [0, 2], chan: false, sp: 1e9, tableOnly: true, n: rec.n }; }
+
+/* ---- drawing helpers ---- */
+function jnSketch(J, kind, size = 150) {
+  const c = size / 2, R = size * 0.42; let s = `<svg viewBox="0 0 ${size} ${size}" role="img" aria-label="${esc(kind)} schematic">`;
+  J.legs.forEach((b, i) => { const a = b * Math.PI / 180, x = c + R * Math.sin(a), y = c - R * Math.cos(a); s += `<line x1="${c}" y1="${c}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--head)" stroke-width="${J.major.includes(i) ? 11 : 8}" stroke-linecap="butt"/>`;
+    s += `<text x="${(c + (R + 9) * Math.sin(a)).toFixed(1)}" y="${(c - (R + 9) * Math.cos(a) + 4).toFixed(1)}" text-anchor="middle" style="font:10px var(--f-mono);fill:var(--muted)">${i + 1}</text>`; });
+  const col = KIND_COL[kind] || 'var(--muted)';
+  if (kind === 'Rbt1' || kind === 'Rbt2') s += `<circle cx="${c}" cy="${c}" r="${size * 0.17}" fill="var(--head)"/><circle cx="${c}" cy="${c}" r="${size * 0.09}" fill="${col}"/>`;
+  else if (kind === 'Signal' || kind === 'CGT') s += `<rect x="${c + 9}" y="${c - 21}" width="12" height="12" fill="${col}"/>`;
+  else if (kind === 'Table') s += `<rect x="${c - 16}" y="${c - 16}" width="32" height="32" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 3"/>`;
+  else if (kind === 'MUT') [J.legs[J.major[0]], J.legs[J.major[1]]].forEach(b => { const a = b * Math.PI / 180, x = c + R * 0.75 * Math.sin(a), y = c - R * 0.75 * Math.cos(a); s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="none" stroke="${col}" stroke-width="2.5"/>`; });
+  else if (['SPUI', 'Parclo', 'Trumpet'].includes(kind)) s += `<circle cx="${c + 18}" cy="${c + 18}" r="15" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+  else { const m = J.legs.findIndex((_, i) => !J.major.includes(i)); if (m >= 0) { const a = J.legs[m] * Math.PI / 180; s += `<path d="M${(c + 24 * Math.sin(a) - 6).toFixed(1)} ${(c - 24 * Math.cos(a) - 4).toFixed(1)} h12 l-6 10z" fill="var(--wrong)"/>`; } }
+  return s + '</svg>';
+}
+function jnMap(list, res) {
+  const geo = list.filter(j => !j.tableOnly); if (!geo.length || !RAW.net.links.length) return '<div class="empty small">No centreline network in this drawing. Junctions come from the pasted volume table only.</div>';
+  let x0 = 1e18, y0 = 1e18, x1 = -1e18, y1 = -1e18; RAW.net.links.forEach(l => l.p.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }));
+  const Wd = 560, Ht = 380, k = Math.min((Wd - 40) / Math.max(1, x1 - x0), (Ht - 40) / Math.max(1, y1 - y0)), X = x => 20 + (x - x0) * k, Y = y => Ht - 20 - (y - y0) * k;
+  let s = `<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Junction numbering map">`;
+  RAW.net.links.forEach(l => { s += `<polyline fill="none" stroke="var(--map-kerb)" stroke-opacity=".45" stroke-width="2" points="${l.p.map(([x, y]) => X(x).toFixed(1) + ',' + Y(y).toFixed(1)).join(' ')}"/>`; });
+  geo.forEach(j => { const r = res[j.id], col = r && r.best ? KIND_COL[r.best.kind] : 'var(--muted)', sel = JN.sel === j.id;
+    s += `<g data-jn="${j.id}" style="cursor:pointer"><circle cx="${X(j.x).toFixed(1)}" cy="${Y(j.y).toFixed(1)}" r="${sel ? 14 : 11}" fill="${col}" stroke="var(--panel)" stroke-width="2"/><text x="${X(j.x).toFixed(1)}" y="${(Y(j.y) + 3.5).toFixed(1)}" text-anchor="middle" style="font:700 10px var(--f-body);fill:#fff">${j.id}</text></g>`; });
+  return s + '</svg>';
+}
+
+/* ---- the tab ---- */
+const fx = v => typeof v === 'number' ? (Math.round(v * 100) / 100).toFixed(2) : v;
+function renderJn() {
+  const el = $('#v-jn'); if (!el || !RAW) return; jnLoad();
+  JN.list = findJunctions(RAW.net);
+  jnApplyPaste().forEach(rec => { if (JN.list.some(j => j.id === rec.id)) return; const t = tableOnly(rec); JN.list.push(t);
+    JN.vol[rec.id] = { am: rec.am, pm: rec.pm }; JN.cls[rec.id] = { a: LANES[rec.a] ? rec.a : 'LOCAL', b: LANES[rec.b] ? rec.b : 'LOCAL' }; });
+  JN.res = {}; JN.list.forEach(j => JN.res[j.id] = evalJn(j));
+  $('#nJn').textContent = JN.list.length;
+  const R = JN.res, list = JN.list, recs = {}; list.forEach(j => { const b = R[j.id].best; const k = b ? b.name.replace(/^(Existing|Square up \+ )\s*/, '') : 'none feasible'; recs[k] = (recs[k] || 0) + 1; });
+  const assumed = list.filter(j => R[j.id].I.assumed).length, inf = list.filter(j => !R[j.id].ex.ok).length;
+  const side = JN.side === 'right' ? 'keep-right (Egypt): left turns cross traffic, roundabouts counter-clockwise' : 'keep-left: right turns cross traffic, roundabouts clockwise';
+  let h = `<div class="card"><h2>Junction study</h2><p class="muted" style="margin-top:0">Finds every junction on the centreline network, then tests the existing control against its alternatives: delay and LOS (HCM 7), experienced travel time, extra distance and a weighted score. Options that run over capacity (X ≥ 1.0) are marked infeasible and never scored. Planning level: volumes you don't type in are assumed.</p>
+  <div class="fbar"><span class="muted small">Driving side</span><div class="seg" id="jnSide"><button data-s="right" aria-pressed="${JN.side === 'right'}">Keep right</button><button data-s="left" aria-pressed="${JN.side === 'left'}">Keep left</button></div>
+  <label class="small muted">Merge nodes within <input type="text" id="jnMerge" value="${JN.merge}" size="3" aria-label="Merge distance in metres"> m</label>
+  <button id="jnCopy">Copy study</button><span class="small muted" id="jnMsg" role="status"></span></div><p class="small muted" style="margin:0">${esc(side)}.</p></div>`;
+  if (!list.length) { el.innerHTML = h + `<div class="card empty">No junctions found. Assign a centreline layer in Setup, or paste a volume table below (one row per intersection: <span class="mono">id,major,minor,legs,am,pm</span>).</div>` + jnInputCard(); return; }
+  h += `<div class="kpis"><div class="kpi acc"><b>${list.length}</b><span>Junctions</span></div><div class="kpi wrong"><b>${inf}</b><span>Existing over capacity</span></div>
+  <div class="kpi check"><b>${list.filter(j => R[j.id].codes.length).length}</b><span>With problems</span></div><div class="kpi ok"><b>${assumed}</b><span>Volumes assumed</span></div></div>`;
+  h += `<div class="grid2"><div class="card"><h3>Numbering and recommended control</h3><div class="fig">${jnMap(list, R)}</div>
+  <p class="small muted">Colour = recommended control: green roundabout, slate signal, amber median U-turn, red interchange, grey give-way or raised table. Click a junction.</p></div>
+  <div class="card scroll"><h3>Summary</h3><table><thead><tr><th>No.</th><th>Legs</th><th>Min angle</th><th>Volume</th><th>Problems</th><th>Recommended</th><th>After</th></tr></thead><tbody>${list.map(j => { const r = R[j.id], b = r.best;
+    return `<tr class="pick${JN.sel === j.id ? ' sel' : ''}" data-jn="${j.id}"><td class="mono">${j.id}</td><td class="mono">${j.legs.length}${j.chan ? ' (ch.)' : ''}</td><td class="mono">${j.minA}°</td><td class="mono">${Math.round(r.I.V)}${r.I.assumed ? '<span class="muted">*</span>' : ''}</td>
+    <td class="mono">${r.codes.join(' ') || '—'}</td><td>${b ? esc(b.name) : '<span class="pill wrong">none feasible</span>'}</td><td class="mono small" style="white-space:nowrap">${b ? `X ${fx(b.x)}, ${Math.round(b.d)} s ${b.los}` : '—'}</td></tr>`; }).join('')}</tbody></table>
+  <p class="small muted">* assumed volume (veh/h entering, peak hour). Problem codes: ${Object.entries(PCODE).map(([k, v]) => `<b>${k}</b> ${esc(v)}`).join('; ')}.</p></div></div>`;
+  const J = list.find(j => j.id === JN.sel) || list[0]; JN.sel = J.id; const r = R[J.id];
+  h += `<div class="card"><div class="hbar" style="justify-content:space-between"><h2 style="margin:0">${J.id}${J.name ? ' · ' + esc(J.name) : ''} — ${J.legs.length}-leg${J.chan ? ', channelized' : ''}</h2>${J.tableOnly ? '' : `<button data-jngo="${J.id}">Show on map</button>`}</div>
+  <p class="small muted">Leg bearings ${J.legs.map((b, i) => `${i + 1}: ${b}°`).join(', ')} · major road legs ${J.major.map(i => i + 1).join(' and ')} · smallest angle ${J.minA}° · nearest junction ${J.sp < 1e8 ? J.sp + ' m' : '—'} · ${r.local ? 'local street method (give-way O-D model)' : 'arterial ladder (signal → MUT → SPUI → interchange)'} · ${Math.round(r.I.V)} veh/h${r.I.assumed ? ' (assumed)' : ''}.</p>
+  <div class="hbar" style="gap:24px;align-items:flex-start"><div class="fig" style="width:150px"><div class="small muted">Existing</div>${jnSketch(J, r.ex.kind)}</div>${r.best ? `<div class="fig" style="width:150px"><div class="small muted">Recommended</div>${jnSketch(J, r.best.kind)}</div>` : ''}</div>
+  <div class="scroll"><table><thead><tr><th>Option</th><th>X</th><th>Delay, LOS</th><th>Worst movement</th><th>Exp. travel time</th><th>Added veh-km/h</th><th>Max extra m</th><th>Score</th><th>Land</th></tr></thead><tbody>${r.opts.map(o =>
+    `<tr><td>${o.rec ? '★ ' : ''}${esc(o.name)}</td><td class="mono">${fx(o.x)}</td><td class="mono">${Math.round(o.d)} s ${o.los}</td><td class="mono small">${esc(o.worst || '—')}</td><td class="mono">${Math.round(o.ett)} s</td><td class="mono">${Math.round(o.vkm)}</td><td class="mono">${Math.round(o.dmax)}</td>
+    <td class="mono">${o.ok ? `${o.score.toFixed(2)} <span class="muted small">(${o.sub})</span>` : '<span class="pill wrong">infeasible</span>'}</td><td class="small">${esc(LAND[o.kind] || '—')}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small muted">Score weights: safety 30, mobility 25, pedestrians and cyclists 15, cost 15, footprint 15 (sub-scores in that order). Ties go to the safer option, then to the lower experienced travel time. Safety drops a point for each of skew under 75° and multileg/channelized layout unless the option removes it.</p></div>`;
+  el.innerHTML = h + jnInputCard() + jnMethod();
+}
+function jnInputCard() {
+  const opts = v => Object.keys(LANES).map(k => `<option value="${k}"${k === v ? ' selected' : ''}>${esc(CLS_NAME[k])}</option>`).join('');
+  return `<details class="card"${JN.list.length && Object.keys(JN.vol).length ? '' : ' open'}><summary><b>Volumes and road classes</b> <span class="muted small">(peak-hour veh/h entering; saved in this browser)</span></summary>
+  ${JN.list.length ? `<div class="scroll" style="margin-top:10px"><table><thead><tr><th>No.</th><th>AM</th><th>PM</th><th>Major road</th><th>Minor road</th></tr></thead><tbody>${JN.list.map(j => { const v = JN.vol[j.id] || {}, c = JN.cls[j.id] || {};
+    return `<tr><td class="mono">${j.id}</td><td><input type="text" size="6" data-jv="${j.id}:am" value="${v.am ?? ''}" aria-label="${j.id} AM volume"></td><td><input type="text" size="6" data-jv="${j.id}:pm" value="${v.pm ?? ''}" aria-label="${j.id} PM volume"></td>
+    <td><select data-jc="${j.id}:a" aria-label="${j.id} major road class">${opts(c.a || 'LOCAL')}</select></td><td><select data-jc="${j.id}:b" aria-label="${j.id} minor road class">${opts(c.b || 'LOCAL')}</select></td></tr>`; }).join('')}</tbody></table></div>` : ''}
+  <p class="small muted">Or paste a volume table, one row per junction: <span class="mono">id,am,pm</span>, or <span class="mono">id,major,minor,legs,am,pm[,name]</span> with classes ${Object.keys(LANES).join(', ')}. Ids are J1… or plain numbers; rows that match no drawn junction are added as table-only junctions (useful for a master plan with no centreline layer).</p>
+  <textarea class="out" id="jnPaste" style="min-height:90px" placeholder="1,RING,M50,3,1263,1664&#10;2,B70,RING,4,10676,15717">${esc(JN.paste)}</textarea><div class="hbar" style="margin-top:6px"><button class="primary" id="jnApply">Apply pasted table</button><button id="jnClear">Clear volumes</button></div></details>`;
+}
+function jnMethod() {
+  return `<details class="card method"><summary><b>Method</b></summary>
+  <ul><li><b>Junctions</b>: centreline nodes where three or more links meet; nodes within the merge distance form one junction (channelized Y, circle). Legs are read 25 m out from the junction.</li>
+  <li><b>Local streets</b> (major road Local or Road 20 m, up to 1,800 veh/h): totals split into turning flows (major road 70% at a T, 60% at a cross; turns 65% through, 20% crossing, 15% near-side). Give-way delay uses HCM 7 two-way-stop capacity; the raised table adds 1.5 s; the single-lane roundabout uses HCM 7 entry capacity plus geometric delay (40 → 25 km/h, 11 m radius) and the extra arc distance.</li>
+  <li><b>Arterial roads</b>: signal (C = 120 s) checked first; if X over 0.85 the ladder escalates to median U-turn (430 m detour), SPUI, partial-cloverleaf/system interchange for a cross, or trumpet/continuous-green T for a T. Experienced travel time adds rerouting time; added veh-km counts the extra distance.</li>
+  <li><b>Not modelled</b>: exit blocking, pedestrians' delay, crash history, real turning counts. Real turning splits can move X by about ±0.1.</li></ul>
+  <div class="eq">Signal: d = d1 + d2, d1 = 0.5·C·(1 − g/C)² / (1 − min(1,X)·g/C), d2 = 900T[(X − 1) + √((X − 1)² + 4X/(cT))]
+Roundabout entry (pc/h): 1-lane 1380·e^(−0.00102·vc); 2-lane 1420·e^(−0.00085·vc) + 1350·e^(−0.00092·vc)
+Give-way capacity: c = vc·e^(−vc·tc/3600) / (1 − e^(−vc·tf/3600))</div></details>`;
+}
+function jnText() {
+  const L = [`Junction study - DRAFT (${$('#fileChip').textContent}, ${JN.side === 'right' ? 'keep-right' : 'keep-left'})`, 'No.\tLegs\tMin angle\tVolume\tProblems\tRecommended\tX\tDelay\tLOS\tETT s\tAdded veh-km/h'];
+  JN.list.forEach(j => { const r = JN.res[j.id], b = r.best; L.push([j.id, j.legs.length, j.minA, Math.round(r.I.V) + (r.I.assumed ? '*' : ''), r.codes.join(' '), b ? b.name : 'none feasible', b ? fx(b.x) : '', b ? Math.round(b.d) : '', b ? b.los : '', b ? Math.round(b.ett) : '', b ? Math.round(b.vkm) : ''].join('\t')); });
+  L.push('', 'Options per junction (score blank = infeasible, X >= 1.0):');
+  JN.list.forEach(j => JN.res[j.id].opts.forEach(o => L.push([j.id, (o.rec ? '* ' : '') + o.name, fx(o.x), Math.round(o.d) + ' s ' + o.los, Math.round(o.ett) + ' s', Math.round(o.vkm), o.ok ? o.score.toFixed(2) : 'infeasible'].join('\t'))));
+  return L.join('\n');
+}
+document.addEventListener('click', e => {
+  const t = e.target; if (!t.closest('#v-jn')) return;
+  let b = t.closest('[data-jn]'); if (b) { JN.sel = b.dataset.jn; renderJn(); return; }
+  b = t.closest('#jnSide [data-s]'); if (b) { JN.side = b.dataset.s; jnSave(); renderJn(); return; }
+  b = t.closest('[data-jngo]'); if (b) { const j = JN.list.find(x => x.id === b.dataset.jngo); if (j) { VIEW.cx = j.x; VIEW.cy = j.y; VIEW.k = Math.max(VIEW.k, 3); NEEDFIT = false; showTab('map'); draw(); } return; }
+  if (t.id === 'jnApply') { JN.paste = $('#jnPaste').value; jnSave(); renderJn(); return; }
+  if (t.id === 'jnClear') { JN.vol = {}; JN.cls = {}; JN.paste = ''; jnSave(); renderJn(); return; }
+  if (t.id === 'jnCopy') { const txt = jnText(), done = ok => { const m = $('#jnMsg'); if (m) m.textContent = ok ? 'Copied. Paste into Excel or a message.' : 'Copy blocked here: use Export instead.'; };
+    try { navigator.clipboard.writeText(txt).then(() => done(true), () => done(false)); } catch (er) { done(false); } return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.closest('#v-jn')) return;
+  if (t.dataset.jv) { const [id, k] = t.dataset.jv.split(':'), v = parseFloat(t.value); JN.vol[id] = JN.vol[id] || {}; JN.vol[id][k] = isNaN(v) ? undefined : v; jnSave(); renderJn(); }
+  else if (t.dataset.jc) { const [id, k] = t.dataset.jc.split(':'); JN.cls[id] = JN.cls[id] || {}; JN.cls[id][k] = t.value; jnSave(); renderJn(); }
+  else if (t.id === 'jnMerge') { const v = parseFloat(t.value); if (v > 0 && v < 200) { JN.merge = v; jnSave(); } renderJn(); }
+});
+
 $('#logo').src = LOGO;
 $('#draft').innerHTML = `<b>DRAFT.</b> Rulebook ${esc(DATA.rb.code)} status: ${esc(DATA.rb.status)}. Findings are read from the drawing and are not signed off by a T&amp;I engineer.`;
+/* ================= Verify: validation, verification, calibration (same three modules as Circulation Check) =================
+   Validation   checks this drawing and these settings before the results are trusted.
+   Verification runs the engine against small test drawings whose answers were worked out by hand.
+   Calibration  turns your corrections into proposed settings and rules. Nothing changes until you approve it. */
+const KEYP = 'ti-alignment';
+const PDEF = Object.assign({}, P);
+let CAL = { verdicts: [], settings: {}, rules: [], log: [], feedback: '' }, CALFILE = '', PROP = null, PEND = [], CALMSG = '', VER = null, VERFAIL = false;
+const chkName = id => (CHECKS.find(c => c.id === id) || { name: id }).name;
+function calLoad(name) {
+  CALFILE = name; const c = store.get(KEYP + '-cal:' + name);
+  CAL = Object.assign({ verdicts: [], settings: {}, rules: [], log: [], feedback: '' }, c || {}); PROP = null; PEND = []; CALMSG = ''; calApplySettings();
+}
+const calSave = () => { if (CALFILE) store.set(KEYP + '-cal:' + CALFILE, CAL); };
+function calApplySettings() { P.minGap = PDEF.minGap; P.minTurn = PDEF.minTurn; Object.assign(P, CAL.settings); }
+function applyRulesWith(res, rules) {
+  if (!rules.length) return res;
+  res.signs.forEach(s => {
+    const keep = [], ruled = [];
+    s.flags.forEach(f => { const r = rules.find(q => q.check === f.id && q.code === s.code); if (r) ruled.push(Object.assign({}, f, { rule: r.id })); else keep.push(f); });
+    if (ruled.length) { s.flags = keep; s.ruled = ruled; s.sev = keep.reduce((m, f) => SEVRANK[f.sev] > SEVRANK[m] ? f.sev : m, 'ok'); }
+  });
+  return res;
+}
+const applyRules = res => applyRulesWith(res, CAL.rules);
+const flagVal = (s, fid) => fid === 'offset' ? (s.gap == null ? null : s.gap) : fid === 'arrow' ? (s.turn == null ? null : Math.abs(s.turn)) : null;
+const vId = () => 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+function setVerdict(key, fid, kind, note) {
+  const s = RES.signs.find(x => x.key === key); if (!s) return;
+  if (kind === 'missed') { CAL.verdicts.push({ id: vId(), kind, key, sign: s.id, code: s.code, check: fid || 'any', val: fid && fid !== 'any' ? flagVal(s, fid) : null, at: [+f1(s.x), +f1(s.y)], note: note || '', t: new Date().toISOString().slice(0, 10) }); }
+  else {
+    const i = CAL.verdicts.findIndex(v => v.key === key && v.check === fid && v.kind !== 'missed');
+    if (i >= 0 && CAL.verdicts[i].kind === kind) CAL.verdicts.splice(i, 1);
+    else { const v = { id: vId(), kind, key, sign: s.id, code: s.code, check: fid, val: flagVal(s, fid), at: [+f1(s.x), +f1(s.y)], note: '', t: new Date().toISOString().slice(0, 10) }; if (i >= 0) CAL.verdicts[i] = v; else CAL.verdicts.push(v); }
+  }
+  PROP = null; calSave(); renderSel(); if (CUR === 'verify') renderVerify();
+}
+function verdictOf(key, fid) { return CAL.verdicts.find(v => v.key === key && v.check === fid && v.kind !== 'missed'); }
+function selExtras(s) {
+  const ms = CAL.verdicts.filter(v => v.kind === 'missed' && v.key === s.key);
+  return `${s.ruled && s.ruled.length ? `<div class="small muted" style="margin-top:6px">Accepted by an approved rule: ${s.ruled.map(f => esc(chkName(f.id))).join(', ')}</div>` : ''}
+    <details style="margin-top:8px"><summary class="small">Did the tool miss a problem on this sign?${ms.length ? ' (' + ms.length + ' reported)' : ''}</summary>
+    <div class="hbar" style="margin-top:6px"><select id="msCheck" aria-label="Kind of problem">${CHECKS.filter(c => c.sev !== 'info').map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}<option value="any">Something else</option></select>
+    <input type="text" id="msNote" size="26" placeholder="What is wrong" aria-label="What is wrong"><button data-vd="missed" data-vk="${esc(s.key)}">Report missed problem</button></div></details>`;
+}
+function verdictBtns(s, f) {
+  const v = verdictOf(s.key, f.id);
+  return ` <span class="st" role="group" aria-label="Your verdict on this finding"><button data-vd="wrong" data-vk="${esc(s.key)}" data-vf="${f.id}" aria-pressed="${!!v && v.kind === 'wrong'}">Wrong alarm</button><button data-vd="confirm" data-vk="${esc(s.key)}" data-vf="${f.id}" aria-pressed="${!!v && v.kind === 'confirm'}">Correct</button></span>`;
+}
+function agrees(res, v) {
+  const s = res.signs.find(x => x.key === v.key); if (!s) return null; const has = id => s.flags.some(f => f.id === id);
+  if (v.kind === 'wrong') return !has(v.check); if (v.kind === 'confirm') return has(v.check); return v.check === 'any' ? s.flags.length > 0 : has(v.check);
+}
+function agreement(res) { let ok = 0, tot = 0; CAL.verdicts.forEach(v => { const a = agrees(res, v); if (a === null) return; tot++; if (a) ok++; }); return { ok, tot }; }
+const STEP = { offset: [2, 'Offset beyond the kerb below (m)', 'minGap'], arrow: [1, 'Turn within 15 m below (degrees), no large arrow needed', 'minTurn'] };
+function calibrate() {
+  const cur = Object.assign({}, P), raw0 = analyse(RAW, cur), by = {}; raw0.signs.forEach(s => by[s.key] = s);
+  const V = CAL.verdicts.filter(v => by[v.key]).map(v => STEP[v.check] ? Object.assign({}, v, { val: flagVal(by[v.key], v.check) }) : v), props = [], un = [], done = new Set();
+  for (const chk of Object.keys(STEP)) {
+    const [dp, label, par] = STEP[chk], q = 10 ** dp, T = cur[par];
+    const W = V.filter(v => v.kind === 'wrong' && v.check === chk && v.val != null).map(v => v.val);
+    const K = V.filter(v => (v.kind === 'confirm' || v.kind === 'missed') && v.check === chk && v.val != null).map(v => v.val);
+    const lo = K.length ? Math.max(...K) : -Infinity, hi = W.length ? Math.min(...W) : Infinity;
+    let to = null;
+    if (W.length) { if (lo >= hi) continue; to = K.length ? Math.round(((lo + hi) / 2) * q) / q : Math.floor(hi * q) / q; if (!(to > lo && to <= hi)) to = Math.floor(hi * q) / q; }
+    else if (K.length && lo >= T) to = Math.floor(lo * q) / q + 1 / q;
+    if (to === null || to === T) continue;
+    done.add(chk); props.push({ key: 'set:' + par, type: 'setting', par, from: T, to: Math.round(to * q) / q, what: label, ev: (W.length ? W.length + ' wrong alarm' + (W.length > 1 ? 's' : '') + ' (smallest measured ' + (Math.round(hi * q) / q) + ')' : '') + (W.length && K.length ? ', ' : '') + (K.length ? K.length + ' kept (largest measured ' + (Math.round(lo * q) / q) + ')' : '') });
+  }
+  const grp = {};
+  V.forEach(v => { if (v.kind !== 'wrong') return; if (done.has(v.check)) return; const g = grp[v.check + '|' + v.code] = grp[v.check + '|' + v.code] || { check: v.check, code: v.code, w: 0, k: 0, ids: [] }; g.w++; g.ids.push(v.sign); });
+  V.forEach(v => { if (v.kind === 'wrong') return; const g = grp[v.check + '|' + v.code]; if (g) g.k++; });
+  const sevOf = id => (CHECKS.find(c => c.id === id) || {}).sev;
+  const grouped = new Set();
+  Object.values(grp).forEach(g => {
+    if (g.w >= 2 && !g.k && sevOf(g.check) === 'check' && !CAL.rules.some(r => r.check === g.check && r.code === g.code)) { props.push({ key: 'rule:' + g.check + '|' + g.code, type: 'rule', rule: { id: 'r' + vId(), check: g.check, code: g.code, text: 'Accept "' + chkName(g.check) + '" on ' + g.code }, what: 'Accept "' + chkName(g.check) + '" on ' + g.code, ev: g.w + ' wrong alarms (' + g.ids.slice(0, 5).join(', ') + (g.ids.length > 5 ? ' …' : '') + '), none kept' }); grouped.add(g.check + '|' + g.code); }
+  });
+  const covered = v => (v.kind === 'wrong' && (done.has(v.check) && props.some(p => p.par && STEP[v.check] && STEP[v.check][2] === p.par) || grouped.has(v.check + '|' + v.code))) || ((v.kind === 'confirm' || v.kind === 'missed') && v.val != null && STEP[v.check] && props.some(p => p.par === STEP[v.check][2]));
+  V.forEach(v => { if (v.kind === 'confirm' || covered(v)) return; un.push(v); });
+  const base = agreement(applyRules(analyse(RAW, cur)));
+  const sim = ps => { const p2 = Object.assign({}, cur); ps.filter(p => p.par).forEach(p => p2[p.par] = p.to); return agreement(applyRulesWith(analyse(RAW, p2), CAL.rules.concat(ps.filter(p => p.rule).map(p => p.rule)))); };
+  const out = props.map(p => { const a = sim([p]); return Object.assign({}, p, { after: a, base }); }).filter(p => p.after.ok > base.ok);
+  PROP = { items: out, un, base, all: out.length ? sim(out) : base, n: V.length, when: Date.now() };
+}
+function allProps() { return (PROP ? PROP.items : []).concat(PEND); }
+function approveProps(keys) {
+  allProps().filter(p => keys.includes(p.key)).forEach(p => {
+    if (p.type === 'setting') { CAL.log.push({ at: new Date().toISOString().slice(0, 10), par: p.par, from: P[p.par], to: p.to, src: p.src || '' }); CAL.settings[p.par] = p.to; }
+    else if (!CAL.rules.some(r => r.check === p.rule.check && r.code === p.rule.code)) CAL.rules.push(Object.assign({ at: new Date().toISOString().slice(0, 10), src: p.src || '' }, p.rule));
+  });
+  PEND = PEND.filter(p => !keys.includes(p.key)); PROP = null; calSave(); calApplySettings(); run(); showTab('verify');
+}
+const PNAME = { minGap: 'Offset beyond the kerb below which a sign is flagged (m)', minTurn: 'Turn below which a large arrow is flagged (degrees)' };
+function knowledgeFile() {
+  return JSON.stringify({ format: 'review-desk-knowledge', desk: document.title, version: 1, exported: new Date().toISOString(), drawing: CALFILE, rulebook: DATA.rb && DATA.rb.code, status: 'DRAFT: not signed off by a T&I engineer',
+    verdicts: CAL.verdicts, settings: CAL.settings, defaults: { minGap: PDEF.minGap, minTurn: PDEF.minTurn, labelRx: PDEF.labelRx, labelR: PDEF.labelR }, rules: CAL.rules, log: CAL.log, feedback: CAL.feedback }, null, 2);
+}
+function importKnowledge(text, fname) {
+  let j; try { j = JSON.parse(text); } catch (e) { CALMSG = 'That file is not valid JSON.'; return; }
+  if (!j || j.format !== 'review-desk-knowledge' || !Array.isArray(j.verdicts)) { CALMSG = 'That is not a knowledge file from a review desk.'; return; }
+  const have = new Set(CAL.verdicts.map(v => v.id)); let add = 0, miss = 0;
+  j.verdicts.forEach(v => { if (!v || typeof v.key !== 'string' || !KIND[v.kind] || typeof v.check !== 'string' || have.has(v.id)) return;
+    v = { id: String(v.id || vId()), kind: v.kind, key: v.key, sign: String(v.sign || ''), code: String(v.code || ''), check: v.check, val: typeof v.val === 'number' && isFinite(v.val) ? v.val : null, at: Array.isArray(v.at) ? v.at.slice(0, 2).map(Number) : [], note: String(v.note || '').slice(0, 500), t: String(v.t || '') };
+    CAL.verdicts.push(v); add++; if (RES && !RES.signs.some(s => s.key === v.key)) miss++; });
+  PEND = [];
+  Object.entries(j.settings || {}).forEach(([par, to]) => { if (STEP && Object.values(STEP).some(s => s[2] === par) && typeof to === 'number' && to !== P[par]) PEND.push({ key: 'set:' + par, type: 'setting', par, from: P[par], to, what: PNAME[par] || par, ev: 'from the file ' + fname, src: fname, after: null }); });
+  (j.rules || []).forEach(r => { if (r && r.check && r.code && !CAL.rules.some(q => q.check === r.check && q.code === r.code)) PEND.push({ key: 'rule:' + r.check + '|' + r.code, type: 'rule', rule: { id: r.id || 'r' + vId(), check: r.check, code: r.code, text: r.text || ('Accept "' + chkName(r.check) + '" on ' + r.code) }, what: r.text || ('Accept "' + chkName(r.check) + '" on ' + r.code), ev: 'from the file ' + fname, src: fname, after: null }); });
+  if (j.feedback && !CAL.feedback) CAL.feedback = j.feedback;
+  PROP = null; calSave(); CALMSG = add + ' correction' + (add === 1 ? '' : 's') + ' added' + (miss ? ', ' + miss + ' for signs that are not in this drawing' : '') + '. ' + (PEND.length ? PEND.length + ' setting or rule waits for your approval below.' : 'No settings or rules to approve.');
+}
+
+/* ---------- validation of the settings ---------- */
+function validateSettings() {
+  const R = [], add = (st, t, d) => R.push({ st, t, d });
+  let ok = false; try { const m = new RegExp(P.labelRx).exec('R1-1 S0001'); ok = !!m && m[1] === 'R1-1' && m[2] === 'S0001'; } catch (e) { }
+  add(ok ? 'ok' : 'bad', 'Label pattern', ok ? 'Reads "R1-1 S0001" as code R1-1 and ID S0001.' : 'The pattern does not read "R1-1 S0001" as a code followed by an ID. It needs two groups: code, then ID.');
+  add(P.labelR >= 1 && P.labelR <= 30 ? 'ok' : 'warn', 'Label search radius', P.labelR + ' m' + (P.labelR >= 1 && P.labelR <= 30 ? '.' : '. Outside 1 to 30 m; signs will pair with the wrong labels or none.'));
+  add(P.minGap < 0.30 ? 'warn' : P.minGap !== PDEF.minGap ? 'info' : 'ok', 'Offset limit', P.minGap.toFixed(2) + ' m' + (P.minGap < 0.30 ? '. Below the code minimum of 1 ft (0.30 m).' : P.minGap !== PDEF.minGap ? '. Calibrated from the default 0.30 m (approved by you on this drawing).' : '. The code minimum, 1 ft (2A.16-10).'));
+  add(P.minTurn !== PDEF.minTurn ? 'info' : 'ok', 'Curve threshold for large arrows', P.minTurn + '°' + (P.minTurn !== PDEF.minTurn ? '. Calibrated from the default 8°.' : '. Default (2C.10).'));
+  add('ok', 'Traffic side', 'Right-hand traffic (Egypt). Fixed on this desk.');
+  const cn = {}, dup = []; DATA.cat.forEach(c => { if (cn[c[0]]) dup.push(c[0]); cn[c[0]] = 1; });
+  add(dup.length ? 'bad' : 'ok', 'Catalogue', DATA.cat.length + ' codes' + (dup.length ? '. Duplicate codes: ' + dup.slice(0, 6).join(', ') : ', no duplicates.'));
+  const orph = [...new Set(DATA.bmap.map(r => r[0]).filter(c => !cn[c]))];
+  add(orph.length ? 'warn' : 'ok', 'Block map', DATA.bmap.length + ' rows' + (orph.length ? '. Codes not in the catalogue: ' + orph.slice(0, 8).join(', ') + (orph.length > 8 ? ' …' : '') + '. Blocks for these codes are checked, but their signs cannot be named.' : ', every code is in the catalogue.'));
+  add(CAL.rules.length ? 'info' : 'ok', 'Approved rules', CAL.rules.length ? CAL.rules.length + ' rule' + (CAL.rules.length > 1 ? 's' : '') + ' hide matching findings. Revoke them under Calibration.' : 'None. Every finding the checks make is shown.');
+  add('info', 'Rulebook status', 'Rulebook ' + (DATA.rb ? DATA.rb.code : '') + ' is "' + (DATA.rb ? DATA.rb.status : '') + '". Every result is DRAFT until a T&I engineer signs it.');
+  return R;
+}
+
+/* ---------- verification: known-answer rules ---------- */
+const VT = [];
+const VR = (id, group, rule, test, basis, fn) => VT.push({ id, group, rule, test, basis, fn });
+const vP = o => Object.assign({}, PDEF, o || {});
+const vLine = (pts) => pts;
+const vRaw = o => { o = o || {}; const cl = o.cl || [[[0, 0], [200, 0]]], kerb = o.kerb === undefined ? [[[0, -3.65], [200, -3.65]], [[0, 3.65], [200, 3.65]]] : o.kerb; return { ins: o.ins || [], lab: o.lab || [], net: buildNetwork(cl), kerb, park: [], cl, bld: [], bmap: DATA.bmap, cat: DATA.cat }; };
+const vPut = (list) => { const ins = [], lab = []; list.forEach(s => { ins.push([s.block || 'MUTCD_OCTAGON', s.x, s.y, 0]); lab.push([s.code + ' ' + s.id, s.x + 1.5, s.y + 0.5]); }); return { ins, lab }; };
+const vRun = (list, o, p) => analyse(vRaw(Object.assign({}, vPut(list), o || {})), vP(p));
+const vSign = (r, id) => r.signs.find(s => s.id === id);
+const vIds = s => s ? s.flags.map(f => f.id).sort().join(',') : '(no sign)';
+const vNear = (a, b, t) => a != null && Math.abs(a - b) <= t;
+const apprBlock = code => { const r = DATA.bmap.find(x => x[0] === code && /^TI-/.test(x[2])); return r ? r[2] : null; };
+const arcTurnPts = (R, t0, t1, n) => { const p = []; for (let i = 0; i <= n; i++) { const t = t0 + (t1 - t0) * i / n; p.push([R * Math.sin(t), R - R * Math.cos(t)]); } return p; };
+const polyLen = p => p.reduce((a, q, i) => i ? a + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0);
+const demoRaw = () => ({ ins: DATA.ins, lab: DATA.lab, net: { nodes: DATA.nodes, links: DATA.links }, kerb: DATA.kerb, park: DATA.park, cl: DATA.links.map(l => l.p), bld: DATA.bm, bmap: DATA.bmap, cat: DATA.cat });
+
+// A. Reading the drawing
+VR('A-01', 'Reading the drawing', 'The DXF reader keeps lines, polylines with bulges, arcs, inserts, TEXT and MTEXT, and reports the units', 'A 7-object file in metres: a semicircular polyline of diameter 10 m reads as 15.7 m long; a quarter arc of radius 5 m as 7.85 m; both MTEXT labels lose their formatting codes; one SPLINE is counted as skipped', 'arc length = pi r', () => {
+  const g = (c, v) => c + '\n' + v + '\n', src = g(0, 'SECTION') + g(2, 'HEADER') + g(9, '$INSUNITS') + g(70, 6) + g(0, 'ENDSEC') + g(0, 'SECTION') + g(2, 'ENTITIES') +
+    g(0, 'LINE') + g(8, 'A') + g(10, 0) + g(20, 0) + g(11, 10) + g(21, 0) + g(0, 'LWPOLYLINE') + g(8, 'B') + g(90, 2) + g(70, 0) + g(10, 0) + g(20, 0) + g(42, 1) + g(10, 10) + g(20, 0) +
+    g(0, 'ARC') + g(8, 'C') + g(10, 0) + g(20, 0) + g(40, 5) + g(50, 0) + g(51, 90) + g(0, 'INSERT') + g(8, 'D') + g(2, 'TI-301') + g(10, 5) + g(20, 6) + g(50, 90) +
+    g(0, 'TEXT') + g(8, 'E') + g(10, 1) + g(20, 2) + g(1, 'R1-1 S0001') + g(0, 'MTEXT') + g(8, 'E') + g(10, 1) + g(20, 2) + g(1, '{\\fArial|b0;R1-1 S0002}') + g(0, 'MTEXT') + g(8, 'E') + g(10, 1) + g(20, 2) + g(1, 'W3-1\\PS0003') + g(0, 'SPLINE') + g(8, 'F') + g(0, 'ENDSEC') + g(0, 'EOF');
+  const r = parseDxf(src), bad = [], by = t => r.ents.filter(e => e.type === t);
+  if (r.ents.length !== 7) bad.push('read ' + r.ents.length + ' objects, expected 7');
+  if (r.units !== 6) bad.push('units ' + r.units + ', expected 6');
+  const pl = r.ents.find(e => e.layer === 'B'), ar = r.ents.find(e => e.layer === 'C'); if (!pl || !vNear(polyLen(pl.pts), 15.708, 0.1)) bad.push('semicircle length ' + (pl ? polyLen(pl.pts).toFixed(2) : 'none'));
+  if (!ar || !vNear(polyLen(ar.pts), 7.854, 0.05)) bad.push('quarter arc length ' + (ar ? polyLen(ar.pts).toFixed(2) : 'none'));
+  const tx = by('TEXT').map(e => e.text).join('|'); if (tx !== 'R1-1 S0001|R1-1 S0002|W3-1 S0003') bad.push('text read as ' + tx);
+  if (r.skipped.SPLINE !== 1) bad.push('SPLINE not counted as skipped');
+  return bad.length ? bad.join('; ') : null; });
+VR('A-02', 'Reading the drawing', 'A sign is paired with the label next to it', 'One sign and the label "R1-1 S0001" 1.5 m east and 0.5 m north: the sign is read as R1-1, ID S0001', 'label offset', () => {
+  const r = vRun([{ code: 'R1-1', id: 'S0001', x: 50, y: 6 }]); const s = r.signs[0]; return r.signs.length === 1 && s.id === 'S0001' && s.code === 'R1-1' ? null : 'read ' + r.signs.map(q => q.code + ' ' + q.id).join(', '); });
+VR('A-03', 'Reading the drawing', 'A sign with no label within the radius is listed with the finding "sign without a readable label"', 'One sign and no label: one sign, ID "(no ID)", finding nolabel', 'nolabel rule', () => {
+  const r = analyse(vRaw({ ins: [['MUTCD_OCTAGON', 50, 6, 0]], lab: [] }), vP()); return r.signs.length === 1 && r.signs[0].id === '(no ID)' && vIds(r.signs[0]).includes('nolabel') ? null : 'got ' + r.signs.map(q => q.id + ' ' + vIds(q)).join('; '); });
+VR('A-04', 'Reading the drawing', 'Text that does not match the label pattern is ignored', 'A sign with the note "SEE DETAIL 5" next to it: not read as a label, the sign is listed without one', 'label pattern', () => {
+  const r = analyse(vRaw({ ins: [['MUTCD_OCTAGON', 50, 6, 0]], lab: [['SEE DETAIL 5', 51.5, 6.5]] }), vP()); return r.signs.length === 1 && r.signs[0].id === '(no ID)' ? null : 'got ' + r.signs.map(q => q.id).join(', '); });
+VR('A-05', 'Reading the drawing', 'Two blocks at one point take the label whose code fits the block best', 'A T&I stop block and a diamond block share a point, with two labels at the same spot and the W3-1 label listed first: the diamond is read as W3-1 and the stop block as R1-1', 'fit score: approved T&I block 3, engine symbol of the shape 2', () => {
+  const b = apprBlock('R1-1'); if (!b) return 'no approved T&I block for R1-1 in the block map';
+  const r = analyse(vRaw({ ins: [[b, 50, 6, 0], ['MUTCD_DIAMOND', 50, 6, 0]], lab: [['W3-1 S0002', 51.5, 6.5], ['R1-1 S0001', 51.5, 6.5]] }), vP()), a = vSign(r, 'S0001'), c = vSign(r, 'S0002');
+  return a && c && a.blocks[0] === b && c.blocks[0] === 'MUTCD_DIAMOND' ? null : 'R1-1 got ' + (a && a.blocks[0]) + ', W3-1 got ' + (c && c.blocks[0]); });
+
+VR('A-06', 'Reading the drawing', 'A circle is read as a closed line', 'A circle of radius 5 m: read as a line 31.4 m long', 'circumference = 2 pi r', () => {
+  const g = (c, v) => c + '\n' + v + '\n', r = parseDxf(g(0, 'SECTION') + g(2, 'ENTITIES') + g(0, 'CIRCLE') + g(8, 'K') + g(10, 0) + g(20, 0) + g(40, 5) + g(0, 'ENDSEC') + g(0, 'EOF')), c = r.ents[0];
+  return c && c.pts && vNear(polyLen(c.pts), 31.416, 0.2) ? null : 'read ' + (c && c.pts ? polyLen(c.pts).toFixed(2) + ' m' : 'nothing'); });
+VR('A-07', 'Reading the drawing', 'A block attribute is read as a label', 'An insert followed by the attribute "R1-1 S0009": one text "R1-1 S0009" on the attribute layer', 'ATTRIB rule', () => {
+  const g = (c, v) => c + '\n' + v + '\n', r = parseDxf(g(0, 'SECTION') + g(2, 'ENTITIES') + g(0, 'INSERT') + g(8, 'S') + g(66, 1) + g(2, 'TI-301') + g(10, 5) + g(20, 6) + g(0, 'ATTRIB') + g(8, 'T') + g(10, 6) + g(20, 6) + g(1, 'R1-1 S0009') + g(2, 'ID') + g(0, 'SEQEND') + g(0, 'ENDSEC') + g(0, 'EOF')), t = r.ents.filter(e => e.type === 'TEXT');
+  return t.length === 1 && t[0].text === 'R1-1 S0009' && t[0].layer === 'T' && r.ents.some(e => e.type === 'INSERT') ? null : 'texts ' + JSON.stringify(t.map(e => e.text)); });
+VR('A-08', 'Reading the drawing', 'Two signs with the same label text stay two separate signs', 'Two signs 40 m apart, both labelled "R1-1 S0001": two rows with different keys', 'unique key', () => {
+  const r = vRun([{ code: 'R1-1', id: 'S0001', x: 40, y: 6 }, { code: 'R1-1', id: 'S0001', x: 80, y: 6 }]); return r.signs.length === 2 && r.signs[0].key !== r.signs[1].key ? null : r.signs.map(q => q.key).join(' | '); });
+VR('A-09', 'Reading the drawing', 'The sign number is the number at the end of the ID, whatever its prefix', 'Label pattern set to IDs like SG-003. Signs SG-003 and SG-005: number 4 is reported missing', 'gap rule', () => {
+  const r = vRun([{ code: 'R1-1', id: 'SG-003', x: 40, y: 6 }, { code: 'R1-1', id: 'SG-005', x: 80, y: 6 }], null, { labelRx: '^([A-Z]\\d+(?:-\\d+[A-Za-z]*)?)\\s+(SG-\\d+)$' }); return r.signs.length === 2 && r.gaps.join(',') === '4' ? null : r.signs.length + ' signs, gaps ' + r.gaps.join(','); });
+
+// B. Position against the kerb
+const kg = (dist) => { const r = vRun([{ code: 'R1-1', id: 'S0001', x: 50, y: 3.65 + dist }]); return r.signs[0]; };
+VR('B-01', 'Position against the kerb', 'Offset beyond the kerb = distance from the centreline minus the distance to the kerb on the same side', 'Kerb 3.65 m from the centreline, sign 4.26 m from it: 0.61 m beyond the kerb, offset from centreline 4.26 m, no finding', 'geometry', () => { const s = kg(0.61); return vNear(s.gap, 0.61, 0.01) && vNear(s.off, 4.26, 0.01) && !s.flags.some(f => f.id === 'offset' || f.id === 'inside') ? null : 'gap ' + (s.gap && s.gap.toFixed(3)) + ', findings ' + vIds(s); });
+VR('B-02', 'Position against the kerb', 'A sign less than 0.30 m (1 ft) beyond the kerb is "to check"', 'Sign 0.20 m beyond the kerb: finding offset, severity check', '2A.16-10', () => { const s = kg(0.20); const f = s.flags.find(q => q.id === 'offset'); return f && f.sev === 'check' && vNear(s.gap, 0.20, 0.01) ? null : 'findings ' + vIds(s); });
+VR('B-03', 'Position against the kerb', 'A sign at 0.31 m or more beyond the kerb has no offset finding', 'Sign 0.31 m beyond the kerb: no finding', '2A.16-10', () => { const s = kg(0.31); return vIds(s) === '' ? null : 'findings ' + vIds(s); });
+VR('B-04', 'Position against the kerb', 'A sign on the carriageway side of the kerb line is "wrong"', 'Sign 1.0 m inside the kerb line: finding inside, severity wrong, gap -1.0 m', 'geometry', () => { const r = vRun([{ code: 'R1-1', id: 'S0001', x: 50, y: 2.65 }]), s = r.signs[0], f = s.flags.find(q => q.id === 'inside'); return f && f.sev === 'wrong' && vNear(s.gap, -1.0, 0.01) ? null : 'gap ' + s.gap + ', findings ' + vIds(s); });
+VR('B-05', 'Position against the kerb', 'With no kerb line the position checks are skipped, not failed', 'The same sign with no kerb layer: no gap, no offset or inside finding', 'skip rule', () => { const r = vRun([{ code: 'R1-1', id: 'S0001', x: 50, y: 2.65 }], { kerb: [] }), s = r.signs[0]; return s.gap === null && !s.flags.some(f => f.id === 'inside' || f.id === 'offset') ? null : 'gap ' + s.gap + ', findings ' + vIds(s); });
+VR('B-06', 'Position against the kerb', 'The offset limit is a setting', 'Sign 0.40 m beyond the kerb: no finding at 0.30 m, a finding when the limit is 0.50 m', 'setting minGap', () => { const a = vSign(vRun([{ code: 'R1-1', id: 'S0001', x: 50, y: 4.05 }]), 'S0001'), b = vSign(vRun([{ code: 'R1-1', id: 'S0001', x: 50, y: 4.05 }], null, { minGap: 0.5 }), 'S0001'); return !vIds(a).includes('offset') && vIds(b).includes('offset') ? null : 'at 0.30: ' + vIds(a) + '; at 0.50: ' + vIds(b); });
+
+// C. Block against code
+VR('C-01', 'Block against code', 'A T&I block must be one approved for the sign\'s code', 'R1-1 drawn with its approved block: no finding. The same block on W3-1: finding block, severity wrong', 'block map', () => {
+  const b = apprBlock('R1-1'); if (!b) return 'no approved T&I block for R1-1';
+  const a = vSign(vRun([{ code: 'R1-1', id: 'S0001', block: b, x: 150, y: 6 }]), 'S0001'), w = vSign(vRun([{ code: 'W3-1', id: 'S0001', block: b, x: 150, y: 6 }]), 'S0001');
+  return !vIds(a).includes('block') && vIds(w).includes('block') && w.flags.find(f => f.id === 'block').sev === 'wrong' ? null : 'approved: ' + vIds(a) + '; wrong code: ' + vIds(w); });
+VR('C-02', 'Block against code', 'An engine symbol is never called a wrong block', 'R1-1 drawn as the engine octagon: no block finding', 'block rule', () => { const s = vSign(vRun([{ code: 'R1-1', id: 'S0001', block: 'MUTCD_OCTAGON', x: 150, y: 6 }]), 'S0001'); return vIds(s).includes('block') ? 'flagged' : null; });
+VR('C-03', 'Block against code', 'Every row of the block map names a code and a block, and no row is repeated', 'The block map is read row by row', 'data integrity', () => { const seen = new Set(), bad = []; DATA.bmap.forEach(r => { const k = r.join('|'); if (!r[0] || !r[2]) bad.push('empty: ' + k); else if (seen.has(k)) bad.push('repeated: ' + k); seen.add(k); }); return bad.length ? bad.slice(0, 4).join('; ') : null; });
+VR('C-04', 'Block against code', 'The catalogue lists each code once', 'The catalogue is read code by code', 'data integrity', () => { const s = new Set(), d = []; DATA.cat.forEach(c => { if (s.has(c[0])) d.push(c[0]); s.add(c[0]); }); return d.length ? 'duplicates: ' + d.slice(0, 8).join(', ') : null; });
+
+// D. Arrangement
+VR('D-01', 'Arrangement', 'The same code twice at one point is "to check"', 'Two R1-1 at one coordinate: both get the finding dup', 'dup rule', () => { const r = vRun([{ code: 'R1-1', id: 'S0001', x: 150, y: 6 }, { code: 'R1-1', id: 'S0002', x: 150, y: 6 }]); return vIds(vSign(r, 'S0001')).includes('dup') && vIds(vSign(r, 'S0002')).includes('dup') ? null : vIds(vSign(r, 'S0001')) + ' | ' + vIds(vSign(r, 'S0002')); });
+VR('D-02', 'Arrangement', 'Three signs at one point are "to check"; plaques are not counted', 'R1-1, W3-1 and R5-1 at one point: cluster. R1-1, W3-1 and the plaque W13-1P: no cluster', 'cluster rule', () => {
+  const a = vRun([{ code: 'R1-1', id: 'S0001', x: 150, y: 6 }, { code: 'W3-1', id: 'S0002', x: 150, y: 6 }, { code: 'R5-1', id: 'S0003', x: 150, y: 6 }]), b = vRun([{ code: 'R1-1', id: 'S0001', x: 150, y: 6 }, { code: 'W3-1', id: 'S0002', x: 150, y: 6 }, { code: 'W13-1P', id: 'S0003', x: 150, y: 6 }]);
+  return vIds(vSign(a, 'S0001')).includes('cluster') && !vIds(vSign(b, 'S0001')).includes('cluster') ? null : 'three signs: ' + vIds(vSign(a, 'S0001')) + '; with plaque: ' + vIds(vSign(b, 'S0001')); });
+VR('D-03', 'Arrangement', 'STOP or YIELD on the left of approaching traffic is "to check" (right-hand traffic)', 'Straight road, nearer junction at the west end. R1-1 on the north side is on the right of westbound traffic: no finding. On the south side: finding side', 'side rule', () => {
+  const n = vSign(vRun([{ code: 'R1-1', id: 'S0001', x: 50, y: 4.5 }]), 'S0001'), s = vSign(vRun([{ code: 'R1-1', id: 'S0001', x: 50, y: -4.5 }]), 'S0001'); return n.side === 'right' && s.side === 'left' && !vIds(n).includes('side') && vIds(s).includes('side') ? null : 'north ' + n.side + ' ' + vIds(n) + '; south ' + s.side + ' ' + vIds(s); });
+VR('D-04', 'Arrangement', 'Numbers missing between the lowest and highest sign number are reported', 'S0001, S0002 and S0005: missing 3 and 4', 'gap rule', () => { const r = vRun([{ code: 'R1-1', id: 'S0001', x: 20, y: 6 }, { code: 'R1-1', id: 'S0002', x: 60, y: 6 }, { code: 'R1-1', id: 'S0005', x: 100, y: 6 }]); return r.gaps.join(',') === '3,4' ? null : 'gaps ' + r.gaps.join(','); });
+
+// E. Large arrows
+const curveRaw = (R, rad, n) => { const cl = [arcTurnPts(R, 0, Math.min(Math.PI / 2, 120 / R), 60)], t = Math.min(Math.PI / 4, 60 / R), cx = 0, cy = R, x = cx + rad * Math.sin(t), y = cy - rad * Math.cos(t); return { cl, kerb: [], ...vPut([{ code: 'W1-6', id: 'S0001', block: 'TI-455', x, y }]) }; };
+VR('E-01', 'Large arrows', 'A W1-6 where the centreline does not turn is "to check"', 'W1-6 beside a straight road: finding arrow, turn 0 degrees', '2C.10-05', () => { const s = vSign(vRun([{ code: 'W1-6', id: 'S0001', block: 'TI-455', x: 100, y: 6 }]), 'S0001'); return vIds(s).includes('arrow') && vNear(Math.abs(s.turn), 0, 0.5) ? null : 'turn ' + s.turn + ', ' + vIds(s); });
+VR('E-02', 'Large arrows', 'A W1-6 on the outside of a curve has no arrow finding', 'Centreline curving left on a 50 m radius (34 degrees in 30 m); W1-6 4.3 m outside it: turn 34.4 degrees, no arrow finding (its TI-455 block is reported on its own: W1-6 has no approved T&I block)', '2C.10-04', () => { const q = curveRaw(50, 54.3), s = vSign(analyse(vRaw(q), vP()), 'S0001'); return vNear(Math.abs(s.turn), 34.4, 0.8) && !vIds(s).includes('arrow') ? null : 'turn ' + (s.turn && s.turn.toFixed(1)) + ', ' + vIds(s); });
+VR('E-03', 'Large arrows', 'A W1-6 on the inside of a curve is "wrong"', 'The same curve, W1-6 4.3 m inside it: finding arrowin, severity wrong', '2C.10-04', () => { const q = curveRaw(50, 45.7), s = vSign(analyse(vRaw(q), vP()), 'S0001'), f = s.flags.find(x => x.id === 'arrowin'); return f && f.sev === 'wrong' ? null : 'turn ' + (s.turn && s.turn.toFixed(1)) + ', ' + vIds(s); });
+VR('E-04', 'Large arrows', 'The curve threshold is a setting', 'A 300 m radius curve turns 5.7 degrees in 30 m: finding arrow at 8 degrees, none when the threshold is 5 degrees', 'setting minTurn', () => { const q = curveRaw(300, 304.3), a = vSign(analyse(vRaw(q), vP()), 'S0001'), b = vSign(analyse(vRaw(q), vP({ minTurn: 5 })), 'S0001'); return vNear(Math.abs(a.turn), 5.7, 0.4) && vIds(a).includes('arrow') && !vIds(b).includes('arrow') ? null : 'turn ' + (a.turn && a.turn.toFixed(1)) + '; at 8: ' + vIds(a) + '; at 5: ' + vIds(b); });
+
+// F. Road network
+VR('F-01', 'Road network', 'Line ends within 1 m of each other are one node', 'Two lines meeting 0.5 m apart on one axis: 3 nodes and 2 links', 'snap 1 m', () => { const n = buildNetwork([[[0, 0], [100, 0]], [[100.5, 0], [200, 0]]]); return Object.keys(n.nodes).length === 3 && n.links.length === 2 ? null : Object.keys(n.nodes).length + ' nodes, ' + n.links.length + ' links'; });
+VR('F-02', 'Road network', 'A line ending within 12 m of another line joins it with a T-junction', 'A stem ending 2 m from a through road: the through road splits at the join, giving 4 nodes and 3 links', 'tee 12 m', () => { const n = buildNetwork([[[0, 0], [200, 0]], [[100, 30], [100, 2]]]); return Object.keys(n.nodes).length === 4 && n.links.length === 3 ? null : Object.keys(n.nodes).length + ' nodes, ' + n.links.length + ' links'; });
+VR('F-03', 'Road network', 'A line ending more than 12 m from another line stays separate', 'The same stem ending 15 m from the road: 4 nodes and 2 links', 'tee 12 m', () => { const n = buildNetwork([[[0, 0], [200, 0]], [[100, 40], [100, 15]]]); return Object.keys(n.nodes).length === 4 && n.links.length === 2 ? null : Object.keys(n.nodes).length + ' nodes, ' + n.links.length + ' links'; });
+VR('F-04', 'Road network', 'Nodes are numbered from north to south and links are named node to node', 'The stem of F-02 starts furthest north: its link is named from n01', 'naming rule', () => { const n = buildNetwork([[[0, 0], [200, 0]], [[100, 30], [100, 2]]]); return n.links.some(l => /^n01-/.test(l.n) || /-n01$/.test(l.n)) ? null : 'links ' + n.links.map(l => l.n).join(', '); });
+
+// G. The Wyte demo (regression)
+VR('G-01', 'Wyte demo', 'The demo drawing reads as it did when it was checked by hand', 'Wyte_Signing_1.dxf: 68 signs, numbers missing in 14 places, every sign paired with a label', 'hand count, Wyte_Signing_1.dxf', () => { const r = analyse(demoRaw(), vP()), no = r.signs.filter(s => s.id === '(no ID)').length; return r.signs.length === 68 && r.gaps.length === 14 && !no ? null : r.signs.length + ' signs, ' + r.gaps.length + ' missing, ' + no + ' without a label'; });
+VR('G-02', 'Wyte demo', 'The checks give the same answer when run twice', 'The demo is analysed twice: identical findings', 'determinism', () => { const a = analyse(demoRaw(), vP()), b = analyse(demoRaw(), vP()), k = r => r.signs.map(s => s.key + ':' + vIds(s)).join('|'); return k(a) === k(b) ? null : 'results differ'; });
+
+// H. Validation rules
+const vCtx = o => { const base = vRun([{ code: 'R1-1', id: 'S0001', x: 150, y: 6 }]); const raw = vRaw(Object.assign({}, vPut([{ code: 'R1-1', id: 'S0001', x: 150, y: 6 }]), o && o.raw || {})); const U = { file: 'x.dxf', units: 6, skipped: {}, ents: [{}], layers: { S: { role: 'signs', types: { INSERT: 1 } }, T: { role: 'labels', types: { TEXT: 1 } }, C: { role: 'cl', types: { LINE: 1 } }, K: { role: 'kerb', types: { LINE: 1 } } } }; return Object.assign({ U, RAW: raw, RES: analyse(raw, vP()), P: vP() }, o && o.top || {}); };
+VR('H-01', 'Validation', 'A drawing in millimetres is stopped', 'Units code 4: a row "Units" marked fix', 'validation rule', () => { const c = vCtx(); c.U.units = 4; const r = readiness(c).find(x => x.t === 'Units'); return r && r.st === 'bad' ? null : JSON.stringify(r); });
+VR('H-02', 'Validation', 'A drawing whose labels do not match the pattern is stopped, and shows what it read', 'Labels "STOP #1": row "Label pattern" marked fix, quoting "STOP #1"', 'validation rule', () => { const c = vCtx({ raw: { lab: [['STOP #1', 51.5, 6.5]] } }); const r = readiness(c).find(x => x.t === 'Label pattern'); return r && r.st === 'bad' && r.d.includes('STOP #1') ? null : JSON.stringify(r); });
+VR('H-03', 'Validation', 'A complete drawing in metres has nothing to fix', 'Signs, labels, centreline and kerb present, units metres: no row marked fix', 'validation rule', () => { const rs = readiness(vCtx()).filter(x => x.st === 'bad'); return rs.length ? 'fix: ' + rs.map(x => x.t).join(', ') : null; });
+VR('H-04', 'Validation', 'A missing kerb layer is a warning that names the checks it disables', 'No kerb layer set: row "Kerb lines" marked check', 'validation rule', () => { const c = vCtx(); c.U.layers.K.role = 'ignore'; c.RAW.kerb = []; const r = readiness(c).find(x => x.t === 'Kerb lines'); return r && r.st === 'warn' && /offset/i.test(r.d) ? null : JSON.stringify(r); });
+
+// I. Calibration
+const cFake = (sign, vals) => vals.map((v, i) => ({ code: 'R1-1', id: 'S' + String(i + 1).padStart(4, '0'), x: 20 + i * 30, y: 3.65 + v }));
+const calCtx = (vals, kinds, par) => { const list = cFake(null, vals), raw = vRaw(vPut(list)), saveV = CAL.verdicts, saveR = CAL.rules, saveP = Object.assign({}, P), saveRAW = RAW; try { RAW = raw; Object.assign(P, vP(par || {})); const res = analyse(raw, P); CAL.verdicts = kinds.map((k, i) => k ? { id: 'v' + i, kind: k, key: 'R1-1 S' + String(i + 1).padStart(4, '0'), sign: 'S' + String(i + 1).padStart(4, '0'), code: 'R1-1', check: 'offset', val: vals[i], at: [0, 0] } : null).filter(Boolean); CAL.rules = []; calibrate(); return PROP; } finally { CAL.verdicts = saveV; CAL.rules = saveR; Object.keys(P).forEach(k => delete P[k]); Object.assign(P, saveP); RAW = saveRAW; PROP = null; } };
+VR('I-01', 'Calibration', 'A limit is proposed midway between the largest finding you kept and the smallest wrong alarm', 'Signs kept at 0.05 and 0.08 m beyond the kerb, wrong alarms at 0.10 and 0.12 m: the limit moves from 0.30 to 0.09 m, and agreement with your four corrections rises from 2 to 4', 'threshold rule', () => {
+  const a = calCtx([0.05, 0.08, 0.10, 0.12], ['confirm', 'confirm', 'wrong', 'wrong']), p = a.items.find(x => x.par === 'minGap'); return p && p.to === 0.09 && p.after.ok === 4 && a.base.ok === 2 ? null : 'proposal ' + JSON.stringify(p && { to: p.to, after: p.after }) + ', base ' + a.base.ok; });
+VR('I-02', 'Calibration', 'When wrong alarms and kept findings overlap, no limit is proposed and they are listed as unexplained', 'A wrong alarm at 0.10 m and a kept finding at 0.20 m beyond the kerb: no limit, one wrong alarm left unexplained', 'threshold rule', () => { const a = calCtx([0.10, 0.20], ['wrong', 'confirm']); return !a.items.some(x => x.par) && a.un.length === 1 ? null : 'proposals ' + a.items.length + ', unexplained ' + a.un.length; });
+VR('I-03', 'Calibration', 'Two wrong alarms of a "to check" finding on one code, with none kept, propose a rule', 'Two wrong "same code twice" alarms on R1-1: one rule proposed; one alone proposes nothing', 'rule scope', () => {
+  const run = n => { const list = [], v = []; for (let i = 0; i < n; i++) { list.push({ code: 'R1-1', id: 'S000' + (i + 1), x: 150, y: 6 }); list.push({ code: 'R1-1', id: 'S001' + (i + 1), x: 150, y: 6 }); } const raw = vRaw(vPut(list)), sR = RAW, sV = CAL.verdicts, sP = Object.assign({}, P); try { RAW = raw; Object.assign(P, vP()); CAL.verdicts = list.slice(0, n).map((s, i) => ({ id: 'w' + i, kind: 'wrong', key: s.code + ' ' + s.id, sign: s.id, code: 'R1-1', check: 'dup', val: null, at: [0, 0] })); calibrate(); return PROP; } finally { CAL.verdicts = sV; Object.keys(P).forEach(k => delete P[k]); Object.assign(P, sP); RAW = sR; PROP = null; } };
+  const two = run(2), one = run(1); return two.items.filter(x => x.type === 'rule').length === 1 && one.items.length === 0 ? null : 'two: ' + two.items.length + ', one: ' + one.items.length; });
+VR('I-04', 'Calibration', 'An approved rule hides the matching finding and records it; removing the rule restores it', 'Rule "accept same code twice on R1-1": the two R1-1 at one point lose the finding dup and carry it as accepted', 'reversible', () => {
+  const r = vRun([{ code: 'R1-1', id: 'S0001', x: 150, y: 6 }, { code: 'R1-1', id: 'S0002', x: 150, y: 6 }]), before = vIds(vSign(r, 'S0001')).includes('dup'); applyRulesWith(r, [{ id: 'x', check: 'dup', code: 'R1-1' }]); const s = vSign(r, 'S0001'); return before && !vIds(s).includes('dup') && s.ruled.length === 1 ? null : 'before ' + before + ', after ' + vIds(s); });
+VR('I-05', 'Calibration', 'A knowledge file from another review desk or another format is refused', 'A JSON file without the format tag: refused with a message, nothing added', 'import rule', () => { const sv = CAL.verdicts.length, sm = CALMSG; importKnowledge('{"hello":1}', 't.json'); const bad = CALMSG === 'That is not a knowledge file from a review desk.' && CAL.verdicts.length === sv; CALMSG = sm; return bad ? null : 'accepted'; });
+
+// J. Export
+VR('J-01', 'Export', 'A typed note can never run as a spreadsheet formula', 'The note "=1+1" is written to CSV with a leading apostrophe. The number -1.2 is left as it is', 'CSV rule', () => csvCell('=1+1') === "'=1+1" && csvCell('-1.2') === '-1.2' && csvCell('@x') === "'@x" ? null : 'got ' + csvCell('=1+1') + ' and ' + csvCell('-1.2'));
+
+function runVer() {
+  const t0 = performance.now(); VER = { rows: [], ms: 0 };
+  VER.rows = VT.map(r => { let f; try { const m = r.fn(); f = m ? [].concat(m) : []; } catch (e) { f = ['error: ' + (e && e.message || e)]; } return Object.assign({}, r, { pass: !f.length, fails: f }); });
+  VER.ms = performance.now() - t0;
+}
+
+/* ---------- the Verify tab ---------- */
+const PILL = { ok: '<span class="pill ok">ready</span>', warn: '<span class="pill check">check</span>', bad: '<span class="pill wrong">fix</span>', info: '<span class="pill acc">note</span>' };
+const KIND = { wrong: 'Wrong alarm', confirm: 'Correct', missed: 'Missed' };
+function statRows(R) { return `<table><tbody>${R.map(r => `<tr><td style="white-space:nowrap">${PILL[r.st]}</td><td><b>${esc(r.t)}</b></td><td class="small">${esc(r.d)}</td></tr>`).join('')}</tbody></table>`; }
+function renderVerify() {
+  const el = $('#v-verify'); if (!el || !RES) return; if (!VER) runVer();
+  const vd = readiness(), sd = validateSettings(), bad = vd.concat(sd).filter(r => r.st === 'bad').length, warn = vd.concat(sd).filter(r => r.st === 'warn').length;
+  const nf = VER.rows.filter(r => !r.pass).length, ag = agreement(RES), nv = CAL.verdicts.length;
+  const approved = CAL.rules.length + Object.keys(CAL.settings).length;
+  let g = '', h = ''; const rows = VERFAIL ? VER.rows.filter(r => !r.pass) : VER.rows;
+  rows.forEach(r => { if (r.group !== g) { g = r.group; const gr = VER.rows.filter(x => x.group === g); h += `<tr class="vgrp"><td colspan="4">${esc(g)} <span class="muted small">${gr.filter(x => x.pass).length} of ${gr.length} pass</span></td></tr>`; }
+    h += `<tr><td class="mono">${esc(r.id)}</td><td>${esc(r.rule)}</td><td>${esc(r.test)}${r.pass ? '' : `<div class="vfail">${r.fails.map(esc).join('<br>')}</div>`}<div class="small muted">Basis: ${esc(r.basis)}</div></td><td>${r.pass ? '<span class="pill ok">Pass</span>' : '<span class="pill wrong">Fail</span>'}</td></tr>`; });
+  const ap = allProps();
+  const propTable = ap.length ? `<div class="notice" style="margin-top:12px"><b>Proposed: nothing is applied until you approve it.</b> Tick what is right, then press Approve. You can revoke it later.<div class="scroll" style="margin-top:8px"><table><thead><tr><th></th><th>Kind</th><th>What changes</th><th>Evidence and effect</th></tr></thead><tbody>${ap.map(p => `<tr><td><input type="checkbox" data-pkey="${esc(p.key)}" checked aria-label="Approve ${esc(p.what)}"></td><td>${p.type === 'setting' ? 'Setting' : 'Rule'}</td><td>${p.type === 'setting' ? esc(PNAME[p.par] || p.what) + ': ' + p.from + ' &rarr; <b>' + p.to + '</b>' : esc(p.what)}</td><td class="small">${esc(p.ev)}${p.after ? '. Agreement with your corrections rises from ' + p.base.ok + ' to ' + p.after.ok + ' of ' + p.after.tot : ''}</td></tr>`).join('')}</tbody></table></div>
+    <div class="hbar" style="margin-top:8px"><button class="primary" data-cal="approve">Approve selected</button><button data-cal="dismiss">Dismiss</button></div></div>` : '';
+  const none = PROP && !ap.length ? `<p class="small" style="margin:10px 0 0">${PROP.n ? 'Nothing new to propose from these corrections.' : 'There are no corrections to analyse yet.'}</p>` : '';
+  const unH = PROP && PROP.un.length ? `<div class="small" style="margin-top:10px"><b>Not explained by a setting or a rule (${PROP.un.length}):</b> these are mistakes in the checks themselves. Export the knowledge file and send it to the developer; each one becomes a test case in the Verification list.<ul style="margin:4px 0 0 18px;padding:0">${PROP.un.map(v => `<li>${KIND[v.kind]}: ${esc(v.code)} ${esc(v.sign)}, ${esc(chkName(v.check))}${v.note ? ': ' + esc(v.note) : ''}</li>`).join('')}</ul></div>` : '';
+  const appr = CAL.log.filter(x => CAL.settings[x.par] === x.to).map(x => `<tr><td>Setting</td><td>${esc(PNAME[x.par] || x.par)}: ${x.from} &rarr; <b>${x.to}</b></td><td class="small">${esc(x.at)}${x.src ? ', ' + esc(x.src) : ''}</td><td><button data-cal="revset" data-par="${x.par}">Revoke</button></td></tr>`).join('') + CAL.rules.map(r => `<tr><td>Rule</td><td>${esc(r.text)}</td><td class="small">${esc(r.at || '')}${r.src ? ', ' + esc(r.src) : ''}</td><td><button data-cal="revrule" data-rid="${esc(r.id)}">Revoke</button></td></tr>`).join('');
+  const crow = CAL.verdicts.map(v => `<tr><td>${KIND[v.kind]}</td><td class="mono">${esc(v.code)} ${esc(v.sign)}</td><td>${esc(chkName(v.check))}</td><td class="mono small">${v.val == null ? '-' : (Math.round(v.val * 100) / 100)}</td><td class="small">${esc(v.note || '')}</td><td><button data-cal="show" data-vk="${esc(v.key)}">Show</button><button data-cal="del" data-vid="${esc(v.id)}" aria-label="Delete correction">Delete</button></td></tr>`).join('');
+  el.innerHTML = `<div class="kpis">
+    <div class="kpi ${bad ? 'wrong' : warn ? 'check' : 'ok'}"><b>${bad || warn || 'OK'}</b><span>Validation: ${bad ? 'to fix' : warn ? 'to check' : 'nothing to fix'}</span></div>
+    <div class="kpi ${nf ? 'wrong' : 'ok'}"><b>${VER.rows.length - nf}/${VER.rows.length}</b><span>Verification rules pass</span></div>
+    <div class="kpi acc"><b>${nv}</b><span>Calibration: corrections${ag.tot ? ', ' + ag.ok + ' of ' + ag.tot + ' agree now' : ''}</span></div>
+    <div class="kpi"><b>${approved}</b><span>Approved settings and rules</span></div></div>
+  <div class="card"><h2>Validation</h2><p class="muted small" style="margin:0 0 10px;max-width:92ch">Is this drawing, and are these settings, fit to be checked? It runs each time a drawing is loaded and before any result is trusted. It looks at the input; it does not judge the engine or the code.</p>
+    <h3>This drawing</h3>${UPLOAD || true ? statRows(vd) : ''}<h3 style="margin-top:14px">Settings and data</h3>${statRows(sd)}</div>
+  <div class="card"><h2>Verification</h2><p class="muted small" style="margin:0 0 10px;max-width:92ch">Each rule states one thing the engine must do, a small test drawing, and the answer worked out by hand. This page runs every rule against the engine it is using, so a wrong result shows here before it shows in your drawing. Verification checks that the engine follows its own rules. It does not check those rules against a design code: that is Calibration, and a T&amp;I engineer signing the rulebook.</p>
+    <div class="hbar" style="gap:10px 16px;margin-bottom:10px"><span>${nf ? `<b class="mono">${nf}</b> of ${VER.rows.length} rules fail` : `All <b class="mono">${VER.rows.length}</b> rules pass`}</span><span class="small muted mono">${(VER.ms / 1000).toFixed(2)} s</span><button data-cal="ver">Run again</button><label class="small"><input type="checkbox" id="verFail"${VERFAIL ? ' checked' : ''}> Failed only</label></div>
+    <div class="scroll"><table class="vtab"><thead><tr><th>Rule</th><th>The engine must</th><th>Test case and hand-worked answer</th><th>Result</th></tr></thead><tbody>${h || '<tr><td colspan="4" class="muted">No failed rules.</td></tr>'}</tbody></table></div></div>
+  <div class="card"><h2>Calibration</h2><p class="muted small" style="margin:0 0 10px;max-width:92ch">Mark a finding on the Map as a wrong alarm or correct, or report a problem the tool missed. The tool then proposes what to learn: first a setting (the offset limit, the curve threshold for large arrows), then a rule for a repeated wrong alarm that no setting explains. <b>Every proposal needs your approval before it changes anything, and the engine itself never changes.</b> Approved settings and rules belong to this drawing and travel in the knowledge file.</p>
+    <ol class="lsteps"><li><b>1</b>Correct a finding on the Map</li><li><b>2</b>Analyse corrections</li><li><b>3</b>Approve what is right</li><li><b>4</b>Export the knowledge file</li><li><b>5</b>Developer: turn the rest into test cases</li></ol>
+    <div class="chips" style="margin-top:12px"><span class="chip"><b>${nv}</b> corrections</span>${['wrong', 'confirm', 'missed'].map(k => `<span class="chip"><b>${CAL.verdicts.filter(v => v.kind === k).length}</b> ${KIND[k].toLowerCase()}</span>`).join('')}${ag.tot ? `<span class="chip"><b>${ag.ok}</b> of ${ag.tot} agree with the tool now</span>` : ''}</div>
+    <div class="hbar" style="margin-top:12px"><button class="primary" data-cal="analyse"${nv ? '' : ' disabled'}>Analyse corrections</button><button data-cal="export">Export knowledge file</button><button data-cal="import">Import knowledge file</button><input type="file" id="calFile" accept=".json,application/json" hidden></div>
+    <p class="small muted" style="margin:8px 0 0" role="status">${esc(CALMSG)}</p>${propTable}${none}${unH}</div>
+  <div class="card"><h2>Approved settings and rules</h2>${appr ? `<table><thead><tr><th>Kind</th><th>What</th><th>When, from where</th><th></th></tr></thead><tbody>${appr}</tbody></table><p class="small muted" style="margin:8px 0 0">A rule hides the matching finding on that code and shows it as accepted on the sign. Revoke it to bring the finding back.</p>` : '<p class="muted small" style="margin:0">None. The checks run with their default settings.</p>'}</div>
+  <div class="card"><h2>Corrections</h2>${crow ? `<div class="scroll"><table><thead><tr><th>Kind</th><th>Sign</th><th>Check</th><th>Measured</th><th>Note</th><th></th></tr></thead><tbody>${crow}</tbody></table></div>` : '<p class="muted small" style="margin:0">None yet. On the Map, open a sign and use the buttons beside each finding, or report a problem the tool missed.</p>'}</div>
+  <div class="card"><h2>Other feedback</h2><p class="muted small" style="margin:0 0 8px">Anything the tool should know about this drawing. It is saved here and included in the knowledge file.</p><textarea class="out" id="calFeed" style="min-height:70px" placeholder="For example: the left-side STOP pairs on the access roads are deliberate">${esc(CAL.feedback || '')}</textarea></div>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-vd],[data-cal]'); if (!b) return;
+  if (b.dataset.vd) { const k = b.dataset.vk, kind = b.dataset.vd; if (kind === 'missed') { const sel = $('#msCheck'), nt = $('#msNote'); setVerdict(k, sel ? sel.value : 'any', 'missed', nt ? nt.value.trim() : ''); } else setVerdict(k, b.dataset.vf, kind); return; }
+  const a = b.dataset.cal;
+  if (a === 'ver') { runVer(); renderVerify(); }
+  else if (a === 'analyse') { calibrate(); renderVerify(); }
+  else if (a === 'dismiss') { PROP = null; PEND = []; renderVerify(); }
+  else if (a === 'approve') approveProps([...document.querySelectorAll('#v-verify [data-pkey]')].filter(c => c.checked).map(c => c.dataset.pkey));
+  else if (a === 'revset') { delete CAL.settings[b.dataset.par]; calSave(); calApplySettings(); run(); showTab('verify'); }
+  else if (a === 'revrule') { CAL.rules = CAL.rules.filter(r => r.id !== b.dataset.rid); calSave(); run(); showTab('verify'); }
+  else if (a === 'del') { CAL.verdicts = CAL.verdicts.filter(v => v.id !== b.dataset.vid); PROP = null; calSave(); renderVerify(); }
+  else if (a === 'show') { showTab('map'); select(b.dataset.vk, true); }
+  else if (a === 'import') { $('#calFile').click(); }
+  else if (a === 'export') {
+    if (!downloads) { CALMSG = 'Saving is not available in this view.'; renderVerify(); return; }
+    const name = (CALFILE || 'drawing').replace(/\.dxf.*$/i, '') + '_knowledge.json';
+    try { await downloads.save({ filename: name, data: knowledgeFile() }); CALMSG = 'Saved ' + name; } catch (err) { CALMSG = err && err.code === 'declined' ? 'Save cancelled.' : 'Could not save (' + ((err && err.code) || 'error') + ').'; } renderVerify();
+  }
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'verFail') { VERFAIL = e.target.checked; renderVerify(); }
+  else if (e.target.id === 'calFile') { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { importKnowledge(String(r.result), f.name); renderVerify(); if (CUR === 'map') renderSel(); }; r.readAsText(f); e.target.value = ''; }
+});
+document.addEventListener('input', e => { if (e.target.id === 'calFeed') { CAL.feedback = e.target.value; calSave(); } });
+
 loadDemo(); showTab(location.hash.slice(1) || 'overview');
 </script>
-</body>
-</html>

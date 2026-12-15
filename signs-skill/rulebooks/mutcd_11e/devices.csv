@@ -815,7 +815,7 @@ S5-2,End School Zone,Table 7B-1 (7B.02),PDF,school,,,none,,24x30,24x30,,,,36x48,
 S5-3,End School Speed Limit,Table 7B-1 (7B.05),PDF,school,,,none,,24x30,24x30,,,,36x48,"Table 7B-1, manual p.971",PDF,,
 W1-4b,Reverse Curve (2 or more lanes),Table 6H-1 (6H.30),PDF,warning,,,none,,36x36,36x36,48x48,48x48,30x30,,"Table 6H-1, manual p.803",PDF,symbols/W1-4b.png,"Figure 6H-1, manual p.799"
 W1-4c,Reverse Curve (2 or more lanes),Table 6H-1 (6H.30),PDF,warning,,,none,,36x36,36x36,48x48,48x48,30x30,,"Table 6H-1, manual p.803",PDF,symbols/W1-4c.png,"Figure 6H-1, manual p.799"
-W1-5,Winding Road,Table 2C-1 (2C.07),PDF,warning,,,none,,30x30,36x36,36x36,36x36,,48x48,"Table 2C-1, manual p.148",PDF,symbols/W1-5.png,"Figure 2C-1, manual p.153"
+W1-5,Winding Road,Table 2C-1 (2C.07),PDF,warning,,,lr,,30x30,36x36,36x36,36x36,,48x48,"Table 2C-1, manual p.148",PDF,symbols/W1-5.png,"Figure 2C-1, manual p.153"
 W1-6,One-Direction Large Arrow,Table 2C-1 (2C.10),PDF,warning,,,lr,,48x24,48x24,60x30,60x30,,60x30,"Table 2C-1, manual p.148",PDF,symbols/W1-6.png,"Figure 2C-1, manual p.153"
 W1-7,Two-Direction Large Arrow,Table 2C-1 (2C.43),PDF,warning,,,none,,48x24,48x24,,,,60x30,"Table 2C-1, manual p.148",PDF,symbols/W1-7.png,"Figure 2C-9, manual p.179"
 W1-10,Combination Horizontal,Table 2C-1 (2C.09),PDF,warning,,,none,,36x36,36x36,36x36,48x48,,,"Table 2C-1, manual p.148",PDF,symbols/W1-10.png,"Figure 2C-1, manual p.153"
