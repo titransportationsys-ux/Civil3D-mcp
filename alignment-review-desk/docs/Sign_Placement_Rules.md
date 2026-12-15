@@ -162,7 +162,8 @@ Confidence: **High** = placed by rule and geometry. **Medium** = depends on an e
 | `2B.04.ALLWAY` | INT-STOP-AWAY | R1-1 | Standard | at_stop_line / right | checked |
 | `2B.18.STOP` | INT-STOP-2WAY | R1-1 | Standard | at_stop_line / right | checked |
 | `2B.18.STOP-LEFT` | INT-STOP-2WAY, INT-STOP-AWAY | R1-1 | Option | at_stop_line / left | checked |
-| `3B.19.STOPLINE` | INT-STOP-2WAY, INT-STOP-AWAY, INT-SIGNAL | SL | Guidance | stop_line / - | checked |
+| `3B.19.STOPLINE` | INT-STOP-2WAY, INT-STOP-AWAY | SL | Option | stop_line / - | checked |
+| `3B.19.STOPLINE-SIGNAL` | INT-SIGNAL | SL | Guidance | stop_line / - | checked |
 | `2C.35.STOPAHEAD` | INT-STOP-2WAY, INT-STOP-AWAY | W3-1 | Study (class varies) | advance / right | checked |
 | `2B.10.YIELD` | INT-YIELD | R1-2 | Standard | at_stop_line / right | checked |
 | `3B.19.YIELDLINE` | INT-YIELD, INT-ROUNDABOUT | YL | Option | stop_line / - | checked |

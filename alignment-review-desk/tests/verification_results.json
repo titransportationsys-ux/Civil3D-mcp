@@ -574,6 +574,13 @@
   "result": "PASS"
  },
  {
+  "id": "V12.13",
+  "case": "Stop line (T&I, 15 Dec 2026): Optional at STOP and all-way STOP approaches (3B.19-01), Recommended at signals (3B.19-04)",
+  "expected": "['Optional', 'Optional', 'Recommended']",
+  "actual": "['Optional', 'Optional', 'Recommended']",
+  "result": "PASS"
+ },
+ {
   "id": "V12.2",
   "case": "Output DXF: signs on TI-Signs, T&I line types and dim style present, details copied, no audit errors",
   "expected": "(True, True, True, True, False)",

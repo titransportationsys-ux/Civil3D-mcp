@@ -436,6 +436,10 @@ case("V12.12", "Template (15 Dec 2026): TI-424 given the red border fill of TI-4
                        sum(1 for e in _tdoc.blocks["TI-424"] if e.dxftype() == "HATCH" and e.dxf.color == 18)),
                       [[tuple(round(c, 4) for c in v) for v in p.vertices] for e in _tdoc.blocks["TI-424"] if e.dxftype() == "HATCH" and e.dxf.color == 1 for p in e.paths]
                       == [[tuple(round(c, 4) for c in v) for v in p.vertices] for e in _tdoc.blocks["TI-416"] if e.dxftype() == "HATCH" and e.dxf.color == 1 for p in e.paths]))
+case("V12.13", "Stop line (T&I, 15 Dec 2026): Optional at STOP and all-way STOP approaches (3B.19-01), Recommended at signals (3B.19-04)",
+     ["Optional", "Optional", "Recommended"],
+     [[x["class"] for x in rb.resolve(tg, {"lanes": 1, "oneway": False}) if x["device"] == "SL"][0]
+      for tg in ("INT-STOP-2WAY", "INT-STOP-AWAY", "INT-SIGNAL")])
 _d = tempfile.mkdtemp()
 _r = subprocess.run([sys.executable, "-m", "engine.run", "--input", "tests/networks/rural_highway.dxf", "--layers", "C-ROAD-CL",
                      "--settings", "tests/settings_default.json", "--overrides", "tests/overrides_rural_dxf.json", "--out", _d],

@@ -1,6 +1,6 @@
 # Rule book: Manual on Uniform Traffic Control Devices, 11th Edition
 
-T&I Transportation Systems, road signing skill. Generated 13 Dec 2026 from `rulebooks/mutcd_11e/`. Rulebook status: **extracting** (results are DRAFT until a T&I engineer signs it off).
+T&I Transportation Systems, road signing skill. Generated 15 Dec 2026 from `rulebooks/mutcd_11e/`. Rulebook status: **extracting** (results are DRAFT until a T&I engineer signs it off).
 
 ## 1. How to read this rule book
 
@@ -52,12 +52,12 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 - MUTCD: 2B.18-17 (additional STOP sign on left for 2+ approach lanes)
 - Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
 
-**SL Stop line** · rule `MUTCD.3B.19.STOPLINE` · also fires on INT-STOP-AWAY, INT-SIGNAL
+**SL Stop line** · rule `MUTCD.3B.19.STOPLINE` · also fires on INT-STOP-AWAY
 
-- Default class: **Recommended** (Guidance)
+- Default class: **Optional** (Option)
 - Placement: kind = stop_line
-- MUTCD: 3B.19 (4-30 ft from edge of intersecting traveled way; 12-24 in wide)
-- Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
+- MUTCD: 3B.19-01 (Option): stop lines may be used to indicate the point behind which vehicles are required to stop in compliance with a STOP (R1-1) sign. 3B.19-02 (Standard): solid white lines extending across the approach lanes. 3B.19-05 (Guidance): 12 to 24 in wide. 3B.19-13 (Guidance): if used, at least 4 ft in advance of the nearest crosswalk line at controlled intersections; with no marked crosswalk, at the desired stopping point, not more than 30 ft or less than 4 ft from the nearest edge of the intersecting traveled way. Checked against the MUTCD 11th Ed. text, manual p.573; split by T&I on 15 Dec 2026
+- Clause wording checked against the manual text: yes
 
 **W3-1 Stop Ahead** · rule `MUTCD.2C.35.STOPAHEAD` · also fires on INT-STOP-AWAY
 
@@ -72,6 +72,13 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 - Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
 
 ### Signalised approach (`INT-SIGNAL`)
+
+**SL Stop line** · rule `MUTCD.3B.19.STOPLINE-SIGNAL`
+
+- Default class: **Recommended** (Guidance)
+- Placement: kind = stop_line
+- MUTCD: 3B.19-04 (Guidance): stop lines should be used to indicate the point behind which vehicles are required to stop in compliance with a traffic control signal. 3B.19-02 (Standard): solid white lines extending across the approach lanes. 3B.19-05 (Guidance): 12 to 24 in wide. 3B.19-13 (Guidance): if used, at least 4 ft in advance of the nearest crosswalk line at controlled intersections; with no marked crosswalk, at the desired stopping point, not more than 30 ft or less than 4 ft from the nearest edge of the intersecting traveled way. Checked against the MUTCD 11th Ed. text, manual p.573; split by T&I on 15 Dec 2026
+- Clause wording checked against the manual text: yes
 
 **W3-3 Signal Ahead** · rule `MUTCD.2C.35.SIGNALAHEAD`
 
