@@ -264,7 +264,7 @@ Windows: use `^` for line continuation in cmd, or put the command on one line in
 - Columns: mutcd_code, when (optional condition), block (T&I block name), block_meaning, match (same or check), approved (yes or no).
 - Only rows with approved = yes are used. Others draw the engine's own symbol.
 - `same` rows: same meaning and shape family. `check` rows: close equivalents that T&I must confirm.
-- As of 28 Oct 2026: all 28 rows approved, including 13 `check` rows, "for now". Since 15 Dec 2026: 39 rows after the T&I decisions of 13 and 15 Dec 2026; 2 `check` rows left (W1-1 right / left, approved).
+- As of 28 Oct 2026: all 28 rows approved, including 13 `check` rows, "for now". Since 15 Dec 2026: 40 rows after the T&I decisions of 13 and 15 Dec 2026; 2 `check` rows left (W1-1 right / left, approved).
 - Block name `speed hump` (renamed from `sprrd hump`). The name must match the block inside `template.dxf` exactly. Rename both together. Check that the block inserts after a run.
 
 ### 10.3 Sign-indicator symbol

@@ -393,7 +393,7 @@ if signs:
 # ---------------------------------------------------------------- V12 T&I drawing style (styles/ti_details)
 from engine import writers as _w
 _sp = _w.load_style_pack("ti_details")
-case("V12.1", "T&I style pack loads: template, 39 block-map rows (T&I decisions of 13 and 15 Dec 2026), fixation post spec", (True, 39, "Galvanized steel post, Ø60.3 mm / 5 mm"),
+case("V12.1", "T&I style pack loads: template, 40 block-map rows (T&I decisions of 13 and 15 Dec 2026), fixation post spec", (True, 40, "Galvanized steel post, Ø60.3 mm / 5 mm"),
      (os.path.exists(_sp["template_path"]), len(_sp["block_map"]), _sp["fixation"]["post"]))
 from types import SimpleNamespace as _NS
 case("V12.4", "Bends (T&I, 13 Dec 2026): W1-1/W1-2 right -> TI-412, left -> TI-413",
@@ -415,8 +415,8 @@ case("V12.7", "Double bends (T&I, 15 Dec 2026): W1-3/W1-4/W1-5 first bend left -
      ["TI-414", "TI-414", "TI-414", "TI-415", "TI-415", "TI-415", ""],
      [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
       (("W1-3", "left"), ("W1-4", "left"), ("W1-5", "left"), ("W1-3", "right"), ("W1-4", "right"), ("W1-5", "right"), ("W7-1", ""))])
-case("V12.8", "Narrows and dual c/w (T&I, 15 Dec 2026): W4-2 right/left lane ends -> TI-421/TI-422, unconfirmed W4-2 -> none; W4-8 -> TI-423; W6-2/W6-1 -> TI-424; W6-3 -> TI-416; W5-1 none",
-     ["TI-421", "TI-422", "", "TI-423", "TI-424", "TI-424", "TI-416", ""],
+case("V12.8", "Narrows and dual c/w (T&I, 15 Dec 2026): W4-2 right/left lane ends -> TI-421/TI-422, unconfirmed W4-2 -> none; W4-8 -> TI-423; W6-2/W6-1 -> TI-424; W6-3 -> TI-416; W5-1 -> TI-423 (T&I, later the same day)",
+     ["TI-421", "TI-422", "", "TI-423", "TI-424", "TI-424", "TI-416", "TI-423"],
      [_w.pack_block_for(_sp, _NS(code=c, orientation=o, legend="")) for c, o in
       (("W4-2", "right lane ends"), ("W4-2", "left lane ends"), ("W4-2", "CONFIRM which lane ends (left or right)"), ("W4-8", ""),
        ("W6-2", ""), ("W6-1", ""), ("W6-3", ""), ("W5-1", ""))])
@@ -431,6 +431,11 @@ case("V12.10", "Template (15 Dec 2026): TI-423 present with a red border fill; T
                     for n in ("TI-421", "TI-422", "TI-423")])
 case("V12.11", "Block map (T&I, 15 Dec 2026): W6-1 -> TI-424 confirmed (Code 5-3-6, Figure 5-7); only W1-1 right / left stay 'check'",
      [("W1-1", "orient=left"), ("W1-1", "orient=right")], sorted((r["mutcd_code"], r["when"]) for r in _sp["block_map"] if r["match"] == "check"))
+case("V12.12", "Template (15 Dec 2026): TI-424 given the red border fill of TI-416 (same triangle); one red fill and the black symbol",
+     ((1, 1), True), ((sum(1 for e in _tdoc.blocks["TI-424"] if e.dxftype() == "HATCH" and e.dxf.color == 1),
+                       sum(1 for e in _tdoc.blocks["TI-424"] if e.dxftype() == "HATCH" and e.dxf.color == 18)),
+                      [[tuple(round(c, 4) for c in v) for v in p.vertices] for e in _tdoc.blocks["TI-424"] if e.dxftype() == "HATCH" and e.dxf.color == 1 for p in e.paths]
+                      == [[tuple(round(c, 4) for c in v) for v in p.vertices] for e in _tdoc.blocks["TI-416"] if e.dxftype() == "HATCH" and e.dxf.color == 1 for p in e.paths]))
 _d = tempfile.mkdtemp()
 _r = subprocess.run([sys.executable, "-m", "engine.run", "--input", "tests/networks/rural_highway.dxf", "--layers", "C-ROAD-CL",
                      "--settings", "tests/settings_default.json", "--overrides", "tests/overrides_rural_dxf.json", "--out", _d],

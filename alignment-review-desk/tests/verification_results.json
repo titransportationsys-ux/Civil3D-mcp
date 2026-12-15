@@ -505,9 +505,9 @@
  },
  {
   "id": "V12.1",
-  "case": "T&I style pack loads: template, 39 block-map rows (T&I decisions of 13 and 15 Dec 2026), fixation post spec",
-  "expected": "(True, 39, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
-  "actual": "(True, 39, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
+  "case": "T&I style pack loads: template, 40 block-map rows (T&I decisions of 13 and 15 Dec 2026), fixation post spec",
+  "expected": "(True, 40, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
+  "actual": "(True, 40, 'Galvanized steel post, \u00d860.3 mm / 5 mm')",
   "result": "PASS"
  },
  {
@@ -540,9 +540,9 @@
  },
  {
   "id": "V12.8",
-  "case": "Narrows and dual c/w (T&I, 15 Dec 2026): W4-2 right/left lane ends -> TI-421/TI-422, unconfirmed W4-2 -> none; W4-8 -> TI-423; W6-2/W6-1 -> TI-424; W6-3 -> TI-416; W5-1 none",
-  "expected": "['TI-421', 'TI-422', '', 'TI-423', 'TI-424', 'TI-424', 'TI-416', '']",
-  "actual": "['TI-421', 'TI-422', '', 'TI-423', 'TI-424', 'TI-424', 'TI-416', '']",
+  "case": "Narrows and dual c/w (T&I, 15 Dec 2026): W4-2 right/left lane ends -> TI-421/TI-422, unconfirmed W4-2 -> none; W4-8 -> TI-423; W6-2/W6-1 -> TI-424; W6-3 -> TI-416; W5-1 -> TI-423 (T&I, later the same day)",
+  "expected": "['TI-421', 'TI-422', '', 'TI-423', 'TI-424', 'TI-424', 'TI-416', 'TI-423']",
+  "actual": "['TI-421', 'TI-422', '', 'TI-423', 'TI-424', 'TI-424', 'TI-416', 'TI-423']",
   "result": "PASS"
  },
  {
@@ -564,6 +564,13 @@
   "case": "Block map (T&I, 15 Dec 2026): W6-1 -> TI-424 confirmed (Code 5-3-6, Figure 5-7); only W1-1 right / left stay 'check'",
   "expected": "[('W1-1', 'orient=left'), ('W1-1', 'orient=right')]",
   "actual": "[('W1-1', 'orient=left'), ('W1-1', 'orient=right')]",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.12",
+  "case": "Template (15 Dec 2026): TI-424 given the red border fill of TI-416 (same triangle); one red fill and the black symbol",
+  "expected": "((1, 1), True)",
+  "actual": "((1, 1), True)",
   "result": "PASS"
  },
  {
