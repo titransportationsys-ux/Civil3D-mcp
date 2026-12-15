@@ -83,14 +83,14 @@ python -m engine.run --input <file> --settings settings.json --overrides overrid
 
 Copy `rulebooks/mutcd_11e/` to `rulebooks/<code>/`; keep file names and columns; replace values and clauses from that code only; set `traffic_side` and `status: extracting`.
 Triggers and placement are shared. Run `python tests/test_engine.py`, `python tests/test_verification.py`, `python tests/test_features.py` and `python tests/test_master.py`.
-Rule authoring: `provision_if` first match wins; `companions` as code or `{device, provision, ...}`; new hazard = `hazards.yaml` entry + rule with trigger `HAZ-<TYPE>`; record the source in each `clause`; `verify: false` until T&I confirms.
+Rule authoring: `provision_if` first match wins; `companions` as code or `{device, provision, ...}`; new hazard = `hazards.yaml` entry + rule with trigger `HAZ-<TYPE>`; record the source in each `clause`; `verify: true` until T&I confirms the rule against the printed manual, then `verify: false`.
 
 ## 8. Verification status (28 Oct 2026)
 
 - MUTCD 11e checked against the T&I PDF: sign names and sizes (Tables 2B-1, 2C-1, 7B-1), Tables 2C-3 to 2C-6, mounting and offsets (2A.15, 2A.16), 2B.49, 2C.55, 3B.02, 3B.10.
-  Open: advisory friction values (FHWA-SA-11-22), delineator spacing (Chapter 3G), 54 unverified rules (`verify: false`).
+  Open: advisory friction values (FHWA-SA-11-22), delineator spacing (Chapter 3G), 27 of the 81 MUTCD rules not yet checked against the manual (`verify: true`).
 - Egyptian code: in use, needs review (status `review`). No block-map link conflicts with the code's meaning of the number any more (the last three were decided on 15 Dec 2026). Decided 13 Dec 2026: W1-8 = TI-454/455; W1-6 has no T&I block or Egyptian equivalent; W1-1 / W1-2 right = TI-412 and left = TI-413 (the two bend blocks were renamed to match the code); double bends (15 Dec 2026): W1-3 / W1-4 / W1-5 with the first bend left = TI-414 (Egyptian 414), first bend right = TI-415 (Egyptian 415); merging: W4-1 R/L = TI-410 R/L (Egyptian 410) and W4-5 R/L = TI-411 R/L (Egyptian 411), with TI-410 L added as a mirror copy of TI-410 R, and the engine places W4-5 on the entering road; side roads: W2-2 left / right = TI-402 / TI-405 (Egyptian 402 / 405), W2-7 offset side roads = TI-404 (first right) / TI-406 (first left), not placed by the engine yet, and W2-1 = TI-401, W2-4 = TI-403 confirmed; 15 Dec 2026: W7-1 hill has no T&I block or Egyptian equivalent, W4-2 right / left lane ends = TI-421 / TI-422 (Egyptian 421 / 422; the engine does not know which lane ends, so the side must be set), W4-8 = TI-423 (Egyptian 423; a new block built from TI-421 / TI-422, and TI-422 given its missing red border), W6-2 and W6-1 = TI-424 (Egyptian 424, W6-1 confirmed by T&I), W6-3 = TI-416 (416) used with 424 (Figure 5-7), W5-1 road narrows = TI-423 (Egyptian 423, the word sign drawn with the 423 symbol), and TI-424 given its missing red border (copied from TI-416). A T&I engineer signs off item by item, then sets `status: signed`.
-- Tests: `test_engine.py` 6/6, `test_verification.py` 74/74, `test_features.py` 7/7, `test_master.py` 5/5.
+- Tests: `test_engine.py` 6/6, `test_verification.py` 84/84, `test_features.py` 7/7, `test_master.py` 6/6 (15 Dec 2026).
 
 ## 9. Open items
 
