@@ -25,7 +25,7 @@ flowchart TD
 
 | Step | What happens | Where in the code |
 |---|---|---|
-| 1 Detect | Intersections (3+ legs, excluding split/merge nodes of one-way carriageways), curves (total deflection ≥ 8°, radius ≤ 1,500 m, no single vertex turn > 45°), roundabouts, speed-zone changes, hazards (designer points), dead ends, school zones, grade crossings, lane drops, merges, divided-highway begin/end, one-way crossings, mid-block crossings, links to mark. | `triggers.py` |
+| 1 Detect | Intersections (3+ legs, excluding split/merge nodes of one-way carriageways), curves (total deflection ≥ 8°, radius ≤ 1,500 m, no single vertex turn > 45°), roundabouts, speed-zone changes, hazards (designer points), dead ends, school zones, checkpoints, site entry gates, grade crossings, lane drops, merges, divided-highway begin/end, one-way crossings, mid-block crossings, links to mark. | `triggers.py` |
 | 2 Resolve | Each trigger picks the rules written for it (section 6). The code's word becomes the class: Standard = Mandatory, Guidance = Recommended, Option = Optional, Study = Conditional. A rule may change its provision by condition (`provision_if`, first match wins). | `rulebook.py`, `rules.yaml` |
 | 3 Filter | Keep only the families selected (regulatory, warning, markings, delineators). Keep only the level selected: *mand* = Mandatory + Conditional; *rec* adds Recommended; *opt* adds Optional. A companion below the level is not placed and is logged. | `run.py` |
 | 4 Station | Distance before the trigger along the approach (section 2). | `placement.py` |
@@ -47,10 +47,10 @@ The engine measures along the approach centreline, back from the trigger point (
 | `advance` | Distance = Table 2C-3 value (below) **added to** the trigger's own back distance. Condition A or B is set by the rule. | Stop/Yield/Signal Ahead, curve signs, lane ends, hazards |
 | `along_curve` | Outside of the curve, from the start of the curve (PC) back toward the end (PT) at the spacing of Table 2C-5 (below); at least 2 devices. | Chevrons (W1-8), delineators |
 | `curve_outside` | One sign on the outside of the curve, in line with approaching traffic, at **min(½ of the curve length, ½ of the radius)** before the PC (2C.10-04). Medium confidence. | One-direction large arrow (W1-6) |
-| `at_point` | At the trigger. If the speed-zone change falls at an intersection, the new limit is posted **half-width + 30 m beyond** the intersection (2B.21). | Speed limit, dead end, no-passing pennant |
-| `downstream` | The rule's own distance: **15 m inside** a site boundary (entry speed limit, 2B.21), **60 m beyond** a major intersection (speed reminder, 2B.21-17). | Site entry speed, speed reminder |
+| `at_point` | At the trigger, moved by the rule's own offset where it has one (`back_add_m`; a designated school zone starts **`school_zone_start_m` before the school**, as given in the input, 7B.02-04, and ends the same distance past it). If the speed-zone change falls at an intersection, the new limit is posted **half-width + 30 m beyond** the intersection (2B.21). | Speed limit, speed limit after a checkpoint, school zone start and end, dead end, no-passing pennant |
+| `downstream` | The rule's own distance: **immediately after** a site entry gate (0 m; entry speed limit, 2B.21-14; T&I, 15 Dec 2026: set it just clear of the gate structure on the plan), **60 m beyond** a major intersection (speed reminder, 2B.21-17; the 60 m is a T&I default with no manual source, so these signs are Medium confidence with a note). | Site entry speed, speed reminder |
 | `at_node_facing_cross` | Near-right corner at **max(½ crossing width + 1.5 m, 3 m)** from the node and the far-left corner **½ width + 3 m** beyond it; the arrow points along the one-way flow (2B.49). Low confidence: adjust on plan. | ONE WAY at one-way crossings |
-| `at_exit_end` | **Half-width + 3.0 m** from the node along the exit link, both sides, facing traffic that would enter against the flow (2B.46). Medium confidence. | DO NOT ENTER |
+| `at_exit_end` | **Half-width + 3.0 m** from the node along the exit link, facing traffic that would enter against the flow (2B.46-06): on that driver's right (Mandatory, 2B.46-01) and a second sign on the left (Optional, 2B.46-09). Medium confidence. | DO NOT ENTER |
 
 ### 2.1 Advance placement, Table 2C-3 (MUTCD 11th Ed., manual p.152)
 
@@ -151,27 +151,28 @@ Mounting, MUTCD 2A.15 (height) and 2A.16 (lateral offset); verified from the T&I
 
 Confidence: **High** = placed by rule and geometry. **Medium** = depends on an estimate (advisory speed, spacing moved, chevrons, curve arrow). **Low** = the engine could not place it reliably (no straight kerb, short approach, corner positions): place by hand.
 
-## 6. The rules in the rulebook (81; 27 checked, 54 unverified)
+## 6. The rules in the rulebook (87; 69 checked, 18 unverified)
 
-"Unverified" means the rule text has not yet been confirmed by T&I against the printed manual; it still runs, and its output stays DRAFT.
+"Checked" means T&I has confirmed the rule against the printed manual (`verify: false` in `rules.yaml`). "Unverified" means it has not yet been confirmed (`verify: true`); it still runs, and its output stays DRAFT.
 
 ### 6.1 Intersection control and advance warning
 
 | Rule | Trigger | Device | Provision | Placement | Status |
 |---|---|---|---|---|---|
 | `2B.04.ALLWAY` | INT-STOP-AWAY | R1-1 | Standard | at_stop_line / right | checked |
-| `2B.18.STOP` | INT-STOP-2WAY | R1-1 | Standard | at_stop_line / right | checked |
-| `2B.18.STOP-LEFT` | INT-STOP-2WAY, INT-STOP-AWAY | R1-1 | Option | at_stop_line / left | checked |
+| `2B.18.STOP` | INT-STOP-2WAY | R1-1 | Standard | at_stop_line / right | unverified |
+| `2B.18.STOP-LEFT` | INT-STOP-2WAY | R1-1 | Option | at_stop_line / left | checked |
+| `2B.18.STOP-LEFT-ALLWAY` | INT-STOP-AWAY | R1-1 | Option | at_stop_line / left | checked |
 | `3B.19.STOPLINE` | INT-STOP-2WAY, INT-STOP-AWAY | SL | Option | stop_line / - | checked |
 | `3B.19.STOPLINE-SIGNAL` | INT-SIGNAL | SL | Guidance | stop_line / - | checked |
-| `2C.35.STOPAHEAD` | INT-STOP-2WAY, INT-STOP-AWAY | W3-1 | Study (class varies) | advance / right | checked |
-| `2B.10.YIELD` | INT-YIELD | R1-2 | Standard | at_stop_line / right | checked |
-| `3B.19.YIELDLINE` | INT-YIELD, INT-ROUNDABOUT | YL | Option | stop_line / - | checked |
-| `2C.35.YIELDAHEAD` | INT-YIELD | W3-2 | Study (class varies) | advance / right | checked |
-| `2C.35.SIGNALAHEAD` | INT-SIGNAL | W3-3 | Study (class varies) | advance / right | checked |
-| `2B.ROUNDABOUT.YIELD` | INT-ROUNDABOUT | R1-2 | Standard | at_stop_line / right | checked |
-| `2C.ROUNDABOUT.W2-6` | INT-ROUNDABOUT | W2-6 | Option | advance / right | checked |
-| `2C.41.INTWARN` | INT-UNCONTROLLED-MAJOR | (by site data) | Option | advance / right | checked |
+| `2C.35.STOPAHEAD` | INT-STOP-2WAY, INT-STOP-AWAY | W3-1 | Study (class varies) | advance / right | unverified |
+| `2B.10.YIELD` | INT-YIELD | R1-2 | Standard | at_stop_line / right | unverified |
+| `3B.19.YIELDLINE` | INT-YIELD, INT-ROUNDABOUT | YL | Option | stop_line / - | unverified |
+| `2C.35.YIELDAHEAD` | INT-YIELD | W3-2 | Study (class varies) | advance / right | unverified |
+| `2C.35.SIGNALAHEAD` | INT-SIGNAL | W3-3 | Study (class varies) | advance / right | unverified |
+| `2B.ROUNDABOUT.YIELD` | INT-ROUNDABOUT | R1-2 | Standard | at_stop_line / right | unverified |
+| `2C.ROUNDABOUT.W2-6` | INT-ROUNDABOUT | W2-6 | Option (class varies) | advance / right | checked |
+| `2C.41.INTWARN` | INT-UNCONTROLLED-MAJOR | (by site data) | Option | advance / right | unverified |
 
 STOP, YIELD and Signal Ahead are **Conditional** until sight is confirmed (`sight_restricted` true or false). Sight distance is not computed.
 
@@ -179,17 +180,18 @@ STOP, YIELD and Signal Ahead are **Conditional** until sight is confirmed (`sigh
 
 | Rule | Trigger | Device | Provision | Placement | Status |
 |---|---|---|---|---|---|
-| `2C.06.CURVE-SIGN` | CURVE | (by site data) | Guidance (class varies) | advance / right | checked |
-| `2C.08.CHEVRONS` | CURVE | W1-8 | Guidance (class varies) | along_curve / outside | checked |
-| `2C.06.DELINEATORS` | CURVE | DELINEATOR | Guidance (class varies) | along_curve / outside | checked |
-| `2C.10.LARGE-ARROW` | CURVE | W1-6 | Option | curve_outside / - | unverified |
+| `2C.06.CURVE-SIGN` | CURVE | (by site data) | Guidance (class varies) | advance / right | unverified |
+| `2C.08.CHEVRONS` | CURVE | W1-8 | Guidance (class varies) | along_curve / outside | unverified |
+| `2C.06.DELINEATORS` | CURVE | DELINEATOR | Guidance (class varies) | along_curve / outside | unverified |
+| `2C.10.LARGE-ARROW` | CURVE | W1-6 | Option | curve_outside / - | checked |
 
 ### 6.3 Speed limits
 
 | Rule | Trigger | Device | Provision | Placement | Status |
 |---|---|---|---|---|---|
-| `2B.21.SPEED-CHANGE` | SPEED-ZONE | R2-1 | Standard | at_point / right | checked |
+| `2B.21.SPEED-CHANGE` | SPEED-ZONE | R2-1 | Standard | at_point / right | unverified |
 | `2B.21.SITE-ENTRY` | BOUNDARY-ENTRY | R2-1 | Standard | downstream / right | checked |
+| `2B.21.CHECKPOINT` | AFTER-CHECKPOINT | R2-1 | Guidance | at_point / right | checked |
 | `2C.40.REDUCED-AHEAD` | SPEED-ZONE | W3-5 | Guidance | advance / right | checked |
 | `2B.21.SPEED-REMIND` | AFTER-MAJOR-INT | R2-1 | Guidance | downstream / right | checked |
 
@@ -197,38 +199,41 @@ STOP, YIELD and Signal Ahead are **Conditional** until sight is confirmed (`sigh
 
 | Rule | Trigger | Device | Provision | Placement | Status |
 |---|---|---|---|---|---|
-| `2B.49.ONEWAY` | ONE-WAY-CROSSING | R6-1 | Standard | at_node_facing_cross / both_far | unverified |
-| `2B.46.DONOTENTER` | ONE-WAY-EXIT | R5-1 | Standard | at_exit_end / both | checked |
-| `2C.47.LANE-ENDS` | LANE-DROP | W4-2 | Guidance | advance / right | checked |
-| `3B.12.LANE-REDUCTION` | LANE-DROP | LDRP | Standard | taper / - | checked |
-| `2C.20.DIVIDED-HIGHWAY` | DIVIDED-BEGIN | W6-1 | Guidance | advance / right | unverified |
-| `2B.39.KEEP-RIGHT-NOSE` | DIVIDED-BEGIN | R4-7 | Option | at_point / left | unverified |
-| `2C.21.DIVIDED-ENDS` | DIVIDED-END | W6-2 | Guidance | advance / right | unverified |
-| `2C.51.TWO-WAY-TRAFFIC` | DIVIDED-END | W6-3 | Guidance | at_point / right | unverified |
-| `2C.51.ONEWAY-TO-TWOWAY` | ONEWAY-TO-TWOWAY | W6-3 | Guidance | advance / right | unverified |
-| `2C.45.MERGE-MAJOR` | MERGE | W4-1 | Option (class varies) | advance / {t['merge_side']} | unverified |
-| `2C.45.MERGE-ENTERING` | MERGE | W4-5 | Option (class varies) | advance / right | unverified |
-| `2C.46.ADDED-LANE-MAJOR` | ADDED-LANE | W4-3 | Guidance | advance / {t['merge_side']} | unverified |
-| `2C.46.ADDED-LANE-ENTERING` | ADDED-LANE | W4-3 | Study | advance / right | unverified |
+| `2B.49.ONEWAY` | ONE-WAY-CROSSING | R6-1 | Standard | at_node_facing_cross / both_far | checked |
+| `2B.46.DONOTENTER` | ONE-WAY-EXIT | R5-1 | Standard | at_exit_end / right | checked |
+| `2B.46.DONOTENTER-SECOND` | ONE-WAY-EXIT | R5-1 | Option | at_exit_end / left | checked |
+| `2C.47.LANE-ENDS` | LANE-DROP | W4-2 | Guidance | advance / right | unverified |
+| `3B.12.LANE-REDUCTION` | LANE-DROP | LDRP | Standard | taper / - | unverified |
+| `2C.20.DIVIDED-HIGHWAY` | DIVIDED-BEGIN | W6-1 | Guidance | advance / right | checked |
+| `2B.39.KEEP-RIGHT-NOSE` | DIVIDED-BEGIN | R4-7 | Option | at_point / left | checked |
+| `2C.21.DIVIDED-ENDS` | DIVIDED-END | W6-2 | Guidance | advance / right | checked |
+| `2C.51.TWO-WAY-TRAFFIC` | DIVIDED-END | W6-3 | Guidance | at_point / right | checked |
+| `2C.51.ONEWAY-TO-TWOWAY` | ONEWAY-TO-TWOWAY | W6-3 | Guidance | advance / right | checked |
+| `2C.45.MERGE-MAJOR` | MERGE | W4-1 | Option (class varies) | advance / {t['merge_side']} | checked |
+| `2C.45.MERGE-ENTERING` | MERGE | W4-5 | Option (class varies) | advance / right | checked |
+| `2C.46.ADDED-LANE-MAJOR` | ADDED-LANE | W4-3 | Guidance | advance / {t['merge_side']} | checked |
+| `2C.46.ADDED-LANE-ENTERING` | ADDED-LANE | W4-3 | Study | advance / right | checked |
 
 ### 6.5 Pedestrians, school, crosswalks
 
 | Rule | Trigger | Device | Provision | Placement | Status |
 |---|---|---|---|---|---|
-| `3C.02.CROSSWALK-SIGNAL` | INT-SIGNAL | CW | Guidance | crosswalk / - | checked |
-| `3C.02.CROSSWALK-MIDBLOCK` | PED-XING-MIDBLOCK | CW | Standard | crosswalk / - | checked |
-| `2C.55.PED-ADVANCE` | PED-XING-MIDBLOCK | W11-2 | Option | advance / right | unverified |
-| `2C.55.PED-AT-CROSSWALK` | PED-XING-MIDBLOCK | W11-2 | Option | at_point / right | unverified |
+| `3C.02.CROSSWALK-SIGNAL` | INT-SIGNAL | CW | Guidance | crosswalk / - | unverified |
+| `3C.02.CROSSWALK-MIDBLOCK` | PED-XING-MIDBLOCK | CW | Standard | crosswalk / - | unverified |
+| `2C.55.PED-ADVANCE` | PED-XING-MIDBLOCK | W11-2 | Option | advance / right | checked |
+| `2C.55.PED-AT-CROSSWALK` | PED-XING-MIDBLOCK | W11-2 | Option | at_point / right | checked |
 | `7B.SCHOOL-ADVANCE` | SCHOOL | S1-1 | Study (class varies) | advance / right | checked |
+| `7B.SCHOOL-ZONE` | SCHOOL | S1-1 | Standard | at_point / right | checked |
+| `7B.SCHOOL-ZONE-END` | SCHOOL | S5-2 | Option | at_point / right | checked |
 
 ### 6.6 Grade crossings
 
 | Rule | Trigger | Device | Provision | Placement | Status |
 |---|---|---|---|---|---|
-| `8B.06.W10-1` | HAZ-RAIL_CROSSING | W10-1 | Standard | advance / right | unverified |
-| `8B.06.W10-1-LEFT` | HAZ-RAIL_CROSSING | W10-1 | Option | advance / left | unverified |
-| `8B.03.CROSSBUCK` | HAZ-RAIL_CROSSING | R15-1 | Standard | at_point / right | unverified |
-| `8C.02.RXR` | HAZ-RAIL_CROSSING | RXR | Option (class varies) | lane_symbol / - | unverified |
+| `8B.06.W10-1` | HAZ-RAIL_CROSSING | W10-1 | Standard | advance / right | checked |
+| `8B.06.W10-1-LEFT` | HAZ-RAIL_CROSSING | W10-1 | Option | advance / left | checked |
+| `8B.03.CROSSBUCK` | HAZ-RAIL_CROSSING | R15-1 | Standard | at_point / right | checked |
+| `8C.02.RXR` | HAZ-RAIL_CROSSING | RXR | Option (class varies) | lane_symbol / - | checked |
 
 W10-1 is **Mandatory on every approach**; the designer removes it by hand where an 8B.06-01 exception applies. The Crossbuck goes 4.6 m (15 ft) + half the track gauge before the track; confirm the railway's clearance.
 
@@ -236,50 +241,50 @@ W10-1 is **Mandatory on every approach**; the designer removes it by hand where 
 
 | Rule | Trigger | Device | Provision | Placement | Status |
 |---|---|---|---|---|---|
-| `2C.19.ONE-LANE-STRUCTURE` | HAZ-NARROW_STRUCTURE | (by site data) | Guidance | advance / right | unverified |
-| `2C.18.NARROW-STRUCTURE` | HAZ-NARROW_STRUCTURE | (by site data) | Guidance | advance / right | unverified |
-| `2C.17.ROAD-NARROWS` | HAZ-ROAD_NARROWS | W5-1 | Guidance (class varies) | advance / right | unverified |
-| `2C.25.LOW-CLEARANCE` | HAZ-LOW_CLEARANCE | W12-2 | Standard | advance / right | unverified |
-| `2C.27.SPEED-HUMP` | HAZ-SPEED_HUMP | W17-1 | Guidance | advance / right | unverified |
-| `2C.26.BUMP` | HAZ-BUMP | W8-1 | Guidance | advance / right | unverified |
-| `2C.26.DIP` | HAZ-DIP | W8-2 | Guidance | advance / right | unverified |
-| `2C.28.PAVEMENT-ENDS` | HAZ-PAVEMENT_ENDS | W8-3 | Guidance | advance / right | unverified |
-| `2C.14.HILL` | HAZ-DOWNGRADE | W7-1 | Study (class varies) | advance / right | unverified |
-| `7B.04.SCHOOL-BUS-STOP` | HAZ-SCHOOL_BUS_STOP | S3-1 | Study (class varies) | advance / right | unverified |
-| `2C.54.TRUCK` | HAZ-TRUCK_CROSSING | W11-10 | Option | advance / right | unverified |
-| `2C.54.FARM` | HAZ-FARM_VEHICLES | W11-5 | Option | advance / right | unverified |
-| `2C.54.BICYCLE` | HAZ-BICYCLE_CROSSING | W11-1 | Option | advance / right | unverified |
-| `2C.54.EMERGENCY` | HAZ-EMERGENCY_STATION | W11-8 | Option (class varies) | advance / right | unverified |
-| `2C.55.DEER` | HAZ-DEER_CROSSING | W11-3 | Option | advance / right | unverified |
-| `2C.55.CATTLE` | HAZ-CATTLE_CROSSING | W11-4 | Option | advance / right | unverified |
-| `2C.55.EQUESTRIAN` | HAZ-EQUESTRIAN_CROSSING | W11-7 | Option | advance / right | unverified |
-| `2C.56.PLAYGROUND` | HAZ-PLAYGROUND | W15-1 | Option | advance / right | unverified |
-| `2C.30.SLIPPERY` | HAZ-SLIPPERY | W8-5 | Option | advance / right | unverified |
-| `2C.30.BRIDGE-ICES` | HAZ-BRIDGE_ICES | W8-13 | Option | advance / right | unverified |
-| `2C.30.FALLEN-ROCKS` | HAZ-FALLEN_ROCKS | W8-14 | Option | advance / right | unverified |
-| `2C.30.LOOSE-GRAVEL` | HAZ-LOOSE_GRAVEL | W8-7 | Option | advance / right | unverified |
-| `2C.30.ROUGH-ROAD` | HAZ-ROUGH_ROAD | W8-8 | Option | advance / right | unverified |
-| `2C.34.FLOOD` | HAZ-FLOODING | W8-18 | Option | advance / right | unverified |
-| `2C.34.GUSTY-WINDS` | HAZ-GUSTY_WINDS | W8-21 | Option | advance / right | unverified |
-| `2C.34.FOG` | HAZ-FOG | W8-22 | Option | advance / right | unverified |
-| `2C.29.SOFT-SHOULDER` | HAZ-SOFT_SHOULDER | W8-4 | Option | advance / right | unverified |
-| `2C.29.LOW-SHOULDER` | HAZ-LOW_SHOULDER | W8-9 | Option | advance / right | unverified |
-| `2C.29.DROP-OFF` | HAZ-SHOULDER_DROPOFF | W8-17 | Guidance | advance / right | unverified |
-| `2C.29.NO-SHOULDER` | HAZ-NO_SHOULDER | W8-23 | Option | advance / right | unverified |
-| `2C.29.SHOULDER-ENDS` | HAZ-SHOULDER_ENDS | W8-25 | Option | advance / right | unverified |
-| `2C.53.NO-PASSING-ZONE` | HAZ-NO_PASSING_START | W14-3 | Option | at_point / left | unverified |
-| `2C.24.DEAD-END` | HAZ-DEAD_END | W14-1 | Option | at_point / right | unverified |
-| `2C.24.NO-OUTLET` | HAZ-NO_OUTLET | W14-2 | Option | at_point / right | unverified |
+| `2C.19.ONE-LANE-STRUCTURE` | HAZ-NARROW_STRUCTURE | (by site data) | Guidance | advance / right | checked |
+| `2C.18.NARROW-STRUCTURE` | HAZ-NARROW_STRUCTURE | (by site data) | Guidance | advance / right | checked |
+| `2C.17.ROAD-NARROWS` | HAZ-ROAD_NARROWS | W5-1 | Guidance (class varies) | advance / right | checked |
+| `2C.25.LOW-CLEARANCE` | HAZ-LOW_CLEARANCE | W12-2 | Standard | advance / right | checked |
+| `2C.27.SPEED-HUMP` | HAZ-SPEED_HUMP | W17-1 | Guidance | advance / right | checked |
+| `2C.26.BUMP` | HAZ-BUMP | W8-1 | Guidance | advance / right | checked |
+| `2C.26.DIP` | HAZ-DIP | W8-2 | Guidance | advance / right | checked |
+| `2C.28.PAVEMENT-ENDS` | HAZ-PAVEMENT_ENDS | W8-3 | Guidance | advance / right | checked |
+| `2C.14.HILL` | HAZ-DOWNGRADE | W7-1 | Study (class varies) | advance / right | checked |
+| `7B.04.SCHOOL-BUS-STOP` | HAZ-SCHOOL_BUS_STOP | S3-1 | Study (class varies) | advance / right | checked |
+| `2C.54.TRUCK` | HAZ-TRUCK_CROSSING | W11-10 | Option | advance / right | checked |
+| `2C.54.FARM` | HAZ-FARM_VEHICLES | W11-5 | Option | advance / right | checked |
+| `2C.54.BICYCLE` | HAZ-BICYCLE_CROSSING | W11-1 | Option | advance / right | checked |
+| `2C.54.EMERGENCY` | HAZ-EMERGENCY_STATION | W11-8 | Option (class varies) | advance / right | checked |
+| `2C.55.DEER` | HAZ-DEER_CROSSING | W11-3 | Option | advance / right | checked |
+| `2C.55.CATTLE` | HAZ-CATTLE_CROSSING | W11-4 | Option | advance / right | checked |
+| `2C.55.EQUESTRIAN` | HAZ-EQUESTRIAN_CROSSING | W11-7 | Option | advance / right | checked |
+| `2C.56.PLAYGROUND` | HAZ-PLAYGROUND | W15-1 | Option | advance / right | checked |
+| `2C.30.SLIPPERY` | HAZ-SLIPPERY | W8-5 | Option | advance / right | checked |
+| `2C.30.BRIDGE-ICES` | HAZ-BRIDGE_ICES | W8-13 | Option | advance / right | checked |
+| `2C.30.FALLEN-ROCKS` | HAZ-FALLEN_ROCKS | W8-14 | Option | advance / right | checked |
+| `2C.30.LOOSE-GRAVEL` | HAZ-LOOSE_GRAVEL | W8-7 | Option | advance / right | checked |
+| `2C.30.ROUGH-ROAD` | HAZ-ROUGH_ROAD | W8-8 | Option | advance / right | checked |
+| `2C.34.FLOOD` | HAZ-FLOODING | W8-18 | Option | advance / right | checked |
+| `2C.34.GUSTY-WINDS` | HAZ-GUSTY_WINDS | W8-21 | Option | advance / right | checked |
+| `2C.34.FOG` | HAZ-FOG | W8-22 | Option | advance / right | checked |
+| `2C.29.SOFT-SHOULDER` | HAZ-SOFT_SHOULDER | W8-4 | Option | advance / right | checked |
+| `2C.29.LOW-SHOULDER` | HAZ-LOW_SHOULDER | W8-9 | Option | advance / right | checked |
+| `2C.29.DROP-OFF` | HAZ-SHOULDER_DROPOFF | W8-17 | Guidance | advance / right | checked |
+| `2C.29.NO-SHOULDER` | HAZ-NO_SHOULDER | W8-23 | Option | advance / right | checked |
+| `2C.29.SHOULDER-ENDS` | HAZ-SHOULDER_ENDS | W8-25 | Option | advance / right | checked |
+| `2C.53.NO-PASSING-ZONE` | HAZ-NO_PASSING_START | W14-3 | Option | at_point / left | checked |
+| `2C.24.DEAD-END` | HAZ-DEAD_END | W14-1 | Option | at_point / right | checked |
+| `2C.24.NO-OUTLET` | HAZ-NO_OUTLET | W14-2 | Option | at_point / right | checked |
 
 ### 6.8 Markings and designer-placed signs
 
 | Rule | Trigger | Device | Provision | Placement | Status |
 |---|---|---|---|---|---|
-| `3B.02.CENTERLINE` | MARK-LINK | CL-DY | Option (class varies) | link_line / - | unverified |
-| `3B.10.EDGELINE` | MARK-LINK | EL-SW | Option (class varies) | link_line / - | unverified |
-| `3B.04.LANELINE` | MARK-LINK | LL-BW | Guidance (class varies) | link_line / - | checked |
-| `3B.NOPASS` | MARK-LINK | NO-PASSING-STUDY | Study | link_note / - | checked |
-| `CATALOG.SIGN-REQUEST` | SIGN-REQUEST | (by site data) | (by request) | at_point / right | unverified |
+| `3B.02.CENTERLINE` | MARK-LINK | CL-DY | Option (class varies) | link_line / - | checked |
+| `3B.10.EDGELINE` | MARK-LINK | EL-SW | Option (class varies) | link_line / - | checked |
+| `3B.04.LANELINE` | MARK-LINK | LL-BW | Guidance (class varies) | link_line / - | unverified |
+| `3B.NOPASS` | MARK-LINK | NO-PASSING-STUDY | Study | link_note / - | unverified |
+| `CATALOG.SIGN-REQUEST` | SIGN-REQUEST | (by site data) | (by request) | at_point / right | checked |
 
 Marking placement: stop line across the approach width at the stop-line distance; crosswalk 3.0 m wide; lane-reduction taper **L = W x S / 1.6** for S ≥ 70 km/h, otherwise **W x S² / 155** (W = lane width in m, S = speed in km/h; 3B.12 in metric form); link lines are trimmed by the junction half-width + 1.2 m at each end; lane lines are painted for 25% of the length (10 ft line, 30 ft gap); the centre line pattern is double solid until a no-passing study is done.
 

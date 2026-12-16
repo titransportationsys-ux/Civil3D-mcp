@@ -1,6 +1,6 @@
 # Rule book: Manual on Uniform Traffic Control Devices, 11th Edition
 
-T&I Transportation Systems, road signing skill. Generated 15 Dec 2026 from `rulebooks/mutcd_11e/`. Rulebook status: **extracting** (results are DRAFT until a T&I engineer signs it off).
+T&I Transportation Systems, road signing skill. Generated 16 Dec 2026 from `rulebooks/mutcd_11e/`. Rulebook status: **extracting** (results are DRAFT until a T&I engineer signs it off).
 
 ## 1. How to read this rule book
 
@@ -15,7 +15,7 @@ Every device the skill places comes from one rule below. A rule fires on a *trig
 
 Speed conditions are in km/h, converted AASHTO-style (a 5 mph step = 10 km/h; 30 mph = 50 km/h; 45 mph = 70 km/h). Where a rule lists several conditions, the first one that is true sets the class.
 
-Condition names: `class` = road class (freeway, expressway, arterial, collector, local); `speed_kmh` = posted speed on the approach (km/h); `aadt` = traffic volume (veh/day); `urban` = urban street (true/false); `lanes` = lanes per direction; `lanes_total` = total lanes; `width_ft` = traveled-way width (ft); `oneway` = one-way link; `divided` = divided road; `diff_kmh` = posted speed minus curve advisory speed (km/h); `advisory_kmh` = advisory speed set for the point (km/h); `chart_a` = Table 2C-4 Chart A result (Required / Recommended / Optional); `reduction_kmh` = drop in speed limit at a change point (km/h); `suppress_sign` = second curve of a reverse pair; `school_zone` = school zone designated by statute; `tracks` = number of tracks at a grade crossing; `signals_gates` = grade crossing has flashing-light signals or gates; `clear_width_m` = roadway horizontal clearance on the structure (m); `structure` = bridge / culvert / underpass; `heavy_commercial` = high share of commercial vehicles; `clearance_m` = vertical clearance (m); `statutory_height_m` = statutory maximum vehicle height (m); `grade_pct` = downgrade (%); `length_m` = downgrade length (m); `bus_not_visible` = stopped school bus not visible for adequate distance; `emergency_signal` = emergency-vehicle signal present; `role` = major or entering roadway; `equal` = both roadways of the same class; `to_two_lane` = section after is two-lane two-way; `lane_width_m` = lane width (m); `curve_sign` = curve sign chosen from geometry; `yield_here_signs` = Yield Here To Pedestrians signs installed; `sight_restricted` = control not visible for sufficient distance; `degree` = number of legs at the node.
+Condition names: `class` = road class (freeway, expressway, arterial, collector, local); `speed_kmh` = posted speed on the approach (km/h); `aadt` = traffic volume (veh/day); `urban` = urban street (true/false); `lanes` = lanes per direction; `lanes_total` = total lanes; `width_ft` = traveled-way width (ft); `oneway` = one-way link; `divided` = divided road; `diff_kmh` = posted speed minus curve advisory speed (km/h); `advisory_kmh` = advisory speed set for the point (km/h); `chart_a` = Table 2C-4 Chart A result (Required / Recommended / Optional); `reduction_kmh` = drop in speed limit at a change point (km/h); `suppress_sign` = second curve of a reverse pair; `school_zone` = school zone designated by statute; `zone_start_m` = distance from the school to the start of its designated zone (m); `tracks` = number of tracks at a grade crossing; `signals_gates` = grade crossing has flashing-light signals or gates; `clear_width_m` = roadway horizontal clearance on the structure (m); `structure` = bridge / culvert / underpass; `heavy_commercial` = high share of commercial vehicles; `clearance_m` = vertical clearance (m); `statutory_height_m` = statutory maximum vehicle height (m); `grade_pct` = downgrade (%); `length_m` = downgrade length (m); `bus_not_visible` = stopped school bus not visible for adequate distance; `emergency_signal` = emergency-vehicle signal present; `role` = major or entering roadway; `equal` = both roadways of the same class; `to_two_lane` = section after is two-lane two-way; `lane_width_m` = lane width (m); `curve_sign` = curve sign chosen from geometry; `yield_here_signs` = Yield Here To Pedestrians signs installed; `sight_restricted` = control not visible for sufficient distance; `degree` = number of legs at the node.
 
 ## 2. Rules by trigger
 
@@ -28,8 +28,19 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 - Default class: **Mandatory** (Standard)
 - Placement: kind = at_stop_line, side = right
 - Plaque on the same post: R1-3P (same class as the sign)
-- MUTCD: 2B.04-04 (R1-3P shall be mounted below each STOP sign); 2B.18-01
-- Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
+- MUTCD: 2B.04-01 (Standard): when a full stop is always required on an approach to an intersection, a STOP (R1-1) sign shall be used. 2B.04-04 (Standard): at intersections where all approaches are controlled by STOP signs, an ALL-WAY (R1-3P) plaque shall be mounted below each STOP sign. 2B.04-05 (Standard): 2-WAY, 3-WAY, 4-WAY plaques shall not be used. 2B.18-01 (Standard): on the near side of the intersection, on the right-hand side of the approach. Checked against the MUTCD 11th Ed. text, manual p.74 and p.80
+- Clause wording checked against the manual text: yes
+
+**R1-1 Stop** · rule `MUTCD.2B.18.STOP-LEFT-ALLWAY`
+
+![R1-1](symbols/R1-1.png)
+
+- Default class: **Optional** (Option)
+- Applies when: `lanes >= 2`
+- Placement: kind = at_stop_line, side = left
+- Plaque on the same post: R1-3P (same class as the sign)
+- MUTCD: 2B.18-17 (Option): at wide-throat intersections or where two or more approach lanes of traffic exist on the signed approach, an additional STOP or YIELD sign may be installed on the left-hand side of the road. The engine applies the two-or-more-lanes test; a wide throat is the designer's call (no throat width in the input). One-way roads alone no longer qualify (T&I, 16 Dec 2026). 2B.04-04 (Standard): at an all-way STOP an ALL-WAY (R1-3P) plaque shall be mounted below each STOP sign, so the optional left STOP carries its own plaque. Added by T&I on 16 Dec 2026. Checked against the MUTCD 11th Ed. text, manual p.74 and p.80
+- Clause wording checked against the manual text: yes
 
 ### Minor-road STOP approach (`INT-STOP-2WAY`)
 
@@ -42,15 +53,15 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 - MUTCD: 2B.18-01/02 (near side, right-hand side, as close as practicable)
 - Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
 
-**R1-1 Stop** · rule `MUTCD.2B.18.STOP-LEFT` · also fires on INT-STOP-AWAY
+**R1-1 Stop** · rule `MUTCD.2B.18.STOP-LEFT`
 
 ![R1-1](symbols/R1-1.png)
 
 - Default class: **Optional** (Option)
-- Applies when: `lanes >= 2 OR oneway`
+- Applies when: `lanes >= 2`
 - Placement: kind = at_stop_line, side = left
-- MUTCD: 2B.18-17 (additional STOP sign on left for 2+ approach lanes)
-- Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
+- MUTCD: 2B.18-17 (Option): at wide-throat intersections or where two or more approach lanes of traffic exist on the signed approach, an additional STOP or YIELD sign may be installed on the left-hand side of the road. The engine applies the two-or-more-lanes test; a wide throat is the designer's call (no throat width in the input). One-way roads alone no longer qualify (T&I, 16 Dec 2026). Split from the all-way case by T&I on 16 Dec 2026. Checked against the MUTCD 11th Ed. text, manual p.80
+- Clause wording checked against the manual text: yes
 
 **SL Stop line** · rule `MUTCD.3B.19.STOPLINE` · also fires on INT-STOP-AWAY
 
@@ -145,9 +156,10 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 ![W2-6](symbols/W2-6.png)
 
 - Default class: **Optional** (Option)
+- If `t['speed_mph'] >= 40` → **Recommended** (Guidance)
 - Placement: kind = advance, condition = B, advisory_mph = 0, from = stop_line, side = right
-- MUTCD: 2C.41-02 (Circular Intersection sign may be installed)
-- Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
+- MUTCD: 2C.41-02 (Option): the Circular Intersection (W2-6) sign may be installed in advance of a circular intersection. 2C.41-03 (Guidance): if an approach has a statutory or posted speed limit of 40 mph or higher, the W2-6 sign should be installed. Metric (T&I, 16 Dec 2026): 40 mph = 64.4 km/h, so Recommended at 65 km/h and above. Checked against the MUTCD 11th Ed. text, manual p.180
+- Clause wording checked against the manual text: yes
 
 ### Major road at an uncontrolled junction (`INT-UNCONTROLLED-MAJOR`)
 
@@ -223,8 +235,8 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 - Default class: **Recommended** (Guidance)
 - Applies when: `reduction_kmh >= 20`
 - Placement: kind = advance, condition = B, advisory_mph = t['new_mph'], from = point, side = right
-- MUTCD: 2C.40-01 (should be used where the limit is reduced by more than 10 mph; metric 20 km/h or more)
-- Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
+- MUTCD: 2C.40-01 (Guidance): a Reduced Speed Limit Ahead (W3-5) sign should be used to inform road users of a reduced speed zone where the speed limit is being reduced by more than 10 mph, or where engineering judgment indicates the need for advance notice to comply with the posted speed limit ahead. Metric (T&I, 16 Dec 2026): more than 10 mph = more than 16.1 km/h; with limits in 5 km/h steps that is a reduction of 20 km/h or more. 2C.40-03 (Standard): followed by a Speed Limit (R2-1) sign at the beginning of the zone. 2C.40-04 (Standard): the same speed limit as that R2-1. Checked against the MUTCD 11th Ed. text, manual p.178
+- Clause wording checked against the manual text: yes
 
 ### Site entry (gate, external road not drawn) (`BOUNDARY-ENTRY`)
 
@@ -233,9 +245,20 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 ![R2-1](symbols/R2-1.png)
 
 - Default class: **Mandatory** (Standard)
-- Placement: kind = downstream, distance_m = 15, side = right, legend = new_kmh
-- MUTCD: 2B.21-14 (at points of change from one speed limit to another): posted limit at the site entry, just inside the gate
-- Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
+- Placement: kind = downstream, distance_m = 0, side = right, legend = new_kmh, note = Immediately after the entry gate (T&I, 15 Dec 2026): set the sign just clear of the gate structure on the plan
+- MUTCD: 2B.21-14 (Standard): Speed Limit signs, indicating speed limits for which posting is required by law, shall be located at the points of change from one speed limit to another. T&I decision (15 Dec 2026): immediately after entry gates and checkpoints; this replaces the base engine's 15 m, which had no source. Checked against the MUTCD 11th Ed. text, manual p.85
+- Clause wording checked against the manual text: yes
+
+### After a checkpoint (`AFTER-CHECKPOINT`)
+
+**R2-1 Speed Limit** · rule `MUTCD.2B.21.CHECKPOINT`
+
+![R2-1](symbols/R2-1.png)
+
+- Default class: **Recommended** (Guidance)
+- Placement: kind = at_point, side = right, note = Immediately after the checkpoint (T&I, 15 Dec 2026): set the sign just clear of the checkpoint on the plan
+- MUTCD: 2B.21-17 (Guidance): additional Speed Limit signs should be installed beyond interchanges and major intersections and at other locations where it is necessary to remind road users of the speed limit that is applicable. T&I decision (15 Dec 2026): immediately after entry gates and checkpoints. Checked against the MUTCD 11th Ed. text, manual p.85
+- Clause wording checked against the manual text: yes
 
 ### Beyond a major intersection (`AFTER-MAJOR-INT`)
 
@@ -244,9 +267,9 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 ![R2-1](symbols/R2-1.png)
 
 - Default class: **Recommended** (Guidance)
-- Placement: kind = downstream, distance_m = 60, side = right
-- MUTCD: 2B.21-17 (beyond major intersections)
-- Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
+- Placement: kind = downstream, distance_m = 60, side = right, confidence = Medium, note = 60 m beyond the intersection is a T&I default, not a MUTCD value: 2B.21-17 gives no distance and 2B.21-18 refers to the Traffic Control Devices Handbook. Confirm the position on the plan
+- MUTCD: 2B.21-17 (Guidance): additional Speed Limit signs should be installed beyond interchanges and major intersections and at other locations where it is necessary to remind road users of the speed limit that is applicable. 2B.21-18 (Support): the Traffic Control Devices Handbook contains suggested criteria on the spacing of speed limit signs. Major intersection (engine definition, kept by T&I on 15 Dec 2026): a signal, or the highest leg is arterial or above and at least 3 legs are collector or above. The 60 m is a T&I default, flagged on each sign. Checked against the MUTCD 11th Ed. text, manual p.85
+- Clause wording checked against the manual text: yes
 
 ### Road meeting a one-way street (`ONE-WAY-CROSSING`)
 
@@ -266,9 +289,18 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 ![R5-1](symbols/R5-1.png)
 
 - Default class: **Mandatory** (Standard)
-- Placement: kind = at_exit_end, side = both
-- MUTCD: 2B.46 DO NOT ENTER where entry is prohibited
-- Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
+- Placement: kind = at_exit_end, side = right
+- MUTCD: 2B.46-01 (Standard): the DO NOT ENTER (R5-1) sign shall be used where a two-way roadway becomes a one-way roadway. 2B.46-06 (Guidance): placed directly in view of a road user at the point where a road user could wrongly enter, facing traffic that might enter in the wrong direction (with right-hand traffic: on that road user's right). Checked against the MUTCD 11th Ed. text, manual p.109; second sign split off by T&I on 16 Dec 2026
+- Clause wording checked against the manual text: yes
+
+**R5-1 Do Not Enter** · rule `MUTCD.2B.46.DONOTENTER-SECOND`
+
+![R5-1](symbols/R5-1.png)
+
+- Default class: **Optional** (Option)
+- Placement: kind = at_exit_end, side = left
+- MUTCD: 2B.46-09 (Option): a second DO NOT ENTER sign may be used, particularly where traffic approaches from an intersecting roadway. Checked against the MUTCD 11th Ed. text, manual p.109; split off by T&I on 16 Dec 2026
+- Clause wording checked against the manual text: yes
 
 ### Lane drop (`LANE-DROP`)
 
@@ -325,11 +357,30 @@ Condition names: `class` = road class (freeway, expressway, arterial, collector,
 ![S1-1](symbols/S1-1.png)
 
 - Default class: **Conditional** (Study)
-- If `school_zone is True` → **Mandatory** (Standard)
+- Applies when: `school_zone is NOT True`
+- If `school_zone is False` → **Optional** (Option)
 - Placement: kind = advance, condition = A, from = point, side = right
-- Study that decides it: Is a school zone designated under State or local statute here? If yes, S1-1 is mandatory at the start of the zone (7B.02-04).
-- MUTCD: 7B.02-04 (S1-1 shall identify the beginning of a designated school zone)
-- Clause wording checked against the manual text: not yet (sizes and tables it uses are verified)
+- Study that decides it: Is a school zone designated under State or local statute here? If yes, set school_zone true and give school_zone_start_m: the S1-1 then goes at the beginning of the zone (7B.02-04).
+- MUTCD: 7B.02-02 A (Support): School Area - the S1-1 sign can be used to warn road users that they are approaching a school area. Used where no school zone is designated (Optional) or until that is known (Conditional). Checked against the MUTCD 11th Ed. text, manual p.972; T&I, 16 Dec 2026
+- Clause wording checked against the manual text: yes
+
+**S1-1 School** · rule `MUTCD.7B.SCHOOL-ZONE`
+
+![S1-1](symbols/S1-1.png)
+
+- Default class: **Mandatory** (Standard)
+- Applies when: `school_zone is True AND zone_start_m`
+- Placement: kind = at_point, side = right, back_add_m = {t['zone_start_m']}, note = At the beginning of the designated school zone (school_zone_start_m from the school, as given)
+- MUTCD: 7B.02-04 (Standard): if a school zone has been designated under State or local statute, a School (S1-1) sign shall be installed to identify the beginning point(s) of the designated school zone. The zone start is an input (school_zone_start_m); the engine asks for it and never assumes it (T&I, 16 Dec 2026). Checked against the MUTCD 11th Ed. text, manual p.972
+- Clause wording checked against the manual text: yes
+
+**S5-2 End School Zone** · rule `MUTCD.7B.SCHOOL-ZONE-END`
+
+- Default class: **Optional** (Option)
+- Applies when: `school_zone is True AND zone_start_m`
+- Placement: kind = at_point, side = right, back_add_m = {-t['zone_start_m']}, note = At the end of the designated school zone for this direction (school_zone_start_m past the school)
+- MUTCD: 7B.02-07 (Option): the downstream end of a designated school zone may be identified with an END SCHOOL ZONE (S5-2) sign. Checked against the MUTCD 11th Ed. text, manual p.972; T&I, 16 Dec 2026
+- Clause wording checked against the manual text: yes
 
 ### Every road link (markings) (`MARK-LINK`)
 

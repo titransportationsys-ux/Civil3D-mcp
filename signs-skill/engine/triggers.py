@@ -482,6 +482,32 @@ def detect(net: Network, settings: Dict) -> List[Trigger]:
                 trig.append(Trigger("HAZ-" + typ.upper(), t, net.approach(l.id, end_node), back, extra={"poi": p.id},
                                     where=f"{typ.replace('_', ' ')} {p.id} on {l.id} ({direction})"))
             continue
+        if typ == "checkpoint":
+            # speed limit reminder immediately after a checkpoint, for traffic leaving it (T&I, 15 Dec 2026)
+            best = None
+            for l in net.links.values():
+                s_, d_ = project_point(l.coords, p.xy)
+                if best is None or d_ < best[2]:
+                    best = (l, s_, d_)
+            if not best or best[2] > 60:
+                continue
+            l, s_, _ = best
+            if not l.get("speed_kmh"):
+                continue
+            facing = str(p.props.get("facing") or "both").lower()
+            if facing == "both":
+                dirs = ["fwd"] if l.oneway else ["fwd", "rev"]
+            else:
+                dirs = ["rev"] if facing in ("rev", "b-a", "ba") else ["fwd"]
+            for direction in dirs:
+                end_node = l.b if direction == "fwd" else l.a
+                back = (l.length - s_) if direction == "fwd" else s_
+                t = _ctx(net, l.id)
+                t["poi"] = p.id
+                trig.append(Trigger("AFTER-CHECKPOINT", t, net.approach(l.id, end_node), back,
+                                    extra={"poi": p.id, "legend": f"{int(float(l.get('speed_kmh')))}"},
+                                    where=f"after checkpoint {p.id} on {l.id} ({direction})"))
+            continue
         if typ not in ("crosswalk", "school"):
             continue
         best = None
@@ -503,6 +529,8 @@ def detect(net: Network, settings: Dict) -> List[Trigger]:
             t = _ctx(net, l.id)
             code = "PED-XING-MIDBLOCK" if typ == "crosswalk" else "SCHOOL"
             t["school_zone"] = p.props.get("school_zone")
+            zs = p.props.get("school_zone_start_m")
+            t["zone_start_m"] = float(zs) if zs not in (None, "") else None
             if code == "PED-XING-MIDBLOCK":
                 t["orientation"] = "points to crossing"
                 t["yield_here_signs"] = bool(p.props.get("yield_here_signs"))

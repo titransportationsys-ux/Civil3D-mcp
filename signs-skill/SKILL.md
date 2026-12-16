@@ -76,8 +76,9 @@ python -m engine.run --input <file> --settings settings.json --overrides overrid
 10. `--allow-partial` only when the user explicitly skips a question. 11. Re-read the input before every run and compare layer counts. 12. Old junction coordinates are not reused without that check.
 - Grade crossings: W10-1 Mandatory on every approach (user removes it where 8B.06-01 applies); Crossbuck 4.6 m + half gauge before the track.
 - Not automated (place by hand or as `type: sign` points): ONE WAY / Keep Right at divided crossings (2B.49), Yield Here To Pedestrians (2B.19), BEGIN/END ONE WAY, roundabout island signs, parking, W10-2/3/4, W12-2a.
-- **Placement rules and workflow**: `docs/Sign_Placement_Rules.md` (stations, offsets, heights, spacing, QA, the 82 rules, and the manual-placement method). MUTCD values only; Egyptian and SHC placement values must come from their own sources.
-- Roundabouts need `inscribed_radius_m` from the user; school zones need `school_zone: true` only where designated by statute.
+- **Placement rules and workflow**: `docs/Sign_Placement_Rules.md` (stations, offsets, heights, spacing, QA, the 87 rules, and the manual-placement method). MUTCD values only; Egyptian and SHC placement values must come from their own sources.
+- Roundabouts need `inscribed_radius_m` from the user; school zones need `school_zone: true` only where designated by statute, plus `school_zone_start_m` (distance from the school to the zone start); the engine asks for it and never assumes it.
+- Site entry gates: `boundary: true`, `entry_speed_kmh`, `exit_control` on the dead-end node; the SPEED LIMIT sign goes immediately after the gate. Checkpoints: a point with `type: checkpoint` on the road (optional `facing`); a SPEED LIMIT sign goes immediately after it, each way (T&I, 15 Dec 2026).
 
 ## 7. Adding another code
 
@@ -88,9 +89,9 @@ Rule authoring: `provision_if` first match wins; `companions` as code or `{devic
 ## 8. Verification status (28 Oct 2026)
 
 - MUTCD 11e checked against the T&I PDF: sign names and sizes (Tables 2B-1, 2C-1, 7B-1), Tables 2C-3 to 2C-6, mounting and offsets (2A.15, 2A.16), 2B.49, 2C.55, 3B.02, 3B.10.
-  Open: advisory friction values (FHWA-SA-11-22), delineator spacing (Chapter 3G), 26 of the 82 MUTCD rules not yet checked against the manual (`verify: true`).
+  Open: advisory friction values (FHWA-SA-11-22), delineator spacing (Chapter 3G), 18 of the 87 MUTCD rules not yet checked against the manual (`verify: true`).
 - Egyptian code: in use, needs review (status `review`). No block-map link conflicts with the code's meaning of the number any more (the last three were decided on 15 Dec 2026). Decided 13 Dec 2026: W1-8 = TI-454/455; W1-6 has no T&I block or Egyptian equivalent; W1-1 / W1-2 right = TI-412 and left = TI-413 (the two bend blocks were renamed to match the code); double bends (15 Dec 2026): W1-3 / W1-4 / W1-5 with the first bend left = TI-414 (Egyptian 414), first bend right = TI-415 (Egyptian 415); merging: W4-1 R/L = TI-410 R/L (Egyptian 410) and W4-5 R/L = TI-411 R/L (Egyptian 411), with TI-410 L added as a mirror copy of TI-410 R, and the engine places W4-5 on the entering road; side roads: W2-2 left / right = TI-402 / TI-405 (Egyptian 402 / 405), W2-7 offset side roads = TI-404 (first right) / TI-406 (first left), not placed by the engine yet, and W2-1 = TI-401, W2-4 = TI-403 confirmed; 15 Dec 2026: W7-1 hill has no T&I block or Egyptian equivalent, W4-2 right / left lane ends = TI-421 / TI-422 (Egyptian 421 / 422; the engine does not know which lane ends, so the side must be set), W4-8 = TI-423 (Egyptian 423; a new block built from TI-421 / TI-422, and TI-422 given its missing red border), W6-2 and W6-1 = TI-424 (Egyptian 424, W6-1 confirmed by T&I), W6-3 = TI-416 (416) used with 424 (Figure 5-7), W5-1 road narrows = TI-423 (Egyptian 423, the word sign drawn with the 423 symbol), and TI-424 given its missing red border (copied from TI-416). A T&I engineer signs off item by item, then sets `status: signed`.
-- Tests: `test_engine.py` 6/6, `test_verification.py` 84/84, `test_features.py` 7/7, `test_master.py` 6/6 (15 Dec 2026).
+- Tests: `test_engine.py` 6/6, `test_verification.py` 94/94, `test_features.py` 7/7, `test_master.py` 6/6 (16 Dec 2026).
 
 ## 9. Open items
 

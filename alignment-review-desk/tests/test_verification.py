@@ -292,11 +292,16 @@ if signs:
     s1 = [x for x in signs if x["code"] == "S1-1"]
     case("V5.17", "School without a designated zone: S1-1 Conditional", "Conditional", s1[0]["cls"] if s1 else None)
 sfe[1]["properties"]["school_zone"] = True
+sfe[1]["properties"]["school_zone_start_m"] = 150
 signs, _ = run_net(sfe)
 if signs:
     s1 = [x for x in signs if x["code"] == "S1-1"]
-    case("V5.18", "School with a designated zone: S1-1 Mandatory, 36x36", ("Mandatory", "36x36"),
-         (s1[0]["cls"], s1[0]["size"]) if s1 else None)
+    s52 = [x for x in signs if x["code"] == "S5-2"]
+    case("V5.18", "School with a designated zone (T&I, 16 Dec 2026): S1-1 Mandatory, 36x36, at the zone start 150 m before the school "
+         "each way (7B.02-04); END SCHOOL ZONE Optional 150 m past it (7B.02-07)",
+         ("Mandatory", "36x36", [250.0, 550.0], "Optional", [250.0, 550.0]),
+         (s1[0]["cls"], s1[0]["size"], sorted(round(x["x"], 1) for x in s1), s52[0]["cls"] if s52 else None,
+          sorted(round(x["x"], 1) for x in s52)) if s1 else None)
 
 # ---------------------------------------------------------------- V9 hazard points (hazards.yaml)
 HR = {"class": "collector", "speed_kmh": 80, "lanes": 1, "oneway": False, "aadt": 3000, "urban": False}
@@ -440,6 +445,60 @@ case("V12.13", "Stop line (T&I, 15 Dec 2026): Optional at STOP and all-way STOP 
      ["Optional", "Optional", "Recommended"],
      [[x["class"] for x in rb.resolve(tg, {"lanes": 1, "oneway": False}) if x["device"] == "SL"][0]
       for tg in ("INT-STOP-2WAY", "INT-STOP-AWAY", "INT-SIGNAL")])
+# ---------------------------------------------------------------- T&I rulebook review, 15-16 Dec 2026
+_AR = {"class": "arterial", "speed_kmh": 60, "lanes": 2, "oneway": False, "aadt": 15000, "urban": True, "curb": True}
+_CO = {"class": "collector", "speed_kmh": 50, "lanes": 1, "oneway": False, "aadt": 5000, "urban": True, "curb": True}
+signs, err = run_net([L("AW", [[-400, 0], [0, 0]], **_AR), L("AE", [[0, 0], [400, 0]], **_AR), L("CN", [[0, 0], [0, 300]], **_CO),
+                      L("CS", [[0, -300], [0, 0]], **_CO), P(0, 0, id="SIG", control="signal")])
+if signs:
+    _rr = [x for x in signs if x["code"] == "R2-1" and x["where"].startswith("after")]
+    case("V12.14", "Speed reminder (T&I, 15 Dec 2026): 60 m beyond a signal on each arterial leg, Medium confidence, flagged as a T&I default",
+         ([-60.0, 60.0], {"Medium"}, True),
+         (sorted(round(x["x"], 1) for x in _rr), {x["confidence"] for x in _rr}, all("T&I default" in x["notes"] for x in _rr)))
+else:
+    print(err[-400:])
+signs, err = run_net([L("E", [[0, 0], [300, 0]], **{"class": "local", "speed_kmh": 30, "lanes": 1, "oneway": False, "aadt": 500, "urban": True}),
+                      P(0, 0, id="GATE", boundary=True, entry_speed_kmh=30, exit_control="stop"),
+                      L("H", [[0, -500], [1000, -500]], **{"class": "arterial", "speed_kmh": 80, "lanes": 2, "oneway": False, "aadt": 12000, "urban": False}),
+                      P(500, -500, id="CP", type="checkpoint")])
+if signs:
+    _g = [x for x in signs if x["code"] == "R2-1" and "GATE" in x["where"]]
+    _c = [x for x in signs if x["code"] == "R2-1" and "checkpoint" in x["where"]]
+    case("V12.15", "Gates and checkpoints (T&I, 15 Dec 2026): SPEED LIMIT immediately after the entry gate (Mandatory) and immediately after a checkpoint, each way (Recommended)",
+         ([0.0], "Mandatory", [500.0, 500.0], {"Recommended"}, {"SPEED LIMIT 80 km/h"}),
+         ([round(x["x"], 1) for x in _g], _g[0]["cls"] if _g else None, sorted(round(x["x"], 1) for x in _c),
+          {x["cls"] for x in _c}, {x["legend"] for x in _c}))
+else:
+    print(err[-400:])
+case("V12.16", "Reduced Speed Limit Ahead (T&I, 16 Dec 2026): more than 10 mph = more than 16.1 km/h, so a 20 km/h drop gets W3-5 and a 10 km/h drop does not",
+     (True, False), tuple(any(x["device"] == "W3-5" for x in rb.resolve("SPEED-ZONE", {"reduction_kmh": r, "new_mph": 37.3, "new_kmh": 60,
+                          "speed_kmh": 80, "lanes": 1, "oneway": False})) for r in (20, 10)))
+case("V12.17", "Circular Intersection W2-6 (T&I, 16 Dec 2026): Optional at 60 km/h, Recommended at 65 km/h and above (2C.41-03, 40 mph = 64.4 km/h)",
+     ["Optional", "Recommended", "Recommended"],
+     [[x["class"] for x in rb.resolve("INT-ROUNDABOUT", {"speed_kmh": v, "speed_mph": v / 1.609344, "lanes": 1, "oneway": False})
+       if x["device"] == "W2-6"][0] for v in (60, 65, 80)])
+_C2 = {"class": "collector", "speed_kmh": 50, "lanes": 2, "oneway": False, "aadt": 6000, "urban": True, "curb": True}
+signs, err = run_net([L("W", [[-300, 0], [0, 0]], **_C2), L("E", [[0, 0], [300, 0]], **_C2), L("N", [[0, 0], [0, 300]], **_C2),
+                      L("S", [[0, -300], [0, 0]], **_C2), P(0, 0, id="AW", control="stop_all")])
+if signs:
+    case("V12.18", "All-way STOP, 2-lane approach (T&I, 16 Dec 2026): the optional left STOP carries its own ALL-WAY plaque (2B.04-04)",
+         [("R1-1", "left", "Optional"), ("R1-1", "right", "Mandatory"), ("R1-3P", "left", "Optional"), ("R1-3P", "right", "Mandatory")],
+         sorted((x["code"], x["side"], x["cls"]) for x in signs if x["link"] == "W" and x["code"] in ("R1-1", "R1-3P")))
+else:
+    print(err[-400:])
+_left = lambda ctx: sum(1 for x in rb.resolve("INT-STOP-2WAY", ctx) if x["device"] == "R1-1" and x["rule"]["placement"].get("side") == "left")
+case("V12.19", "Left STOP only where the approach has 2 or more lanes (2B.18-17); a one-lane one-way road gets none (T&I, 16 Dec 2026)",
+     (0, 1), (_left({"lanes": 1, "oneway": True}), _left({"lanes": 2, "oneway": False})))
+case("V12.20", "DO NOT ENTER (T&I, 16 Dec 2026): the sign on the wrong-way driver's right is Mandatory (2B.46-01), the second on the left Optional (2B.46-09)",
+     [("left", "Optional"), ("right", "Mandatory")],
+     sorted((x["rule"]["placement"]["side"], x["class"]) for x in rb.resolve("ONE-WAY-EXIT", {"lanes": 1, "oneway": True}) if x["device"] == "R5-1"))
+case("V12.21", "School with no designated zone (school_zone false): S1-1 is an Optional School Area sign and the question is not asked again (7B.02-02 A)",
+     ["Optional"], [x["class"] for x in rb.resolve("SCHOOL", {"school_zone": False, "zone_start_m": None, "lanes": 1, "oneway": False})
+                    if x["device"] == "S1-1"])
+signs, err = run_net([L("R", [[0, 0], [800, 0]], **{"class": "collector", "speed_kmh": 50, **BASE}), P(400, 20, type="school", id="SC", school_zone=True)])
+case("V12.22", "Designated school zone with no start given: the run stops and asks for it, never assumes it (T&I, 16 Dec 2026)",
+     (None, True), (signs, "School zone start" in err))
+
 _d = tempfile.mkdtemp()
 _r = subprocess.run([sys.executable, "-m", "engine.run", "--input", "tests/networks/rural_highway.dxf", "--layers", "C-ROAD-CL",
                      "--settings", "tests/settings_default.json", "--overrides", "tests/overrides_rural_dxf.json", "--out", _d],

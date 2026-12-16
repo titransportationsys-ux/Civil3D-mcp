@@ -28,8 +28,8 @@ rules:
   provision: Standard
   companions: [R1-3P]
   placement: {kind: at_stop_line, side: right}
-  clause: "2B.04-04 (R1-3P shall be mounted below each STOP sign); 2B.18-01"
-  verify: true
+  clause: "2B.04-01 (Standard): when a full stop is always required on an approach to an intersection, a STOP (R1-1) sign shall be used. 2B.04-04 (Standard): at intersections where all approaches are controlled by STOP signs, an ALL-WAY (R1-3P) plaque shall be mounted below each STOP sign. 2B.04-05 (Standard): 2-WAY, 3-WAY, 4-WAY plaques shall not be used. 2B.18-01 (Standard): on the near side of the intersection, on the right-hand side of the approach. Checked against the MUTCD 11th Ed. text, manual p.74 and p.80"
+  verify: false
 
 - id: MUTCD.2B.18.STOP
   trigger: INT-STOP-2WAY
@@ -41,14 +41,25 @@ rules:
   verify: true
 
 - id: MUTCD.2B.18.STOP-LEFT
-  trigger: [INT-STOP-2WAY, INT-STOP-AWAY]
+  trigger: INT-STOP-2WAY
   device: R1-1
   kind: sign
   provision: Option
-  when: "t['lanes'] >= 2 or t['oneway']"
+  when: "t['lanes'] >= 2"
   placement: {kind: at_stop_line, side: left}
-  clause: "2B.18-17 (additional STOP sign on left for 2+ approach lanes)"
-  verify: true
+  clause: "2B.18-17 (Option): at wide-throat intersections or where two or more approach lanes of traffic exist on the signed approach, an additional STOP or YIELD sign may be installed on the left-hand side of the road. The engine applies the two-or-more-lanes test; a wide throat is the designer's call (no throat width in the input). One-way roads alone no longer qualify (T&I, 16 Dec 2026). Split from the all-way case by T&I on 16 Dec 2026. Checked against the MUTCD 11th Ed. text, manual p.80"
+  verify: false
+
+- id: MUTCD.2B.18.STOP-LEFT-ALLWAY
+  trigger: INT-STOP-AWAY
+  device: R1-1
+  kind: sign
+  provision: Option
+  companions: [R1-3P]
+  when: "t['lanes'] >= 2"
+  placement: {kind: at_stop_line, side: left}
+  clause: "2B.18-17 (Option): at wide-throat intersections or where two or more approach lanes of traffic exist on the signed approach, an additional STOP or YIELD sign may be installed on the left-hand side of the road. The engine applies the two-or-more-lanes test; a wide throat is the designer's call (no throat width in the input). One-way roads alone no longer qualify (T&I, 16 Dec 2026). 2B.04-04 (Standard): at an all-way STOP an ALL-WAY (R1-3P) plaque shall be mounted below each STOP sign, so the optional left STOP carries its own plaque. Added by T&I on 16 Dec 2026. Checked against the MUTCD 11th Ed. text, manual p.74 and p.80"
+  verify: false
 
 - id: MUTCD.3B.19.STOPLINE
   trigger: [INT-STOP-2WAY, INT-STOP-AWAY]
@@ -148,9 +159,11 @@ rules:
   device: W2-6
   kind: sign
   provision: Option
+  provision_if:
+    - {when: "t['speed_mph'] >= 40", provision: Guidance}
   placement: {kind: advance, condition: B, advisory_mph: 0, from: stop_line, side: right}
-  clause: "2C.41-02 (Circular Intersection sign may be installed)"
-  verify: true
+  clause: "2C.41-02 (Option): the Circular Intersection (W2-6) sign may be installed in advance of a circular intersection. 2C.41-03 (Guidance): if an approach has a statutory or posted speed limit of 40 mph or higher, the W2-6 sign should be installed. Metric (T&I, 16 Dec 2026): 40 mph = 64.4 km/h, so Recommended at 65 km/h and above. Checked against the MUTCD 11th Ed. text, manual p.180"
+  verify: false
 
 - id: MUTCD.2C.41.INTWARN
   trigger: INT-UNCONTROLLED-MAJOR
@@ -225,9 +238,26 @@ rules:
   device: R2-1
   kind: sign
   provision: Standard
-  placement: {kind: downstream, distance_m: 15, side: right, legend: new_kmh}
-  clause: "2B.21-14 (at points of change from one speed limit to another): posted limit at the site entry, just inside the gate"
-  verify: true
+  placement:
+    kind: downstream
+    distance_m: 0
+    side: right
+    legend: new_kmh
+    note: "Immediately after the entry gate (T&I, 15 Dec 2026): set the sign just clear of the gate structure on the plan"
+  clause: "2B.21-14 (Standard): Speed Limit signs, indicating speed limits for which posting is required by law, shall be located at the points of change from one speed limit to another. T&I decision (15 Dec 2026): immediately after entry gates and checkpoints; this replaces the base engine's 15 m, which had no source. Checked against the MUTCD 11th Ed. text, manual p.85"
+  verify: false
+
+- id: MUTCD.2B.21.CHECKPOINT
+  trigger: AFTER-CHECKPOINT
+  device: R2-1
+  kind: sign
+  provision: Guidance
+  placement:
+    kind: at_point
+    side: right
+    note: "Immediately after the checkpoint (T&I, 15 Dec 2026): set the sign just clear of the checkpoint on the plan"
+  clause: "2B.21-17 (Guidance): additional Speed Limit signs should be installed beyond interchanges and major intersections and at other locations where it is necessary to remind road users of the speed limit that is applicable. T&I decision (15 Dec 2026): immediately after entry gates and checkpoints. Checked against the MUTCD 11th Ed. text, manual p.85"
+  verify: false
 
 - id: MUTCD.2C.40.REDUCED-AHEAD
   trigger: SPEED-ZONE
@@ -236,17 +266,22 @@ rules:
   provision: Guidance
   when: "t['reduction_kmh'] >= 20"
   placement: {kind: advance, condition: B, advisory_mph: "t['new_mph']", from: point, side: right}
-  clause: "2C.40-01 (should be used where the limit is reduced by more than 10 mph; metric 20 km/h or more)"
-  verify: true
+  clause: "2C.40-01 (Guidance): a Reduced Speed Limit Ahead (W3-5) sign should be used to inform road users of a reduced speed zone where the speed limit is being reduced by more than 10 mph, or where engineering judgment indicates the need for advance notice to comply with the posted speed limit ahead. Metric (T&I, 16 Dec 2026): more than 10 mph = more than 16.1 km/h; with limits in 5 km/h steps that is a reduction of 20 km/h or more. 2C.40-03 (Standard): followed by a Speed Limit (R2-1) sign at the beginning of the zone. 2C.40-04 (Standard): the same speed limit as that R2-1. Checked against the MUTCD 11th Ed. text, manual p.178"
+  verify: false
 
 - id: MUTCD.2B.21.SPEED-REMIND
   trigger: AFTER-MAJOR-INT
   device: R2-1
   kind: sign
   provision: Guidance
-  placement: {kind: downstream, distance_m: 60, side: right}
-  clause: "2B.21-17 (beyond major intersections)"
-  verify: true
+  placement:
+    kind: downstream
+    distance_m: 60
+    side: right
+    confidence: Medium
+    note: "60 m beyond the intersection is a T&I default, not a MUTCD value: 2B.21-17 gives no distance and 2B.21-18 refers to the Traffic Control Devices Handbook. Confirm the position on the plan"
+  clause: "2B.21-17 (Guidance): additional Speed Limit signs should be installed beyond interchanges and major intersections and at other locations where it is necessary to remind road users of the speed limit that is applicable. 2B.21-18 (Support): the Traffic Control Devices Handbook contains suggested criteria on the spacing of speed limit signs. Major intersection (engine definition, kept by T&I on 15 Dec 2026): a signal, or the highest leg is arterial or above and at least 3 legs are collector or above. The 60 m is a T&I default, flagged on each sign. Checked against the MUTCD 11th Ed. text, manual p.85"
+  verify: false
 
 # ---------------------------------------------------------------- one-way / wrong-way
 - id: MUTCD.2B.49.ONEWAY
@@ -263,9 +298,18 @@ rules:
   device: R5-1
   kind: sign
   provision: Standard
-  placement: {kind: at_exit_end, side: both}
-  clause: "2B.46 DO NOT ENTER where entry is prohibited"
-  verify: true
+  placement: {kind: at_exit_end, side: right}
+  clause: "2B.46-01 (Standard): the DO NOT ENTER (R5-1) sign shall be used where a two-way roadway becomes a one-way roadway. 2B.46-06 (Guidance): placed directly in view of a road user at the point where a road user could wrongly enter, facing traffic that might enter in the wrong direction (with right-hand traffic: on that road user's right). Checked against the MUTCD 11th Ed. text, manual p.109; second sign split off by T&I on 16 Dec 2026"
+  verify: false
+
+- id: MUTCD.2B.46.DONOTENTER-SECOND
+  trigger: ONE-WAY-EXIT
+  device: R5-1
+  kind: sign
+  provision: Option
+  placement: {kind: at_exit_end, side: left}
+  clause: "2B.46-09 (Option): a second DO NOT ENTER sign may be used, particularly where traffic approaches from an intersecting roadway. Checked against the MUTCD 11th Ed. text, manual p.109; split off by T&I on 16 Dec 2026"
+  verify: false
 
 # ---------------------------------------------------------------- lanes
 - id: MUTCD.2C.47.LANE-ENDS
@@ -327,13 +371,34 @@ rules:
   trigger: SCHOOL
   device: S1-1
   kind: sign
+  when: "t.get('school_zone') is not True"
   provision: Study
   provision_if:
-    - {when: "t.get('school_zone') is True", provision: Standard}
-  study: "Is a school zone designated under State or local statute here? If yes, S1-1 is mandatory at the start of the zone (7B.02-04)."
+    - {when: "t.get('school_zone') is False", provision: Option}
+  study: "Is a school zone designated under State or local statute here? If yes, set school_zone true and give school_zone_start_m: the S1-1 then goes at the beginning of the zone (7B.02-04)."
   placement: {kind: advance, condition: A, from: point, side: right}
-  clause: "7B.02-04 (S1-1 shall identify the beginning of a designated school zone)"
-  verify: true
+  clause: "7B.02-02 A (Support): School Area - the S1-1 sign can be used to warn road users that they are approaching a school area. Used where no school zone is designated (Optional) or until that is known (Conditional). Checked against the MUTCD 11th Ed. text, manual p.972; T&I, 16 Dec 2026"
+  verify: false
+
+- id: MUTCD.7B.SCHOOL-ZONE
+  trigger: SCHOOL
+  device: S1-1
+  kind: sign
+  when: "t.get('school_zone') is True and t.get('zone_start_m')"
+  provision: Standard
+  placement: {kind: at_point, side: right, back_add_m: "{t['zone_start_m']}", note: "At the beginning of the designated school zone (school_zone_start_m from the school, as given)"}
+  clause: "7B.02-04 (Standard): if a school zone has been designated under State or local statute, a School (S1-1) sign shall be installed to identify the beginning point(s) of the designated school zone. The zone start is an input (school_zone_start_m); the engine asks for it and never assumes it (T&I, 16 Dec 2026). Checked against the MUTCD 11th Ed. text, manual p.972"
+  verify: false
+
+- id: MUTCD.7B.SCHOOL-ZONE-END
+  trigger: SCHOOL
+  device: S5-2
+  kind: sign
+  when: "t.get('school_zone') is True and t.get('zone_start_m')"
+  provision: Option
+  placement: {kind: at_point, side: right, back_add_m: "{-t['zone_start_m']}", note: "At the end of the designated school zone for this direction (school_zone_start_m past the school)"}
+  clause: "7B.02-07 (Option): the downstream end of a designated school zone may be identified with an END SCHOOL ZONE (S5-2) sign. Checked against the MUTCD 11th Ed. text, manual p.972; T&I, 16 Dec 2026"
+  verify: false
 
 # ---------------------------------------------------------------- base markings (per link)
 - id: MUTCD.3B.02.CENTERLINE

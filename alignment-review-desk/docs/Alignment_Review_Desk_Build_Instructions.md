@@ -182,9 +182,10 @@ Build with openpyxl. English and Arabic side by side (each sheet has an English 
 - Node controls: signal, stop_all, stop_minor, yield, roundabout, none.
 - `stop_approaches` lists the link IDs on the minor arms of a stop- or yield-controlled node.
 - `inscribed_radius_m` on a roundabout node: centre to the outer edge of the circulating roadway. Ask the user; do not take it from the centreline without confirmation.
-- `school_zone: true` only when a school zone is designated by statute.
+- `school_zone: true` only when a school zone is designated by statute, with `school_zone_start_m` (the zone start, from the school, along the road).
 - `yield_here_signs: true` at mid-block crosswalks where Yield Here To Pedestrians signs (2B.19) are installed.
-- `boundary: true`, `entry_speed_kmh`, `exit_control` at site gates.
+- `boundary: true`, `entry_speed_kmh`, `exit_control` at site gates (SPEED LIMIT immediately after the gate).
+- `type: checkpoint` points on the road (SPEED LIMIT immediately after the checkpoint, each way; T&I, 15 Dec 2026).
 - Points: `{"type": "sign", "code": "<code>", "facing": "...", "legend": "..."}`. Unknown codes are rejected and logged.
 - Hazards: `"pois": {"<id>": {"type": "<hazard type>", ...}}`, with the types from `hazards.yaml`.
 - Provisional answers: add a `_sources` entry containing the word PROVISIONAL. The engine reports them.

@@ -110,6 +110,12 @@ def prescan(net: Network, settings: Dict, has_curves: bool) -> List[Dict]:
         "YIELD signs and yield lines go at the entry, on that circle.", rb_)
     ask("stop_approaches", "Minor approaches",
         "At these STOP/YIELD intersections all roads have the same class. Which approaches (links, as node-to-node names such as N009-N010) are stop- or yield-controlled?", amb)
+    # designated school zones: the S1-1 goes at the zone's beginning (7B.02-04), which only the user can give
+    sz = [p.id for p in net.pois.values() if str(p.props.get("type", "")).lower() == "school"
+          and p.props.get("school_zone") is True and p.props.get("school_zone_start_m") in (None, "")]
+    ask("school_zone_start_m", "School zone start",
+        "Each of these schools has a designated school zone. How far from the school, along the road, does the zone begin "
+        "(m, the same on each side)? The School (S1-1) sign goes at that point (7B.02-04). Answer per point id under overrides `pois`.", sz)
     # hazard points: attributes the hazard's rules need (rulebooks/<code>/hazards.yaml)
     hz = getattr(net, "hazard_types", {}) or {}
     for typ, spec in hz.items():

@@ -35,6 +35,7 @@ DEFAULT_MAP = {
     "hidden": ["hidden"],
     "type": ["type", "poi", "kind"],
     "school_zone": ["school_zone", "school_zone_designated"],
+    "school_zone_start_m": ["school_zone_start_m", "zone_start_m"],
     "markings": ["markings", "has_markings"],
     "lanes_total": ["lanes_total", "total_lanes"],
     "code": ["code", "sign_code", "mutcd_code", "mutcd"],
@@ -114,7 +115,7 @@ def normalise_props(raw: Dict, fmap: Optional[Dict] = None) -> Tuple[Dict, Dict]
     if "class" in out:
         c = str(out["class"]).strip().lower()
         out["class"] = OSM_CLASS.get(c, CLASS_ALIASES.get(c, c))
-    for k in ("speed_kmh", "entry_speed_kmh", "aadt", "lane_width_m", "superelevation", "tracks", "clear_width_m",
+    for k in ("speed_kmh", "entry_speed_kmh", "school_zone_start_m", "aadt", "lane_width_m", "superelevation", "tracks", "clear_width_m",
               "clearance_m", "advisory_kmh", "grade_pct", "length_m"):
         if k in out:
             out[k] = _num(out[k])

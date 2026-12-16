@@ -293,7 +293,11 @@ class Placer:
                                   [f"{dd:.0f} m beyond the intersection"])
                     trg.t["link"] = trg.approach.link.id
                 return
-            add = float(pl.get("back_add_m", 0) or 0)
+            add = pl.get("back_add_m", 0) or 0
+            if isinstance(add, str):
+                from .rulebook import _safe_eval
+                add = _safe_eval(add.strip("{}"), t)
+            add = float(add)
             pnotes = [pl["note"]] if pl.get("note") else []
             for sd in sides:
                 self.add_sign(trg, res, code, trg.approach.path, trg.back_m + add, sd, legend, pnotes,
@@ -352,8 +356,11 @@ class Placer:
             s_back = length(path) - dd
             q_path = list(path)
             v = t.get(pl["legend"]) if pl.get("legend") else t["speed_kmh"]
-            self.add_sign(trg, res, code, q_path, s_back, side, self._speed_legend(v),
-                          [f"{dd:.0f} m inside the boundary; adjust to the gate position"] if trg.trigger == "BOUNDARY-ENTRY" else None)
+            pnotes = [pl["note"]] if pl.get("note") else []
+            if trg.trigger == "BOUNDARY-ENTRY" and not pnotes:
+                pnotes.append(f"{dd:.0f} m inside the boundary; adjust to the gate position")
+            self.add_sign(trg, res, code, q_path, s_back, side, self._speed_legend(v), pnotes or None,
+                          pl.get("confidence", "High"))
         elif kind == "at_node_facing_cross":
             ap = trg.approach
             o = self.net.links[trg.extra["oneway_link"]]
@@ -382,7 +389,7 @@ class Placer:
                 return
             # sign faces traffic that would enter the one-way link from the node
             sub = [path[0], point_along(path, s)[0]]
-            for sd in ("right", "left"):
+            for sd in (("right", "left") if side == "both" else (side,)):
                 self.add_sign(trg, res, code, sub, 0.0, sd, "", ["faces traffic entering against the one-way flow"], "Medium")
         elif kind == "stop_line":
             ap = trg.approach

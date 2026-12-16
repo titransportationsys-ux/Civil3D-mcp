@@ -400,9 +400,9 @@
  },
  {
   "id": "V5.18",
-  "case": "School with a designated zone: S1-1 Mandatory, 36x36",
-  "expected": "('Mandatory', '36x36')",
-  "actual": "('Mandatory', '36x36')",
+  "case": "School with a designated zone (T&I, 16 Dec 2026): S1-1 Mandatory, 36x36, at the zone start 150 m before the school each way (7B.02-04); END SCHOOL ZONE Optional 150 m past it (7B.02-07)",
+  "expected": "('Mandatory', '36x36', [250.0, 550.0], 'Optional', [250.0, 550.0])",
+  "actual": "('Mandatory', '36x36', [250.0, 550.0], 'Optional', [250.0, 550.0])",
   "result": "PASS"
  },
  {
@@ -578,6 +578,69 @@
   "case": "Stop line (T&I, 15 Dec 2026): Optional at STOP and all-way STOP approaches (3B.19-01), Recommended at signals (3B.19-04)",
   "expected": "['Optional', 'Optional', 'Recommended']",
   "actual": "['Optional', 'Optional', 'Recommended']",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.14",
+  "case": "Speed reminder (T&I, 15 Dec 2026): 60 m beyond a signal on each arterial leg, Medium confidence, flagged as a T&I default",
+  "expected": "([-60.0, 60.0], {'Medium'}, True)",
+  "actual": "([-60.0, 60.0], {'Medium'}, True)",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.15",
+  "case": "Gates and checkpoints (T&I, 15 Dec 2026): SPEED LIMIT immediately after the entry gate (Mandatory) and immediately after a checkpoint, each way (Recommended)",
+  "expected": "([0.0], 'Mandatory', [500.0, 500.0], {'Recommended'}, {'SPEED LIMIT 80 km/h'})",
+  "actual": "([0.0], 'Mandatory', [500.0, 500.0], {'Recommended'}, {'SPEED LIMIT 80 km/h'})",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.16",
+  "case": "Reduced Speed Limit Ahead (T&I, 16 Dec 2026): more than 10 mph = more than 16.1 km/h, so a 20 km/h drop gets W3-5 and a 10 km/h drop does not",
+  "expected": "(True, False)",
+  "actual": "(True, False)",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.17",
+  "case": "Circular Intersection W2-6 (T&I, 16 Dec 2026): Optional at 60 km/h, Recommended at 65 km/h and above (2C.41-03, 40 mph = 64.4 km/h)",
+  "expected": "['Optional', 'Recommended', 'Recommended']",
+  "actual": "['Optional', 'Recommended', 'Recommended']",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.18",
+  "case": "All-way STOP, 2-lane approach (T&I, 16 Dec 2026): the optional left STOP carries its own ALL-WAY plaque (2B.04-04)",
+  "expected": "[('R1-1', 'left', 'Optional'), ('R1-1', 'right', 'Mandatory'), ('R1-3P', 'left', 'Optional'), ('R1-3P', 'right', 'Mandatory')]",
+  "actual": "[('R1-1', 'left', 'Optional'), ('R1-1', 'right', 'Mandatory'), ('R1-3P', 'left', 'Optional'), ('R1-3P', 'right', 'Mandatory')]",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.19",
+  "case": "Left STOP only where the approach has 2 or more lanes (2B.18-17); a one-lane one-way road gets none (T&I, 16 Dec 2026)",
+  "expected": "(0, 1)",
+  "actual": "(0, 1)",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.20",
+  "case": "DO NOT ENTER (T&I, 16 Dec 2026): the sign on the wrong-way driver's right is Mandatory (2B.46-01), the second on the left Optional (2B.46-09)",
+  "expected": "[('left', 'Optional'), ('right', 'Mandatory')]",
+  "actual": "[('left', 'Optional'), ('right', 'Mandatory')]",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.21",
+  "case": "School with no designated zone (school_zone false): S1-1 is an Optional School Area sign and the question is not asked again (7B.02-02 A)",
+  "expected": "['Optional']",
+  "actual": "['Optional']",
+  "result": "PASS"
+ },
+ {
+  "id": "V12.22",
+  "case": "Designated school zone with no start given: the run stops and asks for it, never assumes it (T&I, 16 Dec 2026)",
+  "expected": "(None, True)",
+  "actual": "(None, True)",
   "result": "PASS"
  },
  {
